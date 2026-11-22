@@ -35,10 +35,11 @@ you need.
 `dsl-kotlin` and `zenwave-lsp`.
 
 1. [Parser contracts](dsl-kotlin/parser-architecture-and-contracts.md): ZDL, ZFL and what they produce.
-2. [`@outcome`](dsl-kotlin/outcome-spec.md) and the [formatter](dsl-kotlin/formatter-spec.md).
-3. [Server architecture](zenwave-lsp/server-architecture.md): what is inside the language server.
-4. [LSP adapter](zenwave-lsp/lsp-adapter.md): two reference systems, two planes.
-5. [Navigation](zenwave-lsp/navigation-spec.md) and [completion](zenwave-lsp/completion-spec.md).
+2. [ZFL language](dsl-kotlin/zfl-language.md), [`@outcome`](dsl-kotlin/outcome-spec.md) and the [formatter](dsl-kotlin/formatter-spec.md).
+3. [State machines and multi-file linting](dsl-kotlin/state-machines.md) and the [flow explorer](dsl-kotlin/flow-explorer.md) (experimental): towards formal verification of a flow and its ZDLs.
+4. [Server architecture](zenwave-lsp/server-architecture.md): what is inside the language server.
+5. [LSP adapter](zenwave-lsp/lsp-adapter.md): two reference systems, two planes.
+6. [Navigation](zenwave-lsp/navigation-spec.md) and [completion](zenwave-lsp/completion-spec.md).
 
 <a id="part-iv-flows-across-repositories"></a>
 ### Part IV. Flows across repositories

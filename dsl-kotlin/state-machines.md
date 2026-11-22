@@ -71,4 +71,4 @@ On each `end` line with expected states, an inlay hint per member shows the stat
 
 ## Not now
 
-Per flow, the state diagram of each view member with the chosen variant's path highlighted (FV-D6 2). Export to TLA+ or an explorer (FV-D3 c). Linting closed flows (FV-D2).
+Per flow, the state diagram of each view member with the chosen variant's path highlighted (FV-D6 2). Export to TLA+ or an explorer (FV-D3 c); the explorer is drafted, not scheduled, in [flow explorer](flow-explorer.md). Linting closed flows (FV-D2).
