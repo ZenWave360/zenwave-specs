@@ -97,12 +97,13 @@ Decisions:
 Tasks, once the decisions are taken (drafts; ids kept):
 
 - [x] **FV/1** Rules (done 2026-11-22): [state machines](../dsl-kotlin/state-machines.md) FV-R1 to FV-R9.
-- [ ] **FV/2** dsl-kotlin: structural state machine checks of a ZDL aggregate (FV-D3 a), as ZDL warnings.
-- [ ] **FV/3** dsl-kotlin: the per-variant walk (FV-D3 b, FV-D5) over the variant steps of EF-R25, with a result per variant and aggregate: states visited, transitions taken, violations, end state against the expectation.
+- [ ] **FV/2** dsl-kotlin: structural state machine checks of a ZDL aggregate (FV-D3 a), as ZDL warnings. **On branch 2026-11-22:** dsl-kotlin `feature/fv-state-machines` f23c411, not merged, not in the 1.11 release.
+- [ ] **FV/3** dsl-kotlin: the per-variant walk (FV-D3 b, FV-D5) over the variant steps of EF-R25, with a result per variant and aggregate: states visited, transitions taken, violations, end state against the expectation. **On branch 2026-11-22:** 7adaff1. Fix before merging: several `@transition` rows of one method are applied as a chain; the default (and flow-explorer G9) is alternatives chosen by the current state. Arcadia: 109 of 110 variants fail, incl. D4 (orderCancelled with Payment CAPTURED and Fulfillment SCHEDULED when expireReservation fires early).
 - [ ] **FV/4** zenwave-lsp: wire the cross-file linter (FV-D1) and the walk as diagnostics on the ZFL, re-linting when a linked ZDL changes (FV-D2); a request that returns the walk for the visual.
 - [ ] **FV/5** zenwave-lsp and dsl-views: the state machine diagram with problem styling (FV-D6 1). Per flow with the variant highlighted (FV-D6 2) is not scheduled.
 - [ ] **FV/6** vistas and VS Code: ✗ marks in the variant tree (FV-D6 3), inlay hints on `end` (FV-D6 4).
 - [ ] **FV/7** Arcadia: run it on `place-order-flow.experimental.zfl` against the modulith ZDLs; record what it finds (D4-type defects) without fixing the ZDLs.
+Open after FV/3 (owner, not urgent):- [ ] **FV-D8** Should a transition depend on the command's outcome (`@outcome`, response)? Today it applies whatever the response; this causes `stockGone` ending with Order CREATED and most "missing no-op" findings.- [ ] **FV-D9** May an armed timer fire after the last step, once the instance is at rest?- [ ] **FV-D10** Under "every instance", does an earlier FAILED notification fail an outcome that expects SENT?- [ ] **FV-D11** Is 64 extra walks per variant the right bound?- [ ] **FV-D12** Should dsl-docs show the FV-R3 warnings in its Problems sections? zenwave-lsp also maps every non-WARNING severity to ERROR, so INFO (terminal states) needs a fix there first.
 
 Flow explorer (FV-D3 c, the explorer part), drafted 2026-11-22 from the owner's brief: rules [FX-R1 to FX-R10](../dsl-kotlin/flow-explorer.md#fx-r1). Every switch default that rests on an unanswered question is the agent's estimate. Order: FX/1 any time; FX/2 → FX/3 → FX/6 → FX/7 in dsl-kotlin; FX/8 → FX/9 in zenwave-lsp, after FX/3 and FV/4. No vistas or VS Code task: [FV-R8](../dsl-kotlin/state-machines.md#fv-r8) and [FV-R9](../dsl-kotlin/state-machines.md#fv-r9) may count explorer findings later.
 
