@@ -393,6 +393,7 @@ The names the rules above deliberately don't fix. See [decision 0007](../decisio
 | `zenwave/eventFlowViews` | `{ textDocument: { uri } }` | `{ flowGraph, serviceGraph }`, with `schema` `zfl.eventflow.view@1`, `zfl.services.view@1` |
 | `zenwave/preview` | `{ textDocument: { uri }, sequenceRenderMode? }` | `{ representations: [{ id, title, format, content }], defaultRepresentationId }` |
 | `zenwave/symbolAt` | `{ textDocument: { uri }, position }` | `{ uri, semanticId, range? }` or `null` |
+| `zenwave/flowExploration` | `{ textDocument: { uri }, flow?, semantics?: { [switch]: value }, checks?: string[] }`; `flow` is required when the document has several flows; `checks` absent runs E1 to E8, `[]` runs none | the exploration of [FX-R7](../dsl-kotlin/flow-explorer.md#fx-r7): `{ flow, view?, members, semantics, result, notes?, starts[], findings? }`; an unknown switch, value, check or flow is `-32602` with the same message on both servers ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)) |
 | `zenwave/conceptAt` `zenwave/workspaceStatus` | | **`lsp-jvm` only**, see [ST-Q1](../architecture/status.md#st-q1) |
 
 The plugin catalogue is not a request: a client sends `initializationOptions.pluginCatalogue`, the catalogue as a JSON object beside `zenwave`, or the notification

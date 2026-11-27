@@ -131,7 +131,7 @@ dsl-kotlin:
 zenwave-lsp:
 
 - [ ] **FX/8** Publish explorer findings on open flows as warnings with the trace as related information, without repeating a finding the walk reports on the same line and member; an *incomplete* run is one information on the `flow` line ([FX-R9](../dsl-kotlin/flow-explorer.md#fx-r9)). After FX/3 and FV/4 (which wires the walk and the re-lint on ZDL change). **Can advance with the defaults.**
-- [ ] **FX/9** A request that returns the exploration JSON of a flow ([FX-R7](../dsl-kotlin/flow-explorer.md#fx-r7)), with its entry in the [wire reference](../flows/lsp-visualization-requests.md#wire-reference). After FX/8. **Can advance.**
+- [ ] **FX/9** (on branch 2026-11-27, zenwave-lsp `feature/fx-lsp` 128b732, wire row added) A request that returns the exploration JSON of a flow ([FX-R7](../dsl-kotlin/flow-explorer.md#fx-r7)), with its entry in the [wire reference](../flows/lsp-visualization-requests.md#wire-reference). After FX/8. **Can advance.**
 - [ ] **FX/13** Requests for the state graph ([FX-R11](../dsl-kotlin/flow-explorer.md#fx-r11)) and a finding's trace diagram ([FX-R12](../dsl-kotlin/flow-explorer.md#fx-r12)), with the semantics switches as optional parameters on these and on FX/9 ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)), in the wire reference. After FX/9, FX/10 and FX/11. **Can advance.**
 
 dsl-kotlin and dsl-views, added 2026-11-27:
