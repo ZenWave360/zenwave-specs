@@ -114,6 +114,7 @@ Decisions 2026-11-27:
 - **FX-D3** Visuals now: a counterexample as a sequence diagram ([FX-R12](../dsl-kotlin/flow-explorer.md#fx-r12)), and replayed step by step on the EventFlow diagram ([FX-R13](../dsl-kotlin/flow-explorer.md#fx-r13)).
 - **FX-D4** Agent tools go through the language server, with no Java: server requests, VS Code language model tools, and a Node command line for agents outside the editor ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)). No zenwave-sdk plugin.
 - **FX-D5** The prototype of [FX-T2](../dsl-kotlin/flow-explorer.md#fx-t2) was written by AI agents, not by the owner.
+- **FX-D6** (owner 2026-11-28) [FX-G9](../dsl-kotlin/flow-explorer.md#fx-g9): `@transition` rows that chain run in separate steps (`rowChaining=steps`, the new default); the walk runs them in order. Done with FX/7.
 
 Owner:
 

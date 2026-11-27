@@ -35,7 +35,7 @@ For each aggregate with `@lifecycle`, warnings on the ZDL when: the field or its
 <a id="fv-r4"></a>
 ### FV-R4 (experimental). Each variant of a flow is walked over the lifecycles of its view
 
-For a flow with a view, every variant is walked. Each view member starts as *none*; a creating transition makes it its `to`; a command run on a member applies the transition whose `from` holds the member's current state. Warnings on the ZFL, at the command or the `end` line, when:
+For a flow with a view, every variant is walked. Each view member starts as *none*; a creating transition makes it its `to`; a command run on a member applies the transition whose `from` holds the member's current state, then, if that transition's `to` is the `from` of another transition of the same command, that one too, in order (owner 2026-11-28, [FX-G9](flow-explorer.md#fx-g9)). Warnings on the ZFL, at the command or the `end` line, when:
 - a command runs on a member in a state none of its transitions leaves ("authorizePayment runs on Payment in CAPTURED; it leaves only PENDING");
 - at rest, a member is not in a state the `end` line expects ([ZFL-X3](zfl-language.md#zfl-x3));
 - a member with `[]` ([ZFL-X1](zfl-language.md#zfl-x1)) is checked for every instance, and `none` means no instance exists.

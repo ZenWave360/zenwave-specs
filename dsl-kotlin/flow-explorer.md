@@ -87,7 +87,7 @@ Every point where the languages do not say what happens is a switch with a name 
 | <a id="fx-s4"></a>FX-S4 | `emitsWithoutOutcome` | `alternatives` | `together` | estimate [FX-G1](#fx-g1) |
 | | `outcomeLines` | lines with different `@outcome` are alternatives; events on one line are emitted together | — | user guide (`ZFL-Flow-Language.mdx:178-179`) |
 | <a id="fx-s5"></a>FX-S5 | `targetState` | `rowThenName`: the `@transition` row whose `from` holds the current state and whose `to` names a state the event matches; else the state the event names (`PaymentCaptureFailed` → `CAPTURE_FAILED`), reported as an assumption | `rowOnly` | brief; report 1.3 (21 of 24 by name) |
-| | `rowChaining` | `alternatives`: rows of one method are alternatives chosen by `from` | `chained` | estimate [FX-G9](#fx-g9) |
+| | `rowChaining` | `steps`: the row whose `from` holds the current state runs; if its `to` is the `from` of another row of the same method, that row runs in a later step, so the state in between is visible and other steps can come between them | `alternatives`, `chained` | owner 2026-11-28, [FX-G9](#fx-g9) |
 | <a id="fx-s6"></a>FX-S6 | `outsideFrom` | `silent`: no state change, no event, finding E5, marked assumed | — | owner 2026-11-16 (report 1.9, line 234); [FX-G2](#fx-g2) |
 | | `outsideFromSyntax` | `none`: no syntax is read as a declaration | `transitionRowWithoutTo` | estimate [FX-G2](#fx-g2) |
 | <a id="fx-s7"></a>FX-S7 | `createWhenExists` | `silent` for a single member; a new instance for a `[]` member | `overwrite` | estimate [FX-G3](#fx-g3) |
@@ -406,10 +406,10 @@ The brief's questions, A1 to G8, with their letters kept and the prefix `FX-`. G
 
 <a id="fx-g9"></a>
 **FX-G9.** (Added by the agent.) Several `@transition` rows on one method: alternatives chosen by `from`, or a chain inside one step?
-- Estimate (not decided by the owner): alternatives chosen by the current state.
+- Decided by the owner 2026-11-28: rows that chain run in separate steps (`steps`). *Example:* `authorizePayment` saves `AUTHORIZATION_REQUESTED` in one step; a later step saves `AUTHORIZED`, `DECLINED` or `FAILED` and emits its event; the expiry timer can fire in between and see a payment in flight. Rejected: `alternatives` (Payment stays in `AUTHORIZATION_REQUESTED`, most Arcadia E1 and E5 findings were this) and `chained` in one step (the state in between is never seen, so the race with the expiry is lost).
 - Why: `authorizePayment` has a creating row and a row from `AUTHORIZATION_REQUESTED` (`payments-processing-domain-model.zdl:126-127`), and `reauthorizePayment` rows from `FAILED` and from `AUTHORIZATION_REQUESTED` (`:136-137`); the commit that added the second says it "commits AUTHORIZATION_REQUESTED first" (modulith-api 53687b5), which reads as a chain. FV-D5's default picks the row by `from`.
-- Switch: `rowChaining`, default `alternatives`.
-- What changes if wrong: with `chained`, `reauthorizePayment` from `FAILED` reaches `AUTHORIZED` in one step: E5 findings on `reauthorizePayment` go away, and FV-R4 should change in the same way.
+- Switch: `rowChaining`, default `steps`; `alternatives` and `chained` stay for comparison.
+- Effect: `reauthorizePayment` from `FAILED` goes to `AUTHORIZATION_REQUESTED`, then in a later step to its outcome. The walk ([FV-R4](state-machines.md#fv-r4)) runs the chain in order, since it has no interleaving.
 
 <a id="fx-g10"></a>
 **FX-G10.** (Added by the agent.) What state does a member start in when no command of the flow creates it?
