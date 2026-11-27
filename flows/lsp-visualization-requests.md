@@ -362,7 +362,7 @@ reaches it, so an IDE client offering the choice has nothing to send.
 
 A client SHALL be able to ask `zenwave/preview` for a ZDL document's diagrams rather than its page, and the server SHALL produce only what was asked for, so that a page does not pay for every diagram. A representation MAY name a group, so a
 client can offer two selectors ([MP-R25](../zenwave-platform-vscode/model-preview.md#mp-r25)) without reading ids. A server SHALL advertise this, so a client does not offer it to one that lacks it. Provisional names: param `mode`, `docs` by default or `diagrams`;
-representation field `group`; capability `experimental.previewModes`.
+representation field `group`; capability `experimental.previewModes`. A state machine representation MAY carry `problems`, `[{ severity, message, state? }]`, the [FV-R3](../dsl-kotlin/state-machines.md#fv-r3) warnings drawn in it ([FV-R7](../dsl-kotlin/state-machines.md#fv-r7)), for the client to list under the diagram; it is absent when there are none and on every other representation.
 
 <a id="lvr-r18"></a>
 ### LVR-R18 (proposed). A flow's view can be asked for by variant, or with saved positions
