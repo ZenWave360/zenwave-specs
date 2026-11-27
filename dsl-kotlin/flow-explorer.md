@@ -2,7 +2,7 @@
 
 <a id="flow-explorer"></a>
 
-**Status:** experimental, written 2026-11-22 from the owner's brief of the same day. Nothing is built. The owner has **not** answered the questions below: every default that rests on one of them is the agent's estimate, marked as such, and none is a rule *exists* or *proposed*. The owner decided on 2026-11-22 that an explorer is later work ([FV-D3](../work/backlog.md) (c)); this document describes it so it can be scheduled, and [FX/1](../work/backlog.md) asks whether it starts now. Like [ZFL-X1 to ZFL-X4](zfl-language.md#zfl-x1) and the [state machine rules](state-machines.md), these rules may change or be rolled back, and the user docs do not describe them.
+**Status:** experimental, written 2026-11-22 from the owner's brief of the same day. Nothing is built. On 2026-11-27 the owner decided that the explorer starts, after the walk of [FV/3](../work/backlog.md) is fixed, and accepted the agent's estimates below as the defaults ([FX-D1 to FX-D5](../work/backlog.md)); an estimate stays marked as one, and changing it is a one-line change of a switch ([FX-R3](#fx-r3)). Like [ZFL-X1 to ZFL-X4](zfl-language.md#zfl-x1) and the [state machine rules](state-machines.md), these rules may change or be rolled back, and the user docs do not describe them.
 
 ## What it is
 
@@ -12,9 +12,9 @@ Why this before TLA+: once ZFL-X1 to X4 exist the structural part is mechanical,
 
 ## Scope
 
-**In:** one instance; the ZFL-X view, timers and expected end states; ZDL lifecycles, transitions, `withEvents`; interleaving of deliveries and timers; checks E1 to E8; a JSON result and diagnostics with traces; the interface of a data extension.
+**In:** one instance; the ZFL-X view, timers and expected end states; ZDL lifecycles, transitions, `withEvents`; interleaving of deliveries and timers; checks E1 to E8; a JSON result and diagnostics with traces; the explored state graph as JSON ([FX-R11](#fx-r11)); a counterexample as a sequence diagram ([FX-R12](#fx-r12)) and replayed on the EventFlow diagram ([FX-R13](#fx-r13)); tools for agents through the language server, with no Java ([FX-R14](#fx-r14)); the interface of a data extension.
 
-**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2); any visual (the [FV-D6](../work/backlog.md) visuals may consume the result later).
+**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2); drawing the whole state graph and navigating it interactively (later; [FX-R11](#fx-r11) is its input); a Java CLI through zenwave-sdk.
 
 ## How it relates to the state machine rules
 
@@ -31,9 +31,11 @@ The explorer does not replace the walk: the walk names a variant and stays cheap
 
 | Repository | Owns |
 | --- | --- |
-| dsl-kotlin | the explorer, the semantics object, the checks, the JSON result, the data extension interface (common code, JVM and JS, as [FV-R6](state-machines.md#fv-r6)) |
-| zenwave-lsp | running it on open flows, publishing its findings as warnings, a request that returns the result |
-| vistas, VS Code | nothing in v1; [FV-R8](state-machines.md#fv-r8) and [FV-R9](state-machines.md#fv-r9) may later count explorer findings |
+| dsl-kotlin | the explorer, the semantics object, the checks, the JSON result, the state graph JSON, the data extension interface (common code, JVM and JS, as [FV-R6](state-machines.md#fv-r6)) |
+| dsl-views | the sequence diagram of a trace ([FX-R12](#fx-r12)) |
+| zenwave-lsp | running it on open flows, publishing its findings as warnings, the requests for the result, the state graph and the trace diagram ([FX-R14](#fx-r14)) |
+| vistas | highlighting a trace step on the EventFlow diagram ([FX-R13](#fx-r13)) |
+| VS Code | the trace replay controls, and the agent tools over the server's requests ([FX-R14](#fx-r14)); [FV-R8](state-machines.md#fv-r8) and [FV-R9](state-machines.md#fv-r9) may later count explorer findings |
 
 ## How it works today
 
@@ -41,7 +43,7 @@ The explorer does not replace the walk: the walk names a variant and stays cheap
 **FX-T1.** No explorer exists in dsl-kotlin. Checked 2026-11-22 on the local `develop` of `dsl-kotlin` (96019df, not pushed): no class named `*Explor*` or `*Walk*` under `dsl-kotlin/src/commonMain/kotlin`. The variant model of [EF-R25](../flows/eventflow.md#ef-r25) is in `eventflow/view/ZflFlowVariants.kt` and `FlowVariantTree.kt`; the ZFL-X linters are under `zfl/lint/`. FV/2 and FV/3 are being written on `feature/fv-state-machines`, not read here.
 
 <a id="fx-t2"></a>
-**FX-T2.** The prototype is `04_explore.py` (401 lines of Python) with `repair.py`, in `ivangsa.com/src/content/articles/2026-11-12-whats-wrong-with-spec-driven-development-and-how-to-fix-it.formal-verification-findings-wild-files/`. It reads a JSON extract of the ZFL and ZDL (`model.json`), runs BFS over every interleaving for one order, and judges final states with invariants written by hand from the flow's javadoc (`04_explore.py:334-352`). It does not implement `and` joins (`:70-71`) nor `on … call` (`:195-196`). Its outputs: 220 states under the report's first reading, 274 under the owner's (`out_07_named_zfl.txt:42`, `out_07_named_zfl_caller-continues.txt:44`), 312 states and 0 bad final states for the repair of section 1.9f (`out_07_named_zfl_repaired2_caller-continues.txt:48,60`). Read 2026-11-22.
+**FX-T2.** The prototype, written by AI agents for the formal verification report and not by the owner, is `04_explore.py` (401 lines of Python) with `repair.py`, in `ivangsa.com/src/content/articles/2026-11-12-whats-wrong-with-spec-driven-development-and-how-to-fix-it.formal-verification-findings-wild-files/`. It reads a JSON extract of the ZFL and ZDL (`model.json`), runs BFS over every interleaving for one order, and judges final states with invariants written by hand from the flow's javadoc (`04_explore.py:334-352`). It does not implement `and` joins (`:70-71`) nor `on … call` (`:195-196`). Its outputs: 220 states under the report's first reading, 274 under the owner's (`out_07_named_zfl.txt:42`, `out_07_named_zfl_caller-continues.txt:44`), 312 states and 0 bad final states for the repair of section 1.9f (`out_07_named_zfl_repaired2_caller-continues.txt:48,60`). Read 2026-11-22.
 
 <a id="fx-t3"></a>
 **FX-T3.** The Arcadia files of the report are not the files of today. The report ran on 2026-11-15/16 (report line 3); `arcadia-editions-architecture/business-flows/place-order-flow.zfl` changed after it in e1c5cab, 9e6e8de and 55b4a30 (2026-11-17), and the modulith ZDLs in 3758ff3, 158b8db, d80c596 (2026-11-17), 53687b5 and 6f314e2 (2026-11-18). Today's flow already has the repairs: `expireReservation` with `getPaymentStatus`, `OrderConfirmationRejected`, `cancelFulfillment` (`place-order-flow.experimental.zfl:167-176, 291-297, 322-326`). The flow the report read is `place-order-flow.zfl` at 915d073 (2026-10-14). Checked with `git log` 2026-11-22.
@@ -136,7 +138,7 @@ The loop warning of [FX-S9](#fx-s9) is an information, not a check: "retryPaymen
 <a id="fx-r7"></a>
 ### FX-R7 (experimental). The result is JSON, and every finding carries a trace
 
-The result has a summary per start (result, states, transitions, states at rest, good and bad states at rest, the semantics used) and a list of findings. Each finding has its check id, its message, its source range and a trace. Each trace step gives the command (or the timer), its source line, the events emitted and the state diff. Assumptions the run made (a state matched by name, a silent command outside `from`) are listed on the step that made them. The [FV-D6](../work/backlog.md) visuals may read it; drawing it is not part of this work.
+The result has a summary per start (result, states, transitions, states at rest, good and bad states at rest, the semantics used) and a list of findings. Each finding has its check id, its message, its source range and a trace. Each trace step gives the command (or the timer), its source line, the events emitted and the state diff. Assumptions the run made (a state matched by name, a silent command outside `from`) are listed on the step that made them. Each trace step also carries the id of the state it reaches in the state graph ([FX-R11](#fx-r11)), and the ids of the EventFlow nodes and edges it crosses, which [FX-R13](#fx-r13) highlights.
 
 *Example:*
 
@@ -172,6 +174,26 @@ The explorer is in `dsl-kotlin`, common code, beside the walk ([FV-R6](state-mac
 ### FX-R10 (experimental). A construct the explorer does not explore makes the result incomplete, not ok
 
 Until the work for `and` joins and `async call` is done ([FX/4](../work/backlog.md)), and for any construct this version cannot explore (a `timer at` on a field of a member with no lifecycle, a flow with neither a view nor services when `implicitView` is `off`), the start that reaches it answers *incomplete* and names the construct and its line. *Example:* a flow with `when InventoryReserved and PaymentAuthorized do confirmOrder` (`ZFL-Flow-Language.mdx:609`) answers *incomplete: `and` join not explored, line 609* until FX/4.
+
+<a id="fx-r11"></a>
+### FX-R11 (experimental). The explored state graph can be asked for, as JSON
+
+For one start, the explorer can return the graph it explored. A node is a state ([FX-R4](#fx-r4)): its id, each member's state, the pending deliveries, the armed timers, the ends reached, and whether it is at rest and good or bad. An edge is a step ([FX-R5](#fx-r5)): its kind (delivery, async call, timer), the command or timer, its source line, the events it emits, and the assumptions it made. Ids are stable: the same input gives the same ids, from the canonical order of [FX-R5](#fx-r5), so a debugging session or a later view can refer to a state across runs of an unchanged flow. The graph is cut at `stateCap`, and says so. It is for debugging now and is the input of a later interactive view of the state graph, which is not part of this work. *Example:* Arcadia from `StartOrderCheckout` gives a few hundred nodes; the node a D1 trace ends in is at rest and bad, and its id is the last state id of that trace ([FX-R7](#fx-r7)).
+
+<a id="fx-r12"></a>
+### FX-R12 (experimental). A counterexample is shown as a sequence diagram
+
+`dsl-views` turns one trace of [FX-R7](#fx-r7) into a Mermaid `sequenceDiagram`, with the same participants as the flow's sequence diagrams ([EF-R20](../flows/eventflow.md#ef-r20)): each step is the command or timer with the events it emits, a note gives the state change, and the step that breaks the check is marked with the check id. The server returns it for a finding, and the ZFL preview shows it from the finding's hover or code action. *Example:* the D1 trace reads `startOrderCheckout → authorizePayment → expireReservation (timer) → … → cancelOrder`, with a note `Payment: AUTHORIZED→CAPTURED` and `E3 at orderCancelled` on the last step.
+
+<a id="fx-r13"></a>
+### FX-R13 (experimental). A counterexample can be replayed step by step on the EventFlow diagram
+
+From a finding, VS Code opens the flow's EventFlow diagram (the full diagram, not a variant) and highlights the nodes and edges of the current step of the trace, dimming the rest; next and previous move through the steps, and a step shows its state change and assumptions beside the diagram. vistas highlights a given list of node and edge ids; it does not compute the trace. *Example:* stepping through D1 lights `authorizePayment`, then the `expireReservation` timer, then `cancelOrder`, and the last step shows `E3: Payment CAPTURED, expected VOIDED`.
+
+<a id="fx-r14"></a>
+### FX-R14 (experimental). Agents use the explorer through the language server, with no Java
+
+The explorer runs where the server runs, on Node and in the browser, so it needs no Java. The server has requests for the result ([FX-R7](#fx-r7)), the state graph ([FX-R11](#fx-r11)) and a trace's sequence diagram ([FX-R12](#fx-r12)), each with the semantics switches as optional parameters ([FX-R3](#fx-r3)), so a caller can ask "and with `delivery = atLeastOnce`?". VS Code offers them to agents in the editor as language model tools (`contributes.languageModelTools`, `vscode.lm.registerTool`): explore a flow, get the state graph, explain a finding. For agents outside the editor during assisted coding, a command line on Node from the npm package of the server is the way, not zenwave-sdk. *Example:* an agent in VS Code asked to "check the place order flow" calls the explore tool, reads the D1 trace, proposes an `unless` on the timer, edits the flow and calls the tool again to see the finding gone.
 
 ## Acceptance
 
