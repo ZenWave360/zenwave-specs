@@ -57,7 +57,7 @@ FV-R3 to FV-R5 and the ZFL-X linters are in `dsl-kotlin` (common code, JVM and J
 <a id="fv-r7"></a>
 ### FV-R7 (experimental). A state machine diagram shows one aggregate and its problems
 
-The ZDL Diagrams *state machines* kind ([MP-R25](../zenwave-platform-vscode/model-preview.md#mp-r25)) draws an aggregate's lifecycle as a Mermaid `stateDiagram-v2`: transitions labelled with their command, the initial state from `[*]`, terminal states to `[*]`, unreachable states dashed, faulty transitions in red; the FV-R3 findings for that aggregate are listed under the diagram. It is shown on demand, from the preview.
+The ZDL Diagrams *state machines* kind ([MP-R25](../zenwave-platform-vscode/model-preview.md#mp-r25)) draws an aggregate's lifecycle as a Mermaid `stateDiagram-v2`: transitions labelled with their command, the initial state from `[*]`, terminal states to `[*]`, unreachable states dashed, states outside the enum in red, faulty transitions with ⚠ after their label (Mermaid state diagrams cannot colour one edge); the FV-R3 findings for that aggregate are listed under the diagram. It is shown on demand, from the preview.
 
 <a id="fv-r8"></a>
 ### FV-R8 (experimental). The variant tree marks failing paths
