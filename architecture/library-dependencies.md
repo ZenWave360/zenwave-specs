@@ -123,6 +123,41 @@ The SDK takes only `-jvm` artifacts from Maven Central. `zenwave-sdk-cli` brings
 
 The SDK does not use the lsp or the vistas.
 
+## 4. The architecture graph
+
+```mermaid
+flowchart TB
+    subgraph ARCH["zenwave-architecture"]
+        agraph["architecture-graph<br/>services, aggregates, events,<br/>commands, flows, who emits and consumes"]
+        manifest["architecture-manifest<br/>loads the manifest, catalogs<br/>its artifacts, reads the APIs"]
+    end
+    subgraph DSL["dsl-kotlin"]
+        dsl["dsl-kotlin<br/>ZDL and ZFL parser"]
+    end
+    subgraph JSRP["json-schema-ref-parser-kmp"]
+        jsrp["json-schema-ref-parser-kmp<br/>YAML/JSON with $ref"]
+    end
+    mf[/"zenwave manifest .yml"/]
+    zdl[/"ZDL models"/]
+    zfl[/"ZFL flows"/]
+    apis[/"AsyncAPI and OpenAPI"/]
+
+    agraph --> manifest
+    agraph --> dsl
+    manifest --> jsrp
+    manifest -.reads.-> mf
+    jsrp -.reads.-> apis
+    dsl -.reads.-> zdl
+    dsl -.reads.-> zfl
+```
+
+The graph is built in `architecture-graph` from four kinds of files:
+- **The manifest**: `architecture-manifest` loads it and catalogs its artifacts.
+- **ZDL and ZFL**: read by `dsl-kotlin`, for aggregates, commands, events and flows.
+- **AsyncAPI and OpenAPI**: read by `architecture-manifest` through `json-schema-ref-parser-kmp`, to know which operations each service sends, receives or calls.
+
+It does not use `asyncapi-parser-kmp`, `dsl-views` or `dsl-docs`. Above it are `workspace-runtime`, which the language server uses, and `workspace-mcp` and `workspace-cli`; the SDK's `event-catalog-generator` uses it directly.
+
 ## Versions pinned today
 
 | Consumer | ZenWave library | Version |
