@@ -7,7 +7,7 @@ An arrow `A --> B` reads "A depends on B". The label on a box is its repository.
 ## 1. The DSL: parser, diagrams and documents
 
 ```mermaid
-flowchart BT
+flowchart TB
     subgraph DSL["dsl-kotlin"]
         dsl["dsl-kotlin<br/><small>ZDL/ZFL parser, model, validation,<br/>walk and flow explorer</small>"]
         views["dsl-views<br/><small>diagrams: Mermaid, EventFlow, state machines</small>"]
@@ -22,7 +22,7 @@ flowchart BT
 ## 2. Up to Visual Studio Code
 
 ```mermaid
-flowchart BT
+flowchart TB
     subgraph JSRP["json-schema-ref-parser-kmp"]
         jsrp["json-schema-ref-parser-kmp"]
     end
@@ -77,7 +77,7 @@ The lsp is not published to Maven Central. VS Code takes it through npm, and the
 ## 3. Up to ZenWave SDK
 
 ```mermaid
-flowchart BT
+flowchart TB
     subgraph JSRP["json-schema-ref-parser-kmp"]
         jsrp["json-schema-ref-parser-kmp-jvm"]
     end
