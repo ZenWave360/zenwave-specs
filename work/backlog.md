@@ -182,14 +182,14 @@ Block CO-A, dsl-kotlin, the language (one branch `feature/command-outcomes`; foc
 - [x] **CO/A2** (dsl-kotlin `feature/command-outcomes` 454f1b3, 2026-12-11, not merged) Validator: primitive return types ([CO-R2](../dsl-kotlin/command-outcomes.md#co-r2)); `@commitOn` read into `commitOn` and checked ([CO-R3](../dsl-kotlin/command-outcomes.md#co-r3)).
 - [x] **CO/A3** (dsl-kotlin `feature/command-outcomes` 454f1b3, 2026-12-11, not merged) `@success`/`@failure` into `outcomes` ([CO-R4](../dsl-kotlin/command-outcomes.md#co-r4), [CO-R7](../dsl-kotlin/command-outcomes.md#co-r7)) on methods and aggregate commands, and the CO-R5/CO-R6 warnings, beside the FV-R3 checks in `zdl/statemachine`.
 - [x] **CO/A4** (454f1b3: formatter round-trip; JS node tests green, 11/11; the JS model is untyped maps, no TS types to change) Formatter keeps `Type | E1 | E2` on the signature line ([formatter spec](../dsl-kotlin/formatter-spec.md)); JS export and TypeScript types carry the new fields.
-- [ ] **CO/A5** Example: `voidPayment` with outcomes in a test fixture and in the Arcadia payments ZDL on a branch (not merged into Arcadia until the owner says so).
+- [x] **CO/A5** (2026-12-11: dsl-kotlin a5762e6 fixture `explore/arcadia/today/payments-processing-domain-model.outcomes.zdl`; arcadia-editions-modulith-api `feature/command-outcomes` 8df6d74, not merged) Example: `voidPayment` with outcomes in a test fixture and in the Arcadia payments ZDL on a branch (not merged into Arcadia until the owner says so).
 
 Block CO-B, dsl-kotlin and dsl-views, the checker and the graph (after CO-A; reviewer gpt-6.1-sol, path logic):
 
 - [x] **CO/B1** (dsl-kotlin `feature/command-outcomes` 2026-12-11; trace/graph outcome field pending) Walk ([FV-R4](../dsl-kotlin/state-machines.md#fv-r4)) and explorer pick the branch from outcomes ([CO-R9](../dsl-kotlin/command-outcomes.md#co-r9)); trace steps and graph edges carry the outcome.
 - [x] **CO/B2** (same commit; rejection events not emitted yet) Declared rejections outside `from` ([CO-R10](../dsl-kotlin/command-outcomes.md#co-r10)); `outsideFromSyntax` gets the value `outcomes`, its new default. Closes FX/5.
 - [x] **CO/B3** (same commit; dsl-views) dsl-views: state machine diagram edges per outcome, rejections listed ([CO-R11](../dsl-kotlin/command-outcomes.md#co-r11)).
-- [ ] **CO/B4** Re-run FX/7 acceptance with the CO/A5 Arcadia branch; record which findings outcomes remove (AC2's three bad states, FV-D8's `stockGone`).
+- [x] **CO/B4** (2026-12-11, `ArcadiaOutcomesAcceptanceTest`: no CO-R6 warnings; 36 `open` assumptions → 0; E5 reauthorizePayment in RETRY_EXHAUSTED gone; one E1 the open branches hid appears: stuck with Order CANCELLED, StockReservation RELEASED, Payment VOIDED, line 275, to triage. FV-D8 `stockGone` and AC2 not re-run: they read the report revision) Re-run FX/7 acceptance with the CO/A5 Arcadia branch; record which findings outcomes remove (AC2's three bad states, FV-D8's `stockGone`).
 
 Block CO-C, zenwave-lsp and VS Code (small; after CO-A is published as a snapshot):
 

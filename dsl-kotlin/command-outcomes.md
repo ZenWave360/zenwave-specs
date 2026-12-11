@@ -73,7 +73,7 @@ Both annotations are optional and repeatable, on service methods and on aggregat
 
 As the other state machine checks ([FV-R3](state-machines.md#fv-r3)), warnings on the ZDL, at the outcome or the name that fails:
 - a `to` or `from` outside the rows ([CO-R5](#co-r5)); an event not in `withEvents`; a `returns` that is not the return type; an `error` that is not in the union;
-- once a method has one outcome, every pair (`from`, `to`) of its rows, every event of `withEvents` and every error of its union must appear in some outcome: each one missing is a warning ("VOID_FAILED from CAPTURE_FAILED has no outcome");
+- once a method has one outcome, every pair (`from`, `to`) of its rows (except a `to` that another row of the method leaves: a step of a chain, [FX-G9](flow-explorer.md#fx-g9)), every event of `withEvents` and every error of its union must appear in some outcome: each one missing is a warning ("VOID_FAILED from CAPTURE_FAILED has no outcome");
 - a `@failure` with a `to` whose `error` is not in `@commitOn`: "VOID_FAILED is not saved: VoidFailed rolls back";
 - a `@failure` with `events` whose `error` is not in `@commitOn`: the events are rolled back with it;
 - two outcomes whose `from` overlap (an omitted `from` holds for every state), with the same `to` and events; two rejections (no `to`) are told apart by their error.
