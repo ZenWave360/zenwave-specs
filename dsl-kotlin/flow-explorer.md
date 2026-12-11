@@ -361,6 +361,7 @@ The brief's questions, A1 to G8, with their letters kept and the prefix `FX-`. G
 - Why: the owner's statement (report line 234); no ZDL in Arcadia or Pista Aberta has a row with `emits:` (checked 2026-11-22).
 - Switch: `outsideFromSyntax`, default `none`.
 - What changes if wrong: with `transitionRowWithoutTo`, declared cases leave E5 and their events join the traces; FX-AC5 "removing a row gives E5" depends on it.
+- Proposed answer (owner design, 2026-12-11, not built): a `@failure` without `to`, [CO-R10](command-outcomes.md#co-r10), instead of a `@transition` row without `to`.
 
 <a id="fx-g3"></a>
 **FX-G3.** A creation command (no `from`) when the aggregate already exists: ignored, an error, or another aggregate?

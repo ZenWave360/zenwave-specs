@@ -103,7 +103,7 @@ Tasks, once the decisions are taken (drafts; ids kept):
 - [x] **FV/5** (local develop 2026-11-28) zenwave-lsp and dsl-views: the state machine diagram with problem styling (FV-D6 1). Per flow with the variant highlighted (FV-D6 2) is not scheduled.
 - [x] **FV/6** (local develop 2026-11-28) vistas and VS Code: ✗ marks in the variant tree (FV-D6 3), inlay hints on `end` (FV-D6 4).
 - [ ] **FV/7** Arcadia: run it on `place-order-flow.experimental.zfl` against the modulith ZDLs; record what it finds (D4-type defects) without fixing the ZDLs.
-Open after FV/3 (owner, not urgent):- [ ] **FV-D8** Should a transition depend on the command's outcome (`@outcome`, response)? Today it applies whatever the response; this causes `stockGone` ending with Order CREATED and most "missing no-op" findings.- [ ] **FV-D9** May an armed timer fire after the last step, once the instance is at rest?- [ ] **FV-D10** Under "every instance", does an earlier FAILED notification fail an outcome that expects SENT?- [ ] **FV-D11** Is 64 extra walks per variant the right bound?- [ ] **FV-D12** Should dsl-docs show the FV-R3 warnings in its Problems sections? zenwave-lsp also maps every non-WARNING severity to ERROR, so INFO (terminal states) needs a fix there first.
+Open after FV/3 (owner, not urgent):- [ ] **FV-D8** Should a transition depend on the command's outcome (`@outcome`, response)? Today it applies whatever the response; this causes `stockGone` ending with Order CREATED and most "missing no-op" findings. **Proposed answer 2026-12-11:** yes, for methods with outcomes, [CO-R9](../dsl-kotlin/command-outcomes.md#co-r9).- [ ] **FV-D9** May an armed timer fire after the last step, once the instance is at rest?- [ ] **FV-D10** Under "every instance", does an earlier FAILED notification fail an outcome that expects SENT?- [ ] **FV-D11** Is 64 extra walks per variant the right bound?- [ ] **FV-D12** Should dsl-docs show the FV-R3 warnings in its Problems sections? zenwave-lsp also maps every non-WARNING severity to ERROR, so INFO (terminal states) needs a fix there first.
 
 Flow explorer (FV-D3 c, the explorer part), drafted 2026-11-22 from the owner's brief: rules [FX-R1 to FX-R14](../dsl-kotlin/flow-explorer.md#fx-r1). Started by the owner 2026-11-27 (FX-D1 to FX-D5). Order: FV/3 fixed and merged first; FX/2 → FX/3 → FX/10 → FX/6 → FX/7 and FX/11 in dsl-kotlin and dsl-views; FX/8 → FX/9 → FX/13 in zenwave-lsp, after FX/3 and FV/4; FX/12 in vistas and VS Code, and FX/14 in VS Code, after FX/13; FX/15 last.
 
@@ -145,6 +145,82 @@ vistas and VS Code, added 2026-11-27:
 - [x] **FX/12** (local develop 2026-11-27) Replay a finding's trace on the full EventFlow diagram: vistas highlights given node and edge ids and dims the rest; VS Code opens it from the finding, with next and previous and the step's state change ([FX-R13](../dsl-kotlin/flow-explorer.md#fx-r13)). Also the trace sequence diagram in the ZFL preview from the finding (FX-R12). After FX/13. **Can advance.**
 - [x] **FX/14** (local develop 2026-11-27) VS Code language model tools over the server requests: explore a flow, get the state graph, explain a finding ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)). After FX/13. **Can advance.**
 - [x] **FX/15** (local develop 2026-11-28) A Node command line from the server's npm package for agents outside the editor ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)). After FX/13. **Lower priority.**
+
+## Command outcomes, agreed 2026-12-11
+
+<a id="command-outcomes"></a>
+
+Rules: [command outcomes](../dsl-kotlin/command-outcomes.md) CO-R1 to CO-R15, all proposed. Goal: stable, then a release of dsl-kotlin and the SDK (with the Kotlin and Quarkus customizations) carrying it and what dsl-kotlin already has. It answers [FV-D8](#towards-formal-verification-experimental-opened-2026-11-22) for methods with outcomes ([CO-R9](../dsl-kotlin/command-outcomes.md#co-r9)) and [FX-G2](../dsl-kotlin/flow-explorer.md#fx-g2) ([CO-R10](../dsl-kotlin/command-outcomes.md#co-r10)), which unblocks FX/5.
+
+Decisions (owner, 2026-12-11):
+
+- <a id="co-d1"></a>**CO-D1** The language states every result of a command: a union `Type | Error1 | Error2`, with `void` written when there are errors and optional when there are none. Generated code throws exceptions now; a sealed result (Either style) is later, as a generator option, since it forces a `switch` on every caller.
+- <a id="co-d2"></a>**CO-D2** No new keyword: errors are names in the union, and the commit policy is an annotation on the method, `@commitOn(VoidFailed, Other)`, no brackets. Exceptions are unchecked; commit errors get the framework's no-rollback attribute.
+- <a id="co-d3"></a>**CO-D3** `@transition` stays a cartesian product of `from` and `to`; `@success` and `@failure` narrow it, with an optional `from` when the branch depends on the start state (option 2 of the discussion; rejected: one `@transition` row per `from`).
+- <a id="co-d4"></a>**CO-D4** Generators never read `@success`/`@failure`: they are optional, for whoever builds the full graph.
+- <a id="co-d5"></a>**CO-D5** A return type may be a primitive (standard field type).
+- <a id="co-d6"></a>**CO-D6** `@transition` keeps its `to`.
+- <a id="co-d7"></a>**CO-D7** An error is an `output` (its data) or a name declared nowhere (message only). The exception wraps the output, `<Error>Exception` with `getError()`, so the output stays a plain DTO (option b; rejected: the output itself extending `RuntimeException`, which breaks its reuse and its JSON).
+- <a id="co-d8"></a>**CO-D8** No `name:` on outcomes: UIs navigate by result type (`onSuccess`, `onFailure` keyed by error), and ZFL `@outcome` stays local to its `do` block. `zdl-to-openapi` declares the errors as responses ([CO-R15](../dsl-kotlin/command-outcomes.md#co-r15)).
+
+<a id="co-release"></a>**CO-REL, release 1.12.0 (owner, 2026-12-11).** dsl-kotlin `1.12.0` ships what it already has (25 local commits not on `origin/develop`, checked 2026-12-11: FV/2 to FV/5, FX/2 to FX/11, the pattern fix) **and** the CO grammar (CO-A, CO-B). The SDK stabilises in a couple of days after it; its `feature/template-set-manifest` is being merged. **No release until the owner says so.**
+
+- [x] **CO-REL/1** Version `1.12.0`; release notes drafted in `dsl-kotlin/release-notes/release-notes.v1.12.0.md` (2026-12-11), updated as CO lands.
+- [ ] **CO-REL/2** On the owner's word: dsl-kotlin push `develop`, full JVM+JS build, release; then zenwave-lsp and VS Code bump if they ship in it.
+- [ ] **CO-REL/3** zenwave-sdk: bump dsl-kotlin to the release, full build with generated-project tests, release; then zenwave-quarkus against it.
+
+Owner, before block CO-A:
+
+- [x] **CO/0.1** (owner 2026-12-11: "command outcomes puede ir en la gramática") Confirm the grammar diff of [CO-R1](../dsl-kotlin/command-outcomes.md#co-r1): `service_method_return: (ID | ID ARRAY | ID OPTIONAL) (OR ID)*;` (language change).
+- [ ] **CO/0.2** Answer [CO-Q1, CO-Q3, CO-Q4](../dsl-kotlin/command-outcomes.md#co-q1) (proposals given; CO-Q2 answered by CO-D7).
+- [ ] **CO/0.3** SDK base branch: `feature/template-set-manifest` is 53 commits ahead of `develop` and 0 behind (checked 2026-12-11). Proposal: branch `feature/command-outcomes` from it, merge `feature/template-set-manifest` into `develop` first, then this one; the template-set docs (gaps 35, 36, 38) are on it.
+- [ ] **CO/0.4** Kotlin customization: today `zenwave-sdk/plugins/customizations/kotlin-backend-application` (hbs + Java helpers), no template set. Which external repository, and is its template set part of this release? Quarkus is `zenwave-quarkus` (hbs jar on `main`); same question for a template-set version.
+
+Block CO-A, dsl-kotlin, the language (one branch `feature/command-outcomes`; focused tests per task, full JVM+JS build at block end):
+
+- [x] **CO/A1** (dsl-kotlin `feature/command-outcomes` 454f1b3, 2026-12-11, not merged) Grammar and listener: the union and `void` ([CO-R1](../dsl-kotlin/command-outcomes.md#co-r1)), `errors` in the model with locations ([CO-R7](../dsl-kotlin/command-outcomes.md#co-r7)); duplicate error is a problem. Existing fixtures produce an identical model (regression test over every `.zdl` in test resources).
+- [x] **CO/A2** (dsl-kotlin `feature/command-outcomes` 454f1b3, 2026-12-11, not merged) Validator: primitive return types ([CO-R2](../dsl-kotlin/command-outcomes.md#co-r2)); `@commitOn` read into `commitOn` and checked ([CO-R3](../dsl-kotlin/command-outcomes.md#co-r3)).
+- [x] **CO/A3** (dsl-kotlin `feature/command-outcomes` 454f1b3, 2026-12-11, not merged) `@success`/`@failure` into `outcomes` ([CO-R4](../dsl-kotlin/command-outcomes.md#co-r4), [CO-R7](../dsl-kotlin/command-outcomes.md#co-r7)) on methods and aggregate commands, and the CO-R5/CO-R6 warnings, beside the FV-R3 checks in `zdl/statemachine`.
+- [x] **CO/A4** (454f1b3: formatter round-trip; JS node tests green, 11/11; the JS model is untyped maps, no TS types to change) Formatter keeps `Type | E1 | E2` on the signature line ([formatter spec](../dsl-kotlin/formatter-spec.md)); JS export and TypeScript types carry the new fields.
+- [ ] **CO/A5** Example: `voidPayment` with outcomes in a test fixture and in the Arcadia payments ZDL on a branch (not merged into Arcadia until the owner says so).
+
+Block CO-B, dsl-kotlin and dsl-views, the checker and the graph (after CO-A; reviewer gpt-6.1-sol, path logic):
+
+- [x] **CO/B1** (dsl-kotlin `feature/command-outcomes` 2026-12-11; trace/graph outcome field pending) Walk ([FV-R4](../dsl-kotlin/state-machines.md#fv-r4)) and explorer pick the branch from outcomes ([CO-R9](../dsl-kotlin/command-outcomes.md#co-r9)); trace steps and graph edges carry the outcome.
+- [x] **CO/B2** (same commit; rejection events not emitted yet) Declared rejections outside `from` ([CO-R10](../dsl-kotlin/command-outcomes.md#co-r10)); `outsideFromSyntax` gets the value `outcomes`, its new default. Closes FX/5.
+- [x] **CO/B3** (same commit; dsl-views) dsl-views: state machine diagram edges per outcome, rejections listed ([CO-R11](../dsl-kotlin/command-outcomes.md#co-r11)).
+- [ ] **CO/B4** Re-run FX/7 acceptance with the CO/A5 Arcadia branch; record which findings outcomes remove (AC2's three bad states, FV-D8's `stockGone`).
+
+Block CO-C, zenwave-lsp and VS Code (small; after CO-A is published as a snapshot):
+
+- [ ] **CO/C1** (partial 2026-12-11: VS Code `feature/command-outcomes` 66ce896 highlights `void`, `|` already was; the CO-R6 warnings reach the editor with the dsl bump, nothing to add in the server. ZDL has no annotation completion today, only rules: completion for these keys is new work, not started) Bump dsl; completion and hover for `@commitOn`, `@success`, `@failure` keys and values (states, events, errors of the method); the TextMate grammar highlights `void` and the union. Packaged smoke at block end.
+
+Block CO-D, zenwave-sdk (branch per CO/0.3; after CO-A is published as a snapshot):
+
+- [ ] **CO/D1** Bump dsl-kotlin; the model in the generator context and in template sets has `errors`, `commitOn` ([CO-R14](../dsl-kotlin/command-outcomes.md#co-r14)).
+- [ ] **CO/D2** backend-application-default: one `<Error>Exception` per error, wrapping its output when it has one, `@throws` in the inbound port javadoc, `noRollbackFor` on JPA and MongoDB methods ([CO-R12](../dsl-kotlin/command-outcomes.md#co-r12)); generated-project tests that compile.
+- [ ] **CO/D3** Primitive return types without mapper calls ([CO-R13](../dsl-kotlin/command-outcomes.md#co-r13)); check the OpenAPI and AsyncAPI generators do not break on a primitive return.
+- [ ] **CO/D4** Template-set docs (`TEMPLATE-SETS.md`, gap 38) and the `sample` set: errors and `commitOn`; a test that the sample set renders them.
+- [ ] **CO/D5** A test that adding outcomes to a ZDL changes no generated file ([CO-R8](../dsl-kotlin/command-outcomes.md#co-r8)).
+- [ ] **CO/D6** `zdl-to-openapi`: a response per error, status from `errors:` on the HTTP annotation or `422`, the output's schema or a shared `ErrorResponse`, `oneOf` per status ([CO-R15](../dsl-kotlin/command-outcomes.md#co-r15)).
+- [ ] **CO/D7** `openapi-controllers`: the handler from each `<Error>Exception` to its status and body (CO-R15); in the Kotlin and Quarkus customizations with CO/E1 and CO/F1.
+
+Block CO-E, Kotlin customization (repository per CO/0.4; after CO/D2):
+
+- [ ] **CO/E1** hbs + helpers: exceptions as Kotlin classes, `noRollbackFor = [X::class]`, primitive returns. Generated-project test compiles.
+- [ ] **CO/E2** Template-set version, if CO/0.4 says it is in the release.
+
+Block CO-F, Quarkus customization, `zenwave-quarkus` (after CO/D2):
+
+- [ ] **CO/F1** hbs + helpers: exceptions, `@Transactional(dontRollbackOn = …)`, primitive returns; `e2e` project compiles and its tests pass.
+- [ ] **CO/F2** Template-set version, if CO/0.4 says it is in the release.
+
+Block CO-G, release (owner supervises; dual publish: Central `-jvm` only plus maven-releases):
+
+- [ ] **CO/G1** Flip CO-R1 to CO-R14 to *exists* as each lands; user docs for the union, `@commitOn` and the rollback caveat of CO-R12 (outcomes stay undocumented while FV/FX are experimental, or are documented as experimental: owner).
+- [ ] **CO/G2** Release dsl-kotlin, then zenwave-lsp and VS Code, then zenwave-sdk with the Kotlin customization, then zenwave-quarkus against the released SDK.
+
+Order: CO/0 → CO-A → (CO-B ∥ CO-C ∥ CO-D) → (CO-E ∥ CO-F) → CO-REL on the owner's word → CO-G. CO-B is not needed by the SDK.
 
 ## dsl-kotlin: visual ZFL editing
 
