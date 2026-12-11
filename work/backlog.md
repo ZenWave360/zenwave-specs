@@ -186,10 +186,10 @@ Block CO-A, dsl-kotlin, the language (one branch `feature/command-outcomes`; foc
 
 Block CO-B, dsl-kotlin and dsl-views, the checker and the graph (after CO-A; reviewer gpt-6.1-sol, path logic):
 
-- [x] **CO/B1** (dsl-kotlin `feature/command-outcomes` 2026-12-11; trace/graph outcome field pending) Walk ([FV-R4](../dsl-kotlin/state-machines.md#fv-r4)) and explorer pick the branch from outcomes ([CO-R9](../dsl-kotlin/command-outcomes.md#co-r9)); trace steps and graph edges carry the outcome.
-- [x] **CO/B2** (same commit; rejection events not emitted yet) Declared rejections outside `from` ([CO-R10](../dsl-kotlin/command-outcomes.md#co-r10)); `outsideFromSyntax` gets the value `outcomes`, its new default. Closes FX/5.
+- [x] **CO/B1** (dsl-kotlin `feature/command-outcomes` 2026-12-11) Walk ([FV-R4](../dsl-kotlin/state-machines.md#fv-r4)) and explorer pick the branch from outcomes ([CO-R9](../dsl-kotlin/command-outcomes.md#co-r9)); trace steps and graph edges carry the outcome.
+- [x] **CO/B2** (2026-12-11) Declared rejections outside `from` ([CO-R10](../dsl-kotlin/command-outcomes.md#co-r10)); `outsideFromSyntax` gets the value `outcomes`, its new default. Closes FX/5.
 - [x] **CO/B3** (same commit; dsl-views) dsl-views: state machine diagram edges per outcome, rejections listed ([CO-R11](../dsl-kotlin/command-outcomes.md#co-r11)).
-- [x] **CO/B4** (2026-12-11, `ArcadiaOutcomesAcceptanceTest`: no CO-R6 warnings; 36 `open` assumptions → 0; E5 reauthorizePayment in RETRY_EXHAUSTED gone; one E1 the open branches hid appears: stuck with Order CANCELLED, StockReservation RELEASED, Payment VOIDED, line 275, to triage. FV-D8 `stockGone` and AC2 not re-run: they read the report revision) Re-run FX/7 acceptance with the CO/A5 Arcadia branch; record which findings outcomes remove (AC2's three bad states, FV-D8's `stockGone`).
+- [x] **CO/B4** (2026-12-11, `ArcadiaOutcomesAcceptanceTest`: no CO-R6 warnings; 36 `open` assumptions → 0; E5 reauthorizePayment in RETRY_EXHAUSTED gone; the E1 the open branches hid (Order CANCELLED, line 275) was a FX-S5 `namedByEvent` guess on confirmOrder; Order outcomes remove it, the stuck run with Payment RETRY_EXHAUSTED and two Order E5 on CANCELLED: no finding added. FV-D8 `stockGone` and AC2 not re-run: they read the report revision) Re-run FX/7 acceptance with the CO/A5 Arcadia branch; record which findings outcomes remove (AC2's three bad states, FV-D8's `stockGone`).
 
 Block CO-C, zenwave-lsp and VS Code (small; after CO-A is published as a snapshot):
 
