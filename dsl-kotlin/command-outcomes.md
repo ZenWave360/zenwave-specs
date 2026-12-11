@@ -118,7 +118,7 @@ The SDK generates one exception class per distinct error, extending `RuntimeExce
 | --- | --- |
 | Java, Spring (JPA and MongoDB) | `@Transactional(noRollbackFor = { VoidFailedException.class })` |
 | Kotlin, Spring | `@Transactional(noRollbackFor = [VoidFailedException::class])` |
-| Java, Quarkus | `@Transactional(dontRollbackOn = { VoidFailedException.class })` (not yet: [CO/F1](../work/backlog.md)) |
+| Java, Quarkus | `@Transactional(dontRollbackOn = { VoidFailedException.class })` (exists) |
 
 Unchecked, so callers do not change ([CO-D2](../work/backlog.md#co-d2)). A commit error only commits on the method that declares it: a caller running in the same transaction without the attribute marks the transaction rollback-only. The generated service methods are the boundary, so this matters only to hand-written callers, and the user docs say so. *Example:* `throw new VoidFailedException(new VoidFailed().withReason("gateway timeout"))` in `voidPayment` saves `VOID_FAILED`; the same exception thrown in a hand-written `@Transactional` caller that lacks the attribute rolls it back.
 

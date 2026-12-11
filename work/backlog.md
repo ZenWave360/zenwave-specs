@@ -203,7 +203,7 @@ Block CO-D, zenwave-sdk (branch per CO/0.3; after CO-A is published as a snapsho
 - [x] **CO/D4** (2026-12-11: zenwave-sdk `feature/command-outcomes` a91aa94a, not merged) Template-set docs (`TEMPLATE-SETS.md`, gap 38) and the `sample` set: errors and `commitOn`; a test that the sample set renders them.
 - [x] **CO/D5** (2026-12-11: zenwave-sdk `feature/command-outcomes` bbc3022b, not merged) A test that adding outcomes to a ZDL changes no generated file ([CO-R8](../dsl-kotlin/command-outcomes.md#co-r8)).
 - [x] **CO/D6** (2026-12-11: zenwave-sdk `feature/command-outcomes` 28efafb9, not merged) `zdl-to-openapi`: a response per error, status from `errors:` on the HTTP annotation or `422`, the output's schema or a shared `ErrorResponse`, `oneOf` per status ([CO-R15](../dsl-kotlin/command-outcomes.md#co-r15)).
-- [ ] **CO/D7** (partial 2026-12-11: zenwave-sdk `feature/command-outcomes` 21a2db1e Java, 6e707645 Kotlin; Quarkus with CO/F1) `openapi-controllers`: the handler from each `<Error>Exception` to its status and body (CO-R15); in the Kotlin and Quarkus customizations with CO/E1 and CO/F1.
+- [x] **CO/D7** (2026-12-11: zenwave-sdk `feature/command-outcomes` 21a2db1e Java, 6e707645 Kotlin; zenwave-quarkus `feature/command-outcomes` d0809c8 `@ServerExceptionMapper`) `openapi-controllers`: the handler from each `<Error>Exception` to its status and body (CO-R15); in the Kotlin and Quarkus customizations with CO/E1 and CO/F1.
 
 Block CO-E, Kotlin customization (repository per CO/0.4; after CO/D2):
 
@@ -212,7 +212,7 @@ Block CO-E, Kotlin customization (repository per CO/0.4; after CO/D2):
 
 Block CO-F, Quarkus customization, `zenwave-quarkus` (after CO/D2):
 
-- [ ] **CO/F1** hbs + helpers: exceptions, `@Transactional(dontRollbackOn = …)`, primitive returns; `e2e` project compiles and its tests pass.
+- [x] **CO/F1** (2026-12-11: zenwave-quarkus `feature/command-outcomes` 90280f5, 4fe46d2, d0809c8) hbs + helpers: exceptions, `@Transactional(dontRollbackOn = …)`, primitive returns; `e2e` project compiles and its tests pass.
 - [ ] **CO/F2** Template-set version, if CO/0.4 says it is in the release.
 
 Block CO-G, release (owner supervises; dual publish: Central `-jvm` only plus maven-releases):
