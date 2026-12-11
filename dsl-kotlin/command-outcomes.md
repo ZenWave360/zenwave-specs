@@ -86,7 +86,7 @@ A method without outcomes gets none of these warnings.
 Each service method in the model, on JVM and JS alike, gains `errors` (a list of `{ name, output }`, `output` true when the error is an `output`; empty when there are none), `commitOn` (a list, empty when there is no annotation) and `outcomes`. `returnType` is `null` for `void`, as today for no return. Each outcome is `{ kind: "success" | "failure", from: [..] | null, to: S | null, returns: T | null, error: E | null, events: [..] }`, with `from` `null` when omitted, and a source location. The annotations also stay in `options` and `optionsList`, as every annotation does. Aggregate commands gain `outcomes`. The template-set documentation of the SDK describes these fields (gap 38 of `TEMPLATE-SETS-GAPS.md`).
 
 <a id="co-r8"></a>
-### CO-R8 (proposed). Generators read the signature and `commitOn`, never the outcomes
+### CO-R8 (exists). Generators read the signature and `commitOn`, never the outcomes
 
 A generator reads `returnType`, `errors` and `commitOn`. Adding, changing or removing `@success` and `@failure` does not change a generated file.
 
@@ -110,30 +110,30 @@ In the state machine diagram ([FV-R7](state-machines.md#fv-r7)), a method with o
 ## Generated code
 
 <a id="co-r12"></a>
-### CO-R12 (proposed). Each error is an unchecked exception that carries its output, and commit errors do not roll back
+### CO-R12 (exists). Each error is an unchecked exception that carries its output, and commit errors do not roll back
 
-The SDK generates one exception class per distinct error, extending `RuntimeException`, named `<Error>Exception` unless the name already ends in `Exception` or `Error`, in one package per module. An error that is an `output` gets a constructor taking that output and a `getError()` returning it; the output stays a plain DTO, generated as every output, so it may also be used as a return type or elsewhere. An error declared nowhere gets a message constructor only ([CO-D7](../work/backlog.md#co-d7)). The service interface documents the errors it may throw. A method with `@commitOn` gets its framework's no-rollback attribute for those classes:
+The SDK generates one exception class per distinct error, extending `RuntimeException`, named `<Error>Exception` unless the name already ends in `Exception`, or in `Error` for an error that is not an `output` (an output `GatewayError` gets `GatewayErrorException`, so the exception never takes its DTO's name), in one package per module. An error that is an `output` gets a constructor taking that output and a `getError()` returning it; the output stays a plain DTO, generated as every output, so it may also be used as a return type or elsewhere. An error declared nowhere gets a message constructor only ([CO-D7](../work/backlog.md#co-d7)). The service interface documents the errors it may throw. A method with `@commitOn` gets its framework's no-rollback attribute for those classes:
 
 | Target | Generated |
 | --- | --- |
 | Java, Spring (JPA and MongoDB) | `@Transactional(noRollbackFor = { VoidFailedException.class })` |
 | Kotlin, Spring | `@Transactional(noRollbackFor = [VoidFailedException::class])` |
-| Java, Quarkus | `@Transactional(dontRollbackOn = { VoidFailedException.class })` |
+| Java, Quarkus | `@Transactional(dontRollbackOn = { VoidFailedException.class })` (not yet: [CO/F1](../work/backlog.md)) |
 
 Unchecked, so callers do not change ([CO-D2](../work/backlog.md#co-d2)). A commit error only commits on the method that declares it: a caller running in the same transaction without the attribute marks the transaction rollback-only. The generated service methods are the boundary, so this matters only to hand-written callers, and the user docs say so. *Example:* `throw new VoidFailedException(new VoidFailed().withReason("gateway timeout"))` in `voidPayment` saves `VOID_FAILED`; the same exception thrown in a hand-written `@Transactional` caller that lacks the attribute rolls it back.
 
 <a id="co-r15"></a>
-### CO-R15 (proposed). OpenAPI declares a response per error, and controllers map exceptions to it
+### CO-R15 (exists). OpenAPI declares a response per error, and controllers map exceptions to it
 
 `zdl-to-openapi` adds one response per error to the operation of a method: the status comes from the method's HTTP annotation, `@post(errors: { VoidFailed: 409, PaymentNotFound: 404 })`, and defaults to `422`; an error that is an `output` has that output's schema as body, an error declared nowhere a shared `ErrorResponse` schema (message and error name), added once to `components`. Errors with the same status are one response whose schema is a `oneOf`. `openapi-controllers` generates the handler that turns each `<Error>Exception` into its status, with `getError()` or the message as body. *Example:* `voidPayment` gets `"409"` with `$ref: VoidFailed` and `"404"` with `$ref: ErrorResponse`.
 
 <a id="co-r13"></a>
-### CO-R13 (proposed). A primitive return type is generated as its wrapper
+### CO-R13 (exists). A primitive return type is generated as its wrapper
 
 `count() Long` is generated as `Long count()` in Java, `fun count(): Long` in Kotlin, with no mapper call for the return. `?` gives `Optional<Long>` in Java and `Long?` in Kotlin, as for other types.
 
 <a id="co-r14"></a>
-### CO-R14 (proposed). Template sets see the same fields
+### CO-R14 (exists). Template sets see the same fields
 
 `method.errors` (with the output of each), the exception class name of each error, `method.commitOn` and the wrapper type of a primitive return are in the model a template set receives, with the helpers the Java templates use, so a set generates the same exceptions and attributes as the built-in templates. *Example:* the Quarkus set renders `dontRollbackOn` from `method.commitOn`.
 

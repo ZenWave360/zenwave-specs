@@ -197,17 +197,17 @@ Block CO-C, zenwave-lsp and VS Code (small; after CO-A is published as a snapsho
 
 Block CO-D, zenwave-sdk (branch per CO/0.3; after CO-A is published as a snapshot):
 
-- [ ] **CO/D1** Bump dsl-kotlin; the model in the generator context and in template sets has `errors`, `commitOn` ([CO-R14](../dsl-kotlin/command-outcomes.md#co-r14)).
-- [ ] **CO/D2** backend-application-default: one `<Error>Exception` per error, wrapping its output when it has one, `@throws` in the inbound port javadoc, `noRollbackFor` on JPA and MongoDB methods ([CO-R12](../dsl-kotlin/command-outcomes.md#co-r12)); generated-project tests that compile.
-- [ ] **CO/D3** Primitive return types without mapper calls ([CO-R13](../dsl-kotlin/command-outcomes.md#co-r13)); check the OpenAPI and AsyncAPI generators do not break on a primitive return.
-- [ ] **CO/D4** Template-set docs (`TEMPLATE-SETS.md`, gap 38) and the `sample` set: errors and `commitOn`; a test that the sample set renders them.
-- [ ] **CO/D5** A test that adding outcomes to a ZDL changes no generated file ([CO-R8](../dsl-kotlin/command-outcomes.md#co-r8)).
-- [ ] **CO/D6** `zdl-to-openapi`: a response per error, status from `errors:` on the HTTP annotation or `422`, the output's schema or a shared `ErrorResponse`, `oneOf` per status ([CO-R15](../dsl-kotlin/command-outcomes.md#co-r15)).
-- [ ] **CO/D7** `openapi-controllers`: the handler from each `<Error>Exception` to its status and body (CO-R15); in the Kotlin and Quarkus customizations with CO/E1 and CO/F1.
+- [x] **CO/D1** (2026-12-11: zenwave-sdk `feature/command-outcomes` f60cd5e4, not merged) Bump dsl-kotlin; the model in the generator context and in template sets has `errors`, `commitOn` ([CO-R14](../dsl-kotlin/command-outcomes.md#co-r14)).
+- [x] **CO/D2** (2026-12-11: zenwave-sdk `feature/command-outcomes` bbc3022b, not merged) backend-application-default: one `<Error>Exception` per error, wrapping its output when it has one, `@throws` in the inbound port javadoc, `noRollbackFor` on JPA and MongoDB methods ([CO-R12](../dsl-kotlin/command-outcomes.md#co-r12)); generated-project tests that compile.
+- [x] **CO/D3** (2026-12-11: zenwave-sdk `feature/command-outcomes` bbc3022b 28efafb9 21a2db1e, not merged) Primitive return types without mapper calls ([CO-R13](../dsl-kotlin/command-outcomes.md#co-r13)); check the OpenAPI and AsyncAPI generators do not break on a primitive return.
+- [x] **CO/D4** (2026-12-11: zenwave-sdk `feature/command-outcomes` a91aa94a, not merged) Template-set docs (`TEMPLATE-SETS.md`, gap 38) and the `sample` set: errors and `commitOn`; a test that the sample set renders them.
+- [x] **CO/D5** (2026-12-11: zenwave-sdk `feature/command-outcomes` bbc3022b, not merged) A test that adding outcomes to a ZDL changes no generated file ([CO-R8](../dsl-kotlin/command-outcomes.md#co-r8)).
+- [x] **CO/D6** (2026-12-11: zenwave-sdk `feature/command-outcomes` 28efafb9, not merged) `zdl-to-openapi`: a response per error, status from `errors:` on the HTTP annotation or `422`, the output's schema or a shared `ErrorResponse`, `oneOf` per status ([CO-R15](../dsl-kotlin/command-outcomes.md#co-r15)).
+- [ ] **CO/D7** (partial 2026-12-11: zenwave-sdk `feature/command-outcomes` 21a2db1e Java, 6e707645 Kotlin; Quarkus with CO/F1) `openapi-controllers`: the handler from each `<Error>Exception` to its status and body (CO-R15); in the Kotlin and Quarkus customizations with CO/E1 and CO/F1.
 
 Block CO-E, Kotlin customization (repository per CO/0.4; after CO/D2):
 
-- [ ] **CO/E1** hbs + helpers: exceptions as Kotlin classes, `noRollbackFor = [X::class]`, primitive returns. Generated-project test compiles.
+- [x] **CO/E1** (2026-12-11: zenwave-sdk `feature/command-outcomes` 6e707645; e2e c99b30b2, not merged) hbs + helpers: exceptions as Kotlin classes, `noRollbackFor = [X::class]`, primitive returns. Generated-project test compiles.
 - [ ] **CO/E2** Template-set version, if CO/0.4 says it is in the release.
 
 Block CO-F, Quarkus customization, `zenwave-quarkus` (after CO/D2):
