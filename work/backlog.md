@@ -193,7 +193,7 @@ Block CO-B, dsl-kotlin and dsl-views, the checker and the graph (after CO-A; rev
 
 Block CO-C, zenwave-lsp and VS Code (small; after CO-A is published as a snapshot):
 
-- [ ] **CO/C1** (partial 2026-12-11: VS Code `feature/command-outcomes` 66ce896 highlights `void`, `|` already was; the CO-R6 warnings reach the editor with the dsl bump, nothing to add in the server. ZDL has no annotation completion today, only rules: completion for these keys is new work, not started) Bump dsl; completion and hover for `@commitOn`, `@success`, `@failure` keys and values (states, events, errors of the method); the TextMate grammar highlights `void` and the union. Packaged smoke at block end.
+- [/] **CO/C1** (2026-12-11: VS Code `feature/command-outcomes` 66ce896 highlights `void`, `|` already was; the CO-R6 warnings reach the editor with the dsl bump. zenwave-lsp `feature/command-outcomes` 3effb9f + fix: completion of keys and values (from the method below; `@failure(from:)` offers every state of the enum) and hover on the three annotations, JVM+JS green. Pending: packaged VS Code smoke at block end) Bump dsl; completion and hover for `@commitOn`, `@success`, `@failure` keys and values (states, events, errors of the method); the TextMate grammar highlights `void` and the union. Packaged smoke at block end.
 
 Block CO-D, zenwave-sdk (branch per CO/0.3; after CO-A is published as a snapshot):
 
