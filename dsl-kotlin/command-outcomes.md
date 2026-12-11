@@ -130,7 +130,7 @@ Unchecked, so callers do not change ([CO-D2](../work/backlog.md#co-d2)). A commi
 <a id="co-r13"></a>
 ### CO-R13 (exists). A primitive return type is generated as its wrapper
 
-`count() Long` is generated as `Long count()` in Java, `fun count(): Long` in Kotlin, with no mapper call for the return. `?` gives `Optional<Long>` in Java and `Long?` in Kotlin, as for other types.
+`count() Long` is generated as `Long count()` in Java, `fun count(): Long` in Kotlin, with no mapper call for the return. `?` gives `Optional<Long>` in Java and `Long?` in Kotlin, as for other types. A `Blob`, `AnyBlob` or `ImageBlob` return is `byte[]` in Java and `ByteArray` in Kotlin; `zdl-to-openapi` declares it as a binary download (`string`/`binary`, `Content-Disposition`), as `@filedownload`, and the controller returns it as a `ByteArrayResource`. `TextBlob` is `String`.
 
 <a id="co-r14"></a>
 ### CO-R14 (exists). Template sets see the same fields
@@ -146,7 +146,7 @@ Unchecked, so callers do not change ([CO-D2](../work/backlog.md#co-d2)). A commi
 ## Open questions
 
 <a id="co-q1"></a>
-**CO-Q1.** The package of the generated exceptions. Proposal: `<basePackage>.core.inbound.errors`, beside the inbound port that declares them.
+**CO-Q1.** The package of the generated exceptions. Proposal: `<basePackage>.core.inbound.errors`, beside the inbound port that declares them. Answered by the owner 2026-12-11: layout key `inboundErrorsPackage`, beside `inboundDtosPackage` (an error's output stays in the inbound dtos package, so nothing outbound depends on it); each layout names it as its dtos package, singular or plural: `core.inbound.errors` (default, clean hexagonal), `service.errors` (layered), `errors` (simple domain), `<inbound>.error` (clean architecture, hexagonal). An outbound adapter does not throw these: it throws its own exception and the service translates it.
 
 <a id="co-q2"></a>
 **CO-Q2.** An error with the name of an entity, input, output, event or enum: an error of the model, a warning, or allowed? Answered by the owner 2026-12-11: an `output` is the error's data; any other type is an error of the model ([CO-R1](#co-r1), [CO-R12](#co-r12)).
