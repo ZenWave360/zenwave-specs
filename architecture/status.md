@@ -57,7 +57,7 @@ is the useful fact.
 **Not settled: these need a decision or work.**
 
 <a id="st-q1"></a>
-**ST-Q1. The two servers have different surfaces.** `lsp-jvm` answers `zenwave/conceptAt` and
+**ST-Q1. The two servers have different surfaces.** *Closed for `conceptAt` and `workspaceStatus` (lsp 2026-12-15): both servers answer them from `lsp-core` and advertise `ZenwaveCustomRequests.ALL`.* Before: `lsp-jvm` answers `zenwave/conceptAt` and
 `zenwave/workspaceStatus`, and `lsp-js` does not, against
 [decision 0002](../decisions/0002-server-advertises-its-requests.md). The VS Code client, the only one
 on a wire, therefore cannot offer concepts at a position and resolves the manifest itself.

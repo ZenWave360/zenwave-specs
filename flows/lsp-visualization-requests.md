@@ -99,7 +99,7 @@ the IDE clients rests on this one.
 <a id="lvr-r5"></a>
 ### LVR-R5 (partial). A client can request the conceptual hierarchy of a document
 
-*State: The hierarchy exists. Telling a client where the manifest is exists only as `workspaceStatus` on `lsp-jvm`, so the VS Code client resolves it itself.*
+*State: The hierarchy exists. `zenwave/workspaceStatus` tells a client where the manifest is on both servers (lsp 2026-12-15); the VS Code client still resolves it itself.*
 
 The server SHALL, for a document it recognises, return the hierarchy of concepts
 that document takes part in, as a tree. Each node SHALL carry a stable
@@ -159,7 +159,7 @@ question about what is under it.
 <a id="lvr-r8"></a>
 ### LVR-R8 (partial). A client can ask which architectural concepts a position belongs to
 
-*State: `zenwave/conceptAt` exists on `lsp-jvm`, not on `lsp-js`.*
+*State: `zenwave/conceptAt` answers on both servers, as the object of [D28](../work/owner-decisions-2026-11-12.md) (lsp 2026-12-15).*
 
 The server SHALL, given a position in a document, report the architectural
 concepts that position belongs to, each named as the architecture names it. Where
@@ -338,7 +338,7 @@ one request at a time, and a much shorter debounce would keep the server busy wh
 <a id="lvr-r16"></a>
 ### LVR-R16 (proposed). A client can restrict content resolution to one declared source
 
-*State: `ManifestLoadOptions` does not reach the loader; the initialisation options have no field for it.*
+*State: `initializationOptions.zenwave.manifestSource` and `manifestSourceFallback` reach the loader for `zenwave:` resource reads on both servers (lsp 2026-12-15). Not done: diagnostics (`ArchitectureManifestParser`) still use the declared order, and a choice changed after `initialize` is not taken up.*
 
 A client SHALL be able to tell the server, when it initialises the connection and
 when the choice changes, to resolve content from one of the sources the manifest
@@ -397,7 +397,12 @@ The names the rules above deliberately don't fix. See [decision 0007](../decisio
 | `zenwave/flowStateGraph` | as `zenwave/flowExploration`, plus `start?`, required when the flow has several starts | the state graph of that start ([FX-R11](../dsl-kotlin/flow-explorer.md#fx-r11)): `{ flow, start, semantics, complete, cut, checks, nodes, edges }`; a node lists in `continuations` the commands with a row still to run, when there are any; an edge's `kind` may be `continuation` |
 | `zenwave/flowTrace` | as `zenwave/flowStateGraph`, plus exactly one of `finding: { check, line, subject? }` or `stateId` | `{ mermaid, start, trace }`: the trace of the finding, its last step marked with the check, or the shortest trace to the state, unmarked ([FX-R12](../dsl-kotlin/flow-explorer.md#fx-r12)); steps as in [FX-R7](../dsl-kotlin/flow-explorer.md#fx-r7) |
 | `zenwave/flowWalk` | `{ textDocument: { uri }, flow? }`; without `flow`, the first flow of the document, the one `eventFlowViews` shows, so its variant ids match; an unknown `flow` is an invalid-params error | the walk of [FV-R4](../dsl-kotlin/state-machines.md#fv-r4) and [FV-R5](../dsl-kotlin/state-machines.md#fv-r5) over the winning ZDLs: `{ flow, variants: [{ variantId, title, failing, findings: [{ check, severity, message, line?, member?, command?, states }], boundReached }], endLines: [{ line, outcome, members: [{ member, expected, atRest, reachesExpected, failingVariants }] }] }`; `variantId` is the [EF-R25](eventflow.md#ef-r25) variant id, `line` 1-based; `line`, `member` and `command` are absent, not null, when unknown; `failing` when a finding is a warning; a flow without a view answers empty lists; a client marks variants (FV-R8) from the first flow and asks once per flow for the end-line hints (FV-R9); for [FV-R8](../dsl-kotlin/state-machines.md#fv-r8) and [FV-R9](../dsl-kotlin/state-machines.md#fv-r9) |
-| `zenwave/conceptAt` `zenwave/workspaceStatus` | | **`lsp-jvm` only**, see [ST-Q1](../architecture/status.md#st-q1) |
+| `zenwave/conceptAt` | `{ uri, semanticPath? \| position? }`; no `uri` is `-32602` "uri is required" | `{ concepts: [{ id, kind, name, identityOrigin }], truncated, architectureResolved }`; without a resolved architecture or a symbol, `{ concepts: [], truncated: false, architectureResolved: false }` ([D28](../work/owner-decisions-2026-11-12.md)) |
+| `zenwave/workspaceStatus` | `{}` | `{ state: "none" \| "building" \| "ready" \| "stale" \| "failed", manifestUri?, message? }`; absent fields are omitted |
+
+The manifest source is an initialisation option ([LVR-R16](#lvr-r16)): `initializationOptions.zenwave.manifestSource`, a source the manifest declares (`git`, `workspace`, `apicurio`, `artifactory`, `maven`; blank counts as absent, absent keeps the declared `contentResolution` order), and `manifestSourceFallback`, a boolean read only with `manifestSource`, `true` by default: the chosen source first, then the others in declared order; `false`: only the chosen source. A source the manifest does not declare fails the read with "Preferred source '<name>' is not active in config.contentResolution" and reads nothing. For example `{ "zenwave": { "manifestSource": "git", "manifestSourceFallback": false } }`.
+
+A running server builds the architecture again when the manifest file it uses changes on disk (`workspace/didChangeWatchedFiles`, `file:` manifests only) or when `workspace/didChangeConfiguration` carries `{ settings: { zenwave: { projectManifestUri } } }` with a different manifest; `workspaceStatus` goes through `building`, and open documents get their diagnostics again. The VS Code client does not send `didChangeConfiguration` yet.
 
 The plugin catalogue is not a request: a client sends `initializationOptions.pluginCatalogue`, the catalogue as a JSON object beside `zenwave`, or the notification
 `zenwave/pluginCatalogue` with `{ catalogue }`, listed in `capabilities.experimental.customNotifications`. The server uses the last valid one, or its own. A malformed one is ignored with a warning, and never fails initialisation ([MP-R16](../zenwave-platform-vscode/model-preview.md#mp-r16)).
