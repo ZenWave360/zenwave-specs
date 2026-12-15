@@ -21,8 +21,8 @@ c003 VS Code LSP client               006  VS Code explorer         007  VS Code
 The packages are on npm (checked 2026-10-30): `@zenwave360/dsl` latest `1.10.0`, `@zenwave360/vistas-eventflow` and `vistas-eventflow-webview` latest `0.1.0`, and `@zenwave360/lsp-js` only pre-releases, latest `0.1.0-next.0`. The older task notes saying they are unpublished are out of date.
 
 - [x] The VS Code extension still pins `@zenwave360/dsl` `1.9.0-SNAPSHOT` and `lsp-js` `0.1.0-SNAPSHOT` (`packages/extension/package.json`). Move them to published versions, and `lsp-js` to a real `devDependencies` entry as [decision 0006](../decisions/0006-one-javascript-server-in-the-extension.md) planned. **Done 2026-10-30** on zenwave-platform-vscode `feature/local-sibling-dependencies`: `dsl` 1.10.0, `lsp-js` 0.1.0-next.12.1, the page 0.1.0, all resolved by `npm ci` on a clean clone. Built sibling checkouts are linked over them during development, as the composite builds do in Gradle; see that package's README.
-- [ ] **008/1.1** Who owns the VS Code Marketplace publisher account, and the Open VSX namespace — the requirement cannot be met without both
-- [ ] **008/1.2** Tokens held as repository secrets, with a note of who can rotate them
+- [x] **008/1.1** Who owns the VS Code Marketplace publisher account, and the Open VSX namespace — the requirement cannot be met without both **Closed 2026-12-15:** the publisher is `ZenWave360` on both, created and owned by the owner (D1, [owner decisions 2026-11-12](owner-decisions-2026-11-12.md)).
+- [x] **008/1.2** Tokens held as repository secrets, with a note of who can rotate them **Closed 2026-12-15:** only the owner creates, rotates and uploads publisher tokens; trusted publishing replaces them where available (D2, D23).
 
 ## Decisions to confirm
 
@@ -39,7 +39,7 @@ Agents took these to keep work moving. The code follows them; confirm or change 
 - [x] [0016](../decisions/0016-numbers-from-the-js-parser.md) JS numbers, and whether decimals stay strings Decided 2026-11-12, see [owner decisions](owner-decisions-2026-11-12.md).
 - [x] [LVR-R11](../flows/lsp-visualization-requests.md#lvr-r11) The server keeps composing hierarchy labels as plain, IDE-neutral names Decided 2026-11-12, see [owner decisions](owner-decisions-2026-11-12.md).
 
-- [ ] **DEC/1** Bring each decision document and rule in line with [owner decisions 2026-11-12](owner-decisions-2026-11-12.md), and add the tasks they create (`documentationUrl` for SDK plugins, the visual editor test page, the Systems action in the server).
+- [x] **DEC/1** Bring each decision document and rule in line with [owner decisions 2026-11-12](owner-decisions-2026-11-12.md), and add the tasks they create (`documentationUrl` for SDK plugins, the visual editor test page, the Systems action in the server). **Done 2026-12-15:** decisions 0005, 0008, 0009, 0013, 0014, 0015, 0016 and [DPO-R4](../flows/dsl-parser-output.md#dpo-r4) updated. The tasks it creates already exist: `documentationUrl` (the 0015 line above), the Systems action in the server (PX/5.4, D25) and the visual editor test page (PX/6.4, D26).
 - [x] **DEC/2** Drop `.zenwave/config.yml` (owner, 2026-11-12, D18): the manifest comes from `.vscode/settings.json` or is opened explicitly. Analyse the activation events, manifest resolution ([0014](../decisions/0014-one-manifest-per-workspace.md)), the smokes and the docs that use it, then implement. **Done 2026-11-20**, not merged: zenwave-lsp `feature/drop-zenwave-config` 8aa3a49 (`configUri` gone from the initialization options; `ZenwaveWorkspaceConfig` stays in lsp-core for IntelliJ until [IJ-D4](../roadmap/intellij-update.md#ij-d4)); zenwave-platform-vscode `feature/drop-zenwave-config` 1d0d2e9 (setting → none; no activation event or watcher for the file; a leftover is ignored). Specs: [0014](../decisions/0014-one-manifest-per-workspace.md) amended, [LC-R2, LC-R5](../zenwave-platform-vscode/lsp-client.md#lc-r5), website. Packaged smokes pending until lsp-js is published with 8aa3a49. **Owner, 2026-11-22:** activating only on a ZenWave view or a model is accepted.
 
 ## zenwave-lsp
@@ -252,8 +252,8 @@ Decisions are in [0013](../decisions/0013-platform-capabilities-are-asked-for.md
 
 ## Reviews across repositories
 
-- [ ] **001/1.1** Review with `zenwave-lsp`: are both requests the right shape, and does the initialize result already carry enough for capability discovery? (decision recorded in design.md §Decision (task 1.1), pending review)
-- [ ] **001/1.2** Review with `zenwave-architectural-vistas`: are the two webview changes acceptable, and do they keep JCEF working unchanged? (decision recorded in design.md §Decision (task 1.2), pending review)
+- [x] **001/1.1** Review with `zenwave-lsp`: are both requests the right shape, and does the initialize result already carry enough for capability discovery? (decision recorded in design.md §Decision (task 1.1), pending review) **Closed 2026-12-15:** superseded, both requests are built and used (D15).
+- [ ] **001/1.2** Review with `zenwave-architectural-vistas`: are the two webview changes acceptable, and do they keep JCEF working unchanged? (decision recorded in design.md §Decision (task 1.2), pending review) **Owner 2026-11-12 (D16):** stays a manual check in IntelliJ; expected JCEF-compatible.
 
 ## zenwave-sdk and generation
 
@@ -486,14 +486,14 @@ Groups 1 to 6 built by 2026-11-06, except PX/5.4 (IntelliJ) and PX/6.4 (the visu
 - [x] **PX/5.1** `dsl-kotlin`: an additive mode in `ZflSystemsOrganizer`. [MA-R5](../zenwave-platform-vscode/model-actions.md#ma-r5)
 - [x] **PX/5.2** `zenwave-lsp`: the request's mode and its capability. [LVR-R19](../flows/lsp-visualization-requests.md#lvr-r19)
 - [x] **PX/5.3** VS Code: CodeLens above `systems` and two palette commands, with *Full* asking first. [MA-R5](../zenwave-platform-vscode/model-actions.md#ma-r5)
-- [ ] **PX/5.4** IntelliJ: choose what its action does by default. It removes unused elements today, and the owner understood it not to.
+- [ ] **PX/5.4** IntelliJ: choose what its action does by default. It removes unused elements today, and the owner understood it not to. **Owner 2026-11-12 (D25):** the action is implemented in the language server where possible, the client only invokes it; by default it only adds and removes nothing.
 
 **6. EventFlow variants, then saved positions:**
 
 - [x] **PX/6.1** `dsl-kotlin` and `zenwave-lsp`: list a flow's variants and lay out one on request. Measure ELK on `lsp-js`. [LVR-R18](../flows/lsp-visualization-requests.md#lvr-r18)
 - [x] **PX/6.2** Page and host: the variant dropdown, with additive messages. [EF-R12](../flows/eventflow.md#ef-r12)
 - [x] **PX/6.3** Saved positions: applying them in `dsl-kotlin`, the file in the host, the control in the page, and answering EF-Q9. Defined, pending implementation. [EF-R14](../flows/eventflow.md#ef-r14)
-- [ ] **PX/6.4** Design the visual ZFL editor's placement on what PX/6.1 to 6.3 leave.
+- [ ] **PX/6.4** Design the visual ZFL editor's placement on what PX/6.1 to 6.3 leave. **Owner 2026-11-12 (D26):** first a test page, like the viewer's, to try the editor outside VS Code.
 
 **Test reliability, any time:**
 

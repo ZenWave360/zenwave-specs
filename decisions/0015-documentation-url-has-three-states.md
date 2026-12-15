@@ -1,6 +1,6 @@
 # 0015. A plugin's documentation location has three states
 
-**Status:** accepted by agent 2026-09-16; owner review pending. **Origin:** change 001 task 3.3. **Used by:** [SPC-R1](../flows/sdk-plugin-catalogue.md#spc-r1)
+**Status:** accepted by agent 2026-09-16; confirmed by owner 2026-11-12 (D8, [owner decisions 2026-11-12](../work/owner-decisions-2026-11-12.md)): `documentationUrl` becomes an implementation task. **Origin:** change 001 task 3.3. **Used by:** [SPC-R1](../flows/sdk-plugin-catalogue.md#spc-r1)
 
 ## Decision
 

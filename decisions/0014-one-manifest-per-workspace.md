@@ -1,6 +1,6 @@
 # 0014. One manifest per workspace, and the client never second-guesses resolution
 
-**Status:** accepted; details by agent 2026-09-17, owner review pending. **Origin:** VS Code change 003. **Used by:** [LC-R5](../zenwave-platform-vscode/lsp-client.md#lc-r5), [LC-R6](../zenwave-platform-vscode/lsp-client.md#lc-r6)
+**Status:** accepted; details by agent 2026-09-17, confirmed by owner 2026-11-12 (D7, [owner decisions 2026-11-12](../work/owner-decisions-2026-11-12.md)): the configured manifest wins; ambiguous candidates are not opened, and the user chooses one with *Open Architecture Manifest*. **Origin:** VS Code change 003. **Used by:** [LC-R5](../zenwave-platform-vscode/lsp-client.md#lc-r5), [LC-R6](../zenwave-platform-vscode/lsp-client.md#lc-r6)
 
 ## Decision
 

@@ -75,7 +75,7 @@ inheritance policy without parsing ZDL again.
 *State: Decimals remain strings and CLI values keep their source text. See [decision 0016](../decisions/0016-numbers-from-the-js-parser.md).*
 
 The parsers SHALL report values in their interpreted form — quotes removed from
-strings, numbers as numbers, booleans as booleans — and SHALL NOT change that in
+strings, integers as numbers, decimals as strings ([0016](../decisions/0016-numbers-from-the-js-parser.md)), booleans as booleans — and SHALL NOT change that in
 order to make source text recoverable.
 
 **Examples**

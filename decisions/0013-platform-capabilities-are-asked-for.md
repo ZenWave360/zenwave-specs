@@ -1,6 +1,6 @@
 # 0013. Node is loaded lazily, and a library says what its platform can do
 
-**Status:** accepted by agent 2026-09-16; owner review pending. **Origin:** change 002, tasks 1.1 to 1.3. **Used by:** [KMP browser runtime](../flows/kmp-browser-runtime.md)
+**Status:** accepted by agent 2026-09-16; confirmed by owner 2026-11-12 (D6, [owner decisions 2026-11-12](../work/owner-decisions-2026-11-12.md)): capability discovery is one explicit runtime query. **Origin:** change 002, tasks 1.1 to 1.3. **Used by:** [KMP browser runtime](../flows/kmp-browser-runtime.md)
 
 ## Decision
 

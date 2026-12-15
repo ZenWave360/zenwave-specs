@@ -1,6 +1,6 @@
 # 0009. Mermaid, not PlantUML, generated upstream
 
-**Status:** accepted; the ZDL part by agent 2026-09-16, owner review pending. **Origin:** VS Code project decisions, change 001 task 1.5, VS Code change 005. **Used by:** [MP-R6](../zenwave-platform-vscode/model-preview.md#mp-r6)
+**Status:** accepted; the ZDL part by agent 2026-09-16, confirmed by owner 2026-11-12 (D5, [owner decisions 2026-11-12](../work/owner-decisions-2026-11-12.md)): the ZDL Mermaid output is the diagrams in `dsl-views`, and more are added when needed. **Origin:** VS Code project decisions, change 001 task 1.5, VS Code change 005. **Used by:** [MP-R6](../zenwave-platform-vscode/model-preview.md#mp-r6)
 
 ## Decision
 

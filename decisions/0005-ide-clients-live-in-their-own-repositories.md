@@ -1,6 +1,6 @@
 # 0005. IDE clients live in their own repositories
 
-**Status:** recorded 2026-10-30 from what was built; owner review pending. **Replaces:** the plan in [LSP adapter §10](../zenwave-lsp/lsp-adapter.md#lsp-10).
+**Status:** recorded 2026-10-30 from what was built; confirmed by owner 2026-11-12 (D3, [owner decisions 2026-11-12](../work/owner-decisions-2026-11-12.md)). **Replaces:** the plan in [LSP adapter §10](../zenwave-lsp/lsp-adapter.md#lsp-10).
 
 ## Decision
 
