@@ -277,6 +277,8 @@ Node actions are rules in [EventFlow](../flows/eventflow.md) (EF-R4 to EF-R9), w
 
 ## zenwave-platform-vscode
 
+- [ ] **VSC/smoke-preview** The packaged smoke fails now and then with "The preview page did not answer probe N" (N 40, 42), also on develop 6658093 with `ZENWAVE_SMOKE_TIMEOUT_MS=900000`; the same code passes on a rerun (2026-12-15). Find why the preview page stops answering the probe, or make the probe wait for it.
+- [ ] **VSC/manifest-notify** When the pinned lsp-js handles `didChangeConfiguration` (lsp develop edd5856, unreleased), send `{ settings: { zenwave: { projectManifestUri } } }` instead of restarting the client on a manifest change, and rebuild the file watcher and document selector for the new manifest. Tried and reverted on `feature/manifest-config-change` (3402d54, 22b3609).
 - [ ] **ZVE/4** Embed the reusable visual ZFL editor over the authoritative text document, using guarded edits and native undo/save in both hosts. [Spec](../flows/zfl-visual-editing.md#zve-r4), [gate ES-P5](../roadmap/event-storming-whiteboard.md#es-p5). Upstream prerequisites are phrased and tracked as availability checkboxes in the plan. Verify stale operations, text/canvas refresh, external changes and webview recreation before enabling mutations. Amended 2026-11-05: undo/redo pressed in the webview reaches the document's undo, the only history ([ZVE-R11](../flows/zfl-visual-editing.md#zve-r11)); a stale intent is prepared again once ([ZVE-R15](../flows/zfl-visual-editing.md#zve-r15)), in `zenwave-lsp` or the host as ES-P4 places it.
 
 ### Model preview
