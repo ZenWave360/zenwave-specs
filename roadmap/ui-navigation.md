@@ -1,0 +1,108 @@
+# UI navigation by command result
+
+Where a server-rendered UI goes after a command: the `@ui(onSuccess, onFailure)` annotation on a
+method of a `@ui` service, read by the UI template sets of `zenwave-sdk-template-examples`
+(`springmvc`, `springmvc-jte`, `node-ssr-htmx`). It answers the "Errors in UIs" item of
+[command outcomes](../dsl-kotlin/command-outcomes.md#not-now) and relies on
+[CO-D8](../work/backlog.md#co-d8): outcomes have no `name:`, UIs navigate by result type.
+
+Status 2026-12-16: UN-R1 to UN-R5 exist in the Spring sets; UN-R6 and UN-R7 are proposed.
+Work: [backlog](../work/backlog.md#ui-navigation).
+
+```zdl
+@ui(onSuccess: "paymentDetails", onFailure: { VoidFailed: "paymentDetails", PaymentNotFound: "redirect:paymentsList" })
+voidPayment(id, VoidPaymentInput) Payment | VoidFailed | PaymentNotFound
+```
+
+## Rules
+
+<a id="un-r1"></a>
+### UN-R1 (exists). Default without the annotation
+
+A command redirects (Post/Redirect/Get) with a flash message: to the form page of the aggregate
+when it returns the aggregate, else to the list. A create is a method without id, with an input
+(the aggregate or an `input`), that returns the aggregate; the backend generates its body (`save`)
+only when it is named `create<Entity>`, so models keep the domain words in the input
+(`createSubscription(SubscribeInput)`).
+
+<a id="un-r2"></a>
+### UN-R2 (exists). Pages by convention
+
+A page is named, not declared: `<instancePlural>List` (needs a list method) and
+`<instance>Details` (the form page of an id, needs the get method). An unknown page fails the
+generation.
+
+<a id="un-r3"></a>
+### UN-R3 (exists). Redirect or forward
+
+`"redirect:<page>"` redirects with a flash message (`message` on success, `error` on failure).
+A bare `"<page>"` forwards: the handler of the page renders it in the same request, with the
+message. *node-ssr-htmx:* every command ends in Post/Redirect/Get, so a bare page also redirects.
+
+<a id="un-r4"></a>
+### UN-R4 (exists in the Spring sets). `onFailure` keyed by error
+
+Each key is an error of the method's result union ([CO-R1](../dsl-kotlin/command-outcomes.md#co-r1));
+it gets its own handler before the default one (an error flash back to the form page). An error
+the method does not declare fails the generation, and so does `<instance>Details` on a method
+without id.
+
+<a id="un-r5"></a>
+### UN-R5 (exists in the Spring sets). The route key comes from the method
+
+The detail route and the redirects use the key of the method, not the REST path: `{id}` typed as
+the model id, or the `@naturalId` fields for `method(@natural id)`, one segment each
+(`/{year}/{code}`). A service that mixes id and natural id fails the generation.
+
+<a id="un-r6"></a>
+### UN-R6 (proposed). Redirect to a path with parameters
+
+`"redirect:/customers/{customerId}"`: a value whose page starts with `/` is an application path,
+not prefixed with the `@ui` base, so a command can land on another service's page. Each
+`{param}` is resolved at generation time from, in order:
+
+1. the key of the method (UN-R5): `{id}`, or the natural id fields;
+2. on `onSuccess` of a method that returns the aggregate, a field of the returned aggregate.
+
+An unknown parameter fails the generation. Values are URL-encoded as path segments. A path is
+only valid with `redirect:` (no handler to forward to).
+
+*Cost:* the plan helper of the Spring sets (`springmvc/helpers/ui.js`, shared by jte) parses the
+path into a Java string expression, and each navigate partial gets one more branch; about two
+hours with a test model. `node-ssr-htmx` builds the URL in its `successUrl`; under an hour.
+
+<a id="un-r7"></a>
+### UN-R7 (proposed). `onFailure` in node-ssr-htmx
+
+**Why it is missing.** Not a limit of Node or htmx: `nodejs-rest-api`, the backend under
+`node-ssr-htmx`, does not generate command outcomes yet. It has generic errors (`DomainError`,
+`InvalidTransitionError`, `ConflictError`) and no class per method error, so a route has nothing
+to catch. Today `onFailure` and `@natural id` fail the generation in that set with a message.
+
+**What.** In `nodejs-rest-api`, what the Quarkus set does for command outcomes (port 3d80877 in
+the examples repo, ~230 lines; [CO-R8](../dsl-kotlin/command-outcomes.md#co-r8),
+[CO-R12](../dsl-kotlin/command-outcomes.md#co-r12) to
+[CO-R15](../dsl-kotlin/command-outcomes.md#co-r15)):
+
+- one error class per error of the model (`VoidFailedError extends DomainError`), carrying the
+  error's `output` fields;
+- the service throws them; `@commitOn(...)` commits the transaction before rethrowing;
+- REST: the status of each error (`@post(errors: { VoidFailed: 409 })`) as Problem Details;
+- primitive and `Blob` returns, and REST paths whose id is not named `id` (`{paymentId}`);
+- then in `node-ssr-htmx`: one `instanceof` branch per `onFailure` key, redirecting (UN-R3).
+
+**How.** Exceptions, as [CO-D1](../work/backlog.md#co-d1) decides for now: TypeScript `Error`
+subclasses and `instanceof`, which is how the set already handles `DomainError`. A discriminated
+union result (`{ kind: 'VoidFailed', ... }`, a `switch` the compiler checks) is idiomatic
+TypeScript too; it is the later `errors: sealed` option of command outcomes, not this work. The
+errors come from `helpers.zdl.methodErrors(method)`, already in the SDK (CO-R14): no SDK change.
+
+**Done when** `node-ssr-htmx` generates and builds `models/payments-command-outcomes`.
+
+*Cost:* one to two days, mostly `nodejs-rest-api`; the UI part is small.
+
+## Open questions
+
+<a id="un-q1"></a>
+**UN-Q1.** UN-R6 on `onFailure`: may a path use the fields of the error's `output`
+(`{reason}`)? Proposal: no, only the method key; error data belongs in the message, not the URL.

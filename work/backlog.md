@@ -255,6 +255,17 @@ Decisions are in [0013](../decisions/0013-platform-capabilities-are-asked-for.md
 - [x] **001/1.1** Review with `zenwave-lsp`: are both requests the right shape, and does the initialize result already carry enough for capability discovery? (decision recorded in design.md §Decision (task 1.1), pending review) **Closed 2026-12-15:** superseded, both requests are built and used (D15).
 - [ ] **001/1.2** Review with `zenwave-architectural-vistas`: are the two webview changes acceptable, and do they keep JCEF working unchanged? (decision recorded in design.md §Decision (task 1.2), pending review) **Owner 2026-11-12 (D16):** stays a manual check in IntelliJ; expected JCEF-compatible.
 
+## UI navigation, opened 2026-12-16
+
+<a id="ui-navigation"></a>
+
+Rules: [UI navigation](../roadmap/ui-navigation.md). UN-R1 to UN-R5 exist in `springmvc` and `springmvc-jte` (examples repo `main`, 2026-12-15). Owner: `zenwave-sdk-template-examples`.
+
+- [ ] **UN/1** UN-R6 redirect to a path with parameters in `springmvc` and `springmvc-jte` (`springmvc/helpers/ui.js` `_target`, both `navigate` partials), test model, ARCHITECTURE.
+- [ ] **UN/2** UN-R6 in `node-ssr-htmx` (`helpers/ui.js` `_successUrl`).
+- [ ] **UN/3** UN-R7 command outcomes in `nodejs-rest-api`: error classes, `@commitOn`, REST errors as Problem Details, primitive/`Blob` returns, `{paymentId}` paths; done when `payments-command-outcomes` builds.
+- [ ] **UN/4** UN-R7 `onFailure` in `node-ssr-htmx`, after UN/3; drop the generation error.
+
 ## zenwave-sdk and generation
 
 - [ ] **003/3.6** (optional) Apply the same classification to `BackendApplicationAsyncApiAdaptersGenerator.planOperation` (`hasOneBeanParameter` also requires `paramId == null`). Skip it if it needs changes to the AsyncAPI consumer templates beyond the placeholder. — SKIPPED (not ticked): see report; left for a decision

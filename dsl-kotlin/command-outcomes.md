@@ -141,7 +141,7 @@ Unchecked, so callers do not change ([CO-D2](../work/backlog.md#co-d2)). A commi
 
 - `errors: sealed`: a generator option that returns a sealed result (Either style) instead of throwing ([CO-D1](../work/backlog.md#co-d1)). The union of [CO-R1](#co-r1) is what it would read.
 - Linking an outcome to a ZFL `@outcome` by name, and checking ZFL `on X response Y` against the ZDL errors.
-- Errors in UIs (an `@ui` annotation keyed by result type is being explored elsewhere).
+- Errors in UIs: `@ui(onSuccess, onFailure)` keyed by result type, in the UI template sets: [UI navigation](../roadmap/ui-navigation.md).
 
 ## Open questions
 

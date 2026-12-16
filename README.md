@@ -77,6 +77,7 @@ A capability followed end to end. Breaking one of these breaks another repositor
 - [Resource discovery](roadmap/resource-discovery.md): reaching the documents around an architecture.
 - [Event Storming whiteboard](roadmap/event-storming-whiteboard.md): from the workshop to ZFL: standalone visual ZFL editor, then VS Code integration.
 - [Web Explorer](roadmap/web-explorer.md).
+- [UI navigation by command result](roadmap/ui-navigation.md): `@ui(onSuccess, onFailure)` in the UI template sets; redirect to a path, `onFailure` in node.
 
 ### Decisions
 
