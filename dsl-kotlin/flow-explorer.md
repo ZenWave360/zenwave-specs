@@ -92,7 +92,7 @@ Every point where the languages do not say what happens is a switch with a name 
 | | `outsideFromSyntax` | `none`: no syntax is read as a declaration | `transitionRowWithoutTo` | estimate [FX-G2](#fx-g2) |
 | <a id="fx-s7"></a>FX-S7 | `createWhenExists` | `silent` for a single member; a new instance for a `[]` member | `overwrite` | estimate [FX-G3](#fx-g3) |
 | <a id="fx-s8"></a>FX-S8 | `timers` | [ZFL-X2](zfl-language.md#zfl-x2): armed by the `after` event, disarmed atomically by any `unless` event, may fire at any moment while armed, at most once | — | owner, [FV-D5](../work/backlog.md) |
-| | `unlessRace` | `true`: an armed timer may still fire after one of its `unless` events, as a scheduler's cancellation can lose the race; the flow's `noop` conditions must cover it ([FX-R16](#fx-r16)) | `false`: the `unless` event disarms atomically | owner 2026-12-21, [FX-D10](../work/backlog.md) |
+| | `unlessRace` | `false`: the `unless` event disarms the timer atomically; a disarmed timer never fires and is not pending, as if it had run a `noop` | `true`: an armed timer may still fire once after one of its `unless` events, as a scheduler's cancellation can lose the race; the flow's `noop` conditions must cover it ([FX-R16](#fx-r16)) | owner 2026-12-22, [FX-D15](../work/backlog.md); `true` was the agent's default, kept as an option |
 | | `atTimerArming` | `onCreate`: armed once the member holding the field exists; never re-armed | — | estimate [FX-G7](#fx-g7) |
 | | `legacyTime` | `afterPattern`: a `start` with `@time("… after E [and not A or B …]")` is read as a timer; other texts are plain starts | `off` | estimate [FX-G12](#fx-g12) |
 | <a id="fx-s9"></a>FX-S9 | `retryBound` | `2` executions per command inside one cycle of the policy graph; past it, only outcomes that leave the cycle | any number | brief |
@@ -176,7 +176,7 @@ The explorer is in `dsl-kotlin`, common code, beside the walk ([FV-R6](state-mac
 <a id="fx-r10"></a>
 ### FX-R10 (experimental). A construct the explorer does not explore makes the result incomplete, not ok
 
-Until the work for `and` joins and `async call` is done ([FX/4](../work/backlog.md)), and for any construct this version cannot explore (a `timer at` on a field of a member with no lifecycle, a flow with neither a view nor services when `implicitView` is `off`), the start that reaches it answers *incomplete* and names the construct and its line. *Example:* a flow with `when InventoryReserved and PaymentAuthorized do confirmOrder` (`ZFL-Flow-Language.mdx:609`) answers *incomplete: `and` join not explored, line 609* until FX/4.
+For any construct this version cannot explore (a `timer at` on a field of a member with no lifecycle, a flow with neither a view nor services when `implicitView` is `off`), the start that reaches it answers *incomplete* and names the construct and its line. `and` joins and `async call` are explored since [FX/4](../work/backlog.md) (dsl-kotlin `195dd84`). *Example:* a flow with `timer at Notification.orderId` where Notification has no lifecycle answers *incomplete: timer at a member with no lifecycle*, with its line.
 
 <a id="fx-r11"></a>
 ### FX-R11 (experimental). The explored state graph can be asked for, as JSON
@@ -206,7 +206,14 @@ The explorer reads [ZFL-X5 to ZFL-X7](zfl-language.md#zfl-x5). When a step reach
 <a id="fx-r16"></a>
 ### FX-R16 (experimental). An `unless` is an optimisation; the `noop` is the guarantee
 
-With `unlessRace=true` ([FX-S8](#fx-s8)), an `unless` event marks the timer as cancelled but leaves one more firing possible, as a scheduler's cancel can come after the job started. The firing runs the timer's body, whose `noop` conditions decide. A timer that, under the race, reaches a state its conditions do not cover is found like any other step (E3, E5). *Example:* `timer after OrderCreated "10 minutes" unless PaymentDeclined do expireReservation` with no `noop` on Payment gives a trace where `PaymentDeclined` arrives, `releaseStock` releases the stock, and the timer still fires on a reservation that is no longer RESERVED: E5, unless a `noop` or a declared rejection ([CO-R10](command-outcomes.md#co-r10)) covers it.
+By default an `unless` event disarms the timer, and the implementation of the scheduler is expected to handle the race. With `unlessRace=true` ([FX-S8](#fx-s8)), a check the owner keeps as an option (2026-12-22), an `unless` event marks the timer as cancelled but leaves one more firing possible, as a scheduler's cancel can come after the job started. The firing runs the timer's body, whose `noop` conditions decide. A timer that, under the race, reaches a state its conditions do not cover is found like any other step (E3, E5). *Example:* `timer after OrderCreated "10 minutes" unless PaymentDeclined do expireReservation` with no `noop` on Payment gives a trace where `PaymentDeclined` arrives, `releaseStock` releases the stock, and the timer still fires on a reservation that is no longer RESERVED: E5, unless a `noop` or a declared rejection ([CO-R10](command-outcomes.md#co-r10)) covers it.
+
+*Decided by the owner, 2026-12-22 ([FX-D15](../work/backlog.md)):*
+- A callee outside its `from`, or rejected, returns nothing (`none` for a `returns`) and emits nothing. The caller keeps its own state change and goes on; a flow that must not go on asks with `call … returns M` and an `on { M: … }` condition.
+- A `noop` undoes the step's changes inside the bounded context of the command, calls to its own bounded context included (one transaction). A call to another bounded context already made is not undone: undoing it needs an event and a compensation, which the flow writes.
+- An `async call` runs as its own step ([FX-S3](#fx-s3)), like an event listened to within the flow. A command with no `do` in the flow takes its effect from its ZDL `@transition` rows, for `call` and `async call` alike ([ZFL-X8](zfl-language.md#zfl-x8)).
+- A state condition on a member with no `@lifecycle` is explored both ways, as an assumption on the step, like `on rules(x)`; the linter warns that the member has no states. The start is not *incomplete* for it.
+- The lifecycle walk of [FV-R4](state-machines.md#fv-r4) honours `noop` exits and state conditions as the explorer does.
 
 <a id="fx-r17"></a>
 ### FX-R17 (experimental). The state graph tells every state and step apart

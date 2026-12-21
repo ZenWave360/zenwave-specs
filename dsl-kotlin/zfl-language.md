@@ -234,6 +234,11 @@ timer after OrderCreated "10 minutes" do expireReservation {
 
 `call getPayment returns Payment` says that the call brings the aggregate `Payment`, a member of the view, and that from that line on its state may be named in `on { … }`, even if it belongs to another bounded context. `returns` is required for that: a state condition on a member of another bounded context with no `call … returns` of it before is a warning. The cross-file linter checks that the ZDL method returns that aggregate (`Payment` or `Payment?`; with `?` the state may be `none`). Failures stay as they are: a declared failure is handled by its own `on` (`on PaymentLookupFailed emits …`), and is not listed on the call line. The editor shows the failures the ZDL declares as a dim inlay hint at the end of the call line, `may fail: PaymentLookupFailed`; a declared failure the flow does not handle is an information, not a warning. Mermaid labels the call's arrow with the member it returns. `returns` is a contextual word.
 
+<a id="zfl-x8"></a>
+### ZFL-X8 (experimental). A call names a command of the flow, or a qualified command of a system
+
+`call confirmStockReservation` (and `async call`) names a command declared in the flow; an unqualified name that the flow does not declare is an error. `call Inventory.StockService.confirmStockReservation` names a command of a system's ZDL that the flow does not declare: `System.Service.command`, the system as in `systems`, the service and method of its ZDL. The cross-file linter checks that the method exists; its effect is its `@transition` rows ([FX-R15](flow-explorer.md#fx-r15)). The owner approved the qualified form on 2026-12-22. *Example:* a flow whose `expireReservation` calls `Payments.PaymentsService.getPayment returns Payment` without declaring `getPayment`.
+
 <a id="zfl-x7"></a>
 ### ZFL-X7 (experimental). `on rules(name)` is a condition in natural language
 
