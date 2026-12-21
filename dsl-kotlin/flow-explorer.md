@@ -404,6 +404,7 @@ The brief's questions, A1 to G8, with their letters kept and the prefix `FX-`. G
 - Switch: `outsideFromSyntax`, default `none`.
 - What changes if wrong: with `transitionRowWithoutTo`, declared cases leave E5 and their events join the traces; FX-AC5 "removing a row gives E5" depends on it.
 - Proposed answer (owner design, 2026-12-11, not built): a `@failure` without `to`, [CO-R10](command-outcomes.md#co-r10), instead of a `@transition` row without `to`.
+- **Answered by the owner 2026-12-21:** outside its `from` a command does nothing: no state change, no event; at most it throws, which is still nothing for the flow. That is the `silent` default of [FX-S6](#fx-s6), now decided, not estimated. Declaring it is optional: in the ZDL a `@failure` without `to` ([CO-R10](command-outcomes.md#co-r10)), in the flow `on { … } noop` ([ZFL-X5](zfl-language.md#zfl-x5)); either one keeps E5 away. No `@transition` row without `to` will be read. [FX/5](../work/backlog.md) is closed by them.
 
 <a id="fx-g3"></a>
 **FX-G3.** A creation command (no `from`) when the aggregate already exists: ignored, an error, or another aggregate?
