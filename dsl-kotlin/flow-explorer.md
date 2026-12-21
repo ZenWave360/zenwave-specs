@@ -34,8 +34,8 @@ The explorer does not replace the walk: the walk names a variant and stays cheap
 | dsl-kotlin | the explorer, the semantics object, the checks, the JSON result, the state graph JSON, the data extension interface (common code, JVM and JS, as [FV-R6](state-machines.md#fv-r6)) |
 | dsl-views | the sequence diagram of a trace ([FX-R12](#fx-r12)) |
 | zenwave-lsp | running it on open flows, publishing its findings as warnings, the requests for the result, the state graph and the trace diagram ([FX-R14](#fx-r14)) |
-| vistas | highlighting a trace step on the EventFlow diagram ([FX-R13](#fx-r13)) |
-| VS Code | the trace replay controls, the state graph view ([FX-R18](#fx-r18)), and the agent tools over the server's requests ([FX-R14](#fx-r14)); [FV-R8](state-machines.md#fv-r8) and [FV-R9](state-machines.md#fv-r9) may later count explorer findings |
+| vistas | highlighting a trace step on the EventFlow diagram ([FX-R13](#fx-r13)); the state graph panel of [FX-R18](#fx-r18), F, A and E in one page |
+| VS Code | the trace replay controls, hosting the state graph panel of vistas ([FX-R18](#fx-r18)), and the agent tools over the server's requests ([FX-R14](#fx-r14)); [FV-R8](state-machines.md#fv-r8) and [FV-R9](state-machines.md#fv-r9) may later count explorer findings |
 
 ## How it works today
 
