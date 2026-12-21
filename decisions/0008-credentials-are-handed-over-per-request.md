@@ -2,7 +2,7 @@
 
 **Status:** accepted by agent 2026-09-16; confirmed by owner 2026-10-30, as: credentials are delivered only for each request, and only to servers that were validated or are considered trusted. The authorised origins are that list. The CORS question is settled by the owner 2026-11-12 (D4, [owner decisions 2026-11-12](../work/owner-decisions-2026-11-12.md)): private content in a browser is fetched directly, with CORS. **Origin:** change 001 task 1.4, VS Code change 003. **Used by:** [LVR-R13](../flows/lsp-visualization-requests.md#lvr-r13), [LC-R8](../zenwave-platform-vscode/lsp-client.md#lc-r8), [LC-R9](../zenwave-platform-vscode/lsp-client.md#lc-r9)
 
-**Built:** the VS Code side. **Not built:** nothing in the server sends the request yet.
+**Built:** the VS Code side; both servers on lsp `feature/credential-request` (2026-12-21, not merged), see [AR-R7](../flows/architecture-resources.md#ar-r7). **Not built:** credentials for the project manifest fetch at open.
 
 ## Decision
 

@@ -43,7 +43,8 @@ this document's author checked the specs):
   listing, and it has no `@JsExport`, so JavaScript reaches it only through `@zenwave360/lsp-js`.
 - The server's document reader reads `file:` (JVM and Node) and `http(s)`, and nothing else. In a browser `file:` is not
   available.
-- `zenwave/credential`, server to client, exists on the client and no server sends it
+- `zenwave/credential`, server to client, is sent by both servers on `feature/credential-request` (lsp, 2026-12-21, not
+  merged) when the client opted in ([AR-R7](#ar-r7)); the VS Code client answers it
   ([LVR-R13](lsp-visualization-requests.md#lvr-r13), [LC-R8](../zenwave-platform-vscode/lsp-client.md#lc-r8)).
 
 ## Rules
@@ -173,6 +174,18 @@ When a source refuses a fetch, the server SHALL ask the client with `zenwave/cre
 that request only. This is the first time a server sends that request. An address, a response and a cache entry SHALL NOT
 contain the credential, and a cached resource SHALL NOT be returned to a different user's session. A `null` answer makes the
 candidate fail and resolution continues.
+
+*State (lsp `feature/credential-request`, 2026-12-21, three Codex reviews): both servers. With the opt-in, an HTTP read goes
+through the server's own client, which follows at most 5 redirects itself and gives a credential only to hops whose exact
+origin it was given for; a host that is not canonical (`127.1`, `0x7f000001`, a trailing dot, non-ASCII) has no origin and
+is never matched nor asked about. Redirects resolve per RFC 3986. The status comes from the response. The question names the
+origin of the hop that refused and is asked at that candidate's turn, before the next source. Within one load each origin
+keeps its own answer, at most 2 questions per origin and 6 per load; nothing outlives the load. Every value obtained in the
+load (as written, without its scheme word, and percent-encoded) is removed from messages, `data`, candidates and later
+questions; a question that would carry one is not asked. Allowed absolute entries ask on 401 and 403. Deviations: a 404 counts
+as a Git refusal by origin (the declared git server, the content expression's literal origin, and github.com, api.github.com,
+raw.githubusercontent.com, gitlab.com, bitbucket.org, api.bitbucket.org), so an Artifactory on a Git origin is asked and a Git
+redirect to an unlisted mirror is not. Not done: the project manifest fetch at open; the browser worker path is untested.*
 
 **Examples**
 
