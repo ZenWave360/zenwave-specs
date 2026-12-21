@@ -100,7 +100,17 @@ When a command runs on a member and its method has outcomes, the candidate outco
 <a id="co-r10"></a>
 ### CO-R10 (proposed). A rejection outside `from` is declared, not E5
 
-A `@failure` without `to` whose `from` holds a state that no row of the method leaves declares what the command does there: no state change, and its events are emitted when they hold what the flow's branch emits; otherwise the run is silent. The walk and the explorer apply it, the explorer noting `rejected: …` on the step, and report no E5 ([FX-R6](flow-explorer.md#fx-e5)) for that state. This answers [FX-G2](flow-explorer.md#fx-g2) with outcomes instead of a `@transition` row without `to`, and is the syntax [FX/5](../work/backlog.md) waits for: `outsideFromSyntax` reads outcomes by default. *Example:* `@failure(from: VOIDED, error: AlreadyVoided)` makes a duplicate `voidPayment` a declared rejection, not E5.
+A `@failure` without `to` whose `from` holds a state that no row of the method leaves declares what the command does there: no state change, and it answers what it declares, with no other branch explored:
+
+| The `@failure` declares | Answer |
+| --- | --- |
+| `events` | they are emitted |
+| an `error` or `returns` the flow names | that answer; the caller's `on` for it fires |
+| a `returns` the flow does not name | the failure the caller's `on` handles, or one the flow marks `@failure` |
+| the member a `call … returns M` asks for | the member as it is; no event |
+| nothing (bare `@failure`), or no `@failure` | `none`, silent; the caller goes on ([FX-D15](../work/backlog.md)) |
+
+When the flow has no branch matching the declaration, the run is silent. The walk and the explorer apply it, the explorer noting `rejected: …` on the step, and report no E5 ([FX-R6](flow-explorer.md#fx-e5)) for that state. This answers [FX-G2](flow-explorer.md#fx-g2) with outcomes instead of a `@transition` row without `to`, and is the syntax [FX/5](../work/backlog.md) waits for: `outsideFromSyntax` reads outcomes by default. *Example:* `@failure(from: VOIDED, error: AlreadyVoided)` makes a duplicate `voidPayment` a declared rejection, not E5.
 
 <a id="co-r11"></a>
 ### CO-R11 (proposed). The state machine diagram labels edges by outcome
