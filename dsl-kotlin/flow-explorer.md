@@ -14,7 +14,7 @@ Why this before TLA+: once ZFL-X1 to X4 exist the structural part is mechanical,
 
 **In:** one instance; the ZFL-X view, timers and expected end states; ZDL lifecycles, transitions, `withEvents`; interleaving of deliveries and timers; checks E1 to E8; a JSON result and diagnostics with traces; the explored state graph as JSON ([FX-R11](#fx-r11)); a counterexample as a sequence diagram ([FX-R12](#fx-r12)) and replayed on the EventFlow diagram ([FX-R13](#fx-r13)); tools for agents through the language server, with no Java ([FX-R14](#fx-r14)); the interface of a data extension.
 
-**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2); drawing the whole state graph and navigating it interactively (later; [FX-R11](#fx-r11) is its input); a Java CLI through zenwave-sdk.
+**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2); drawing the whole state graph and navigating it interactively (later; [FX-R11](#fx-r11) is its input; opened 2026-12-21 in the [state graph brief](../work/flow-graph-brief.md)); a Java CLI through zenwave-sdk.
 
 ## How it relates to the state machine rules
 

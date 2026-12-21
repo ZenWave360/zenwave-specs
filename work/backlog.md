@@ -145,6 +145,7 @@ vistas and VS Code, added 2026-11-27:
 - [x] **FX/12** (local develop 2026-11-27) Replay a finding's trace on the full EventFlow diagram: vistas highlights given node and edge ids and dims the rest; VS Code opens it from the finding, with next and previous and the step's state change ([FX-R13](../dsl-kotlin/flow-explorer.md#fx-r13)). Also the trace sequence diagram in the ZFL preview from the finding (FX-R12). After FX/13. **Can advance.**
 - [x] **FX/14** (local develop 2026-11-27) VS Code language model tools over the server requests: explore a flow, get the state graph, explain a finding ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)). After FX/13. **Can advance.**
 - [x] **FX/15** (local develop 2026-11-28) A Node command line from the server's npm package for agents outside the editor ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)). After FX/13. **Lower priority.**
+- [ ] **FX/16** Design conversation: see and navigate the state graph in VS Code, with every view member's state per command, play and simulation, clearer messages, and confidence in the explorer ([brief](flow-graph-brief.md), owner 2026-12-21). Its outcome becomes FX-R15 onwards and FX-D6 onwards.
 
 ## Command outcomes, agreed 2026-12-11
 
