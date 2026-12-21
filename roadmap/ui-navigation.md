@@ -6,7 +6,7 @@ method of a `@ui` service, read by the UI template sets of `zenwave-sdk-template
 [command outcomes](../dsl-kotlin/command-outcomes.md#not-now) and relies on
 [CO-D8](../work/backlog.md#co-d8): outcomes have no `name:`, UIs navigate by result type.
 
-Status 2026-12-16: UN-R1 to UN-R5 exist in the Spring sets; UN-R6 and UN-R7 are proposed.
+Status 2026-12-16: UN-R1 to UN-R5 exist in the Spring sets, UN-R6 in the Spring and Node sets, UN-R7 in the Node sets.
 Work: [backlog](../work/backlog.md#ui-navigation).
 
 ```zdl
@@ -40,7 +40,7 @@ A bare `"<page>"` forwards: the handler of the page renders it in the same reque
 message. *node-ssr-htmx:* every command ends in Post/Redirect/Get, so a bare page also redirects.
 
 <a id="un-r4"></a>
-### UN-R4 (exists in the Spring sets). `onFailure` keyed by error
+### UN-R4 (exists). `onFailure` keyed by error
 
 Each key is an error of the method's result union ([CO-R1](../dsl-kotlin/command-outcomes.md#co-r1));
 it gets its own handler before the default one (an error flash back to the form page). An error
@@ -55,7 +55,7 @@ the model id, or the `@naturalId` fields for `method(@natural id)`, one segment 
 (`/{year}/{code}`). A service that mixes id and natural id fails the generation.
 
 <a id="un-r6"></a>
-### UN-R6 (proposed). Redirect to a path with parameters
+### UN-R6 (exists). Redirect to a path with parameters
 
 `"redirect:/customers/{customerId}"`: a value whose page starts with `/` is an application path,
 not prefixed with the `@ui` base, so a command can land on another service's page. Each
@@ -67,25 +67,28 @@ not prefixed with the `@ui` base, so a command can land on another service's pag
 An unknown parameter fails the generation. Values are URL-encoded as path segments. A path is
 only valid with `redirect:` (no handler to forward to).
 
-*Cost:* the plan helper of the Spring sets (`springmvc/helpers/ui.js`, shared by jte) parses the
-path into a Java string expression, and each navigate partial gets one more branch; about two
-hours with a test model. `node-ssr-htmx` builds the URL in its `successUrl`; under an hour.
+*Built* 2026-12-16: the plan helper of the Spring sets (`springmvc/helpers/ui.js`, shared by jte)
+parses the path into a Java string expression (`segment(...)`, `UriUtils.encodePathSegment`), each
+navigate partial has one more branch, and a handler whose path reads the returned aggregate keeps it
+in a variable; `node-ssr-htmx` builds the URL (`encodeURIComponent`) in `_pathUrl`. Test model
+`models/ui-redirect-paths` (examples repo), in `springmvc`, `springmvc-jte` and `node-ssr-htmx`.
+Per UN-Q1's proposal, `onFailure` paths take only the method key.
 
 <a id="un-r7"></a>
-### UN-R7 (proposed). `onFailure` in node-ssr-htmx
+### UN-R7 (exists). `onFailure` in node-ssr-htmx
 
-**Why it is missing.** Not a limit of Node or htmx: `nodejs-rest-api`, the backend under
-`node-ssr-htmx`, does not generate command outcomes yet. It has generic errors (`DomainError`,
-`InvalidTransitionError`, `ConflictError`) and no class per method error, so a route has nothing
-to catch. Today `onFailure` and `@natural id` fail the generation in that set with a message.
+**Why it was missing.** Not a limit of Node or htmx: `nodejs-rest-api`, the backend under
+`node-ssr-htmx`, did not generate command outcomes. It had generic errors (`DomainError`,
+`InvalidTransitionError`, `ConflictError`) and no class per method error, so a route had nothing
+to catch. `@natural id` still fails the generation in that set with a message.
 
 **What.** In `nodejs-rest-api`, what the Quarkus set does for command outcomes (port 3d80877 in
 the examples repo, ~230 lines; [CO-R8](../dsl-kotlin/command-outcomes.md#co-r8),
 [CO-R12](../dsl-kotlin/command-outcomes.md#co-r12) to
 [CO-R15](../dsl-kotlin/command-outcomes.md#co-r15)):
 
-- one error class per error of the model (`VoidFailedError extends DomainError`), carrying the
-  error's `output` fields;
+- one error class per error of the model (`VoidFailedError extends CommandError`, a base of its
+  own: `DomainError` stays the validation error), carrying the error's `output` as `data`;
 - the service throws them; `@commitOn(...)` commits the transaction before rethrowing;
 - REST: the status of each error (`@post(errors: { VoidFailed: 409 })`) as Problem Details;
 - primitive and `Blob` returns, and REST paths whose id is not named `id` (`{paymentId}`);
@@ -97,7 +100,9 @@ union result (`{ kind: 'VoidFailed', ... }`, a `switch` the compiler checks) is 
 TypeScript too; it is the later `errors: sealed` option of command outcomes, not this work. The
 errors come from `helpers.zdl.methodErrors(method)`, already in the SDK (CO-R14): no SDK change.
 
-**Done when** `node-ssr-htmx` generates and builds `models/payments-command-outcomes`.
+**Done when** `node-ssr-htmx` generates and builds `models/payments-command-outcomes`. Done
+2026-12-16 (examples `6e4a46f`, `40e00f0`), with `BigDecimal` fields in the Node sets, which the
+model needs.
 
 *Cost:* one to two days, mostly `nodejs-rest-api`; the UI part is small.
 
