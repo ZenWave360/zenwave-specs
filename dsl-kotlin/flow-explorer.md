@@ -221,7 +221,7 @@ A webview panel, opened from a finding (at its last state, with its trace loaded
 - **Manual simulation.** The steps enabled at the current state, with their member changes and events; choosing one cuts the trace there and follows it.
 - **State detail.** Pending deliveries, armed and spent timers, continuations, ends, verdict.
 - **Findings**, each with its message ([FX-R19](#fx-r19)); a click loads its trace.
-- **E, the EventFlow diagram** with the current step lit, as the replay of [FX-R13](#fx-r13) does with vistas.
+- **E, the EventFlow diagram** with the current step lit, as the replay of [FX-R13](#fx-r13) does with vistas. vistas draws a `noop` exit as Mermaid does, a dashed exit labelled `noop: reason`, and labels a call's edge with the member it `returns` (owner 2026-12-21).
 
 The panel asks the server for the whole graph of one start (`zenwave/flowStateGraph`) and groups tuples itself; it works on the desktop and on the web. A step opens its source line. The view is how the owner checks the explorer: no separate catalogue is planned ([FX-D11](../work/backlog.md)).
 
