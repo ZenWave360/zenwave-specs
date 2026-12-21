@@ -227,11 +227,15 @@ A panel built in vistas as a package of its own beside the EventFlow (owner 2026
 - **F, the graph by member tuple.** One node per distinct tuple of view member states, in layers from the start; edges that change no member fold into their node as a count; borders mark good and bad states at rest; the tuples of the current trace and the current step are filled. A click loads the shortest trace to the first state of that tuple; the panel lists the concrete states of the tuple, and a click on one loads its trace.
 - **A, the timeline.** One row per step of the current trace, one column per view member; a cell shows the member's state, marked with its previous state when the step changed it; the step's command or timer, trigger, line, emitted events, `noop` reason and assumptions. First, previous, play and pause, next, last; a click on a row moves there.
 - **Manual simulation.** The steps enabled at the current state, with their member changes and events; choosing one cuts the trace there and follows it.
-- **State detail.** Pending deliveries, armed and spent timers, continuations, ends, verdict.
-- **Findings**, each with its message ([FX-R19](#fx-r19)); a click loads its trace.
+- **State detail.** Everything that tells the state apart ([FX-R17](#fx-r17)): members, pending deliveries with their line, armed, spent and cancelled timers, continuations, retries, chosen outcomes, joins, rules, ends, verdict. Two different states never show the same detail.
+- **Findings**, each with its message ([FX-R19](#fx-r19)); a click loads its trace. A finding with a trace links to its replay and its sequence diagram; one without (E6) opens with its text only.
 - **E, the EventFlow diagram** in the same page, with the current step lit, as the replay of [FX-R13](#fx-r13) does with vistas; F, A and E are kept in step inside the page, with no messages between panels. vistas draws a `noop` exit as Mermaid does, a dashed exit labelled `noop: reason`, and labels a call's edge with the member it `returns` (owner 2026-12-21).
 
-VS Code asks the server for the whole graph of one start (`zenwave/flowStateGraph`) and the flow's EventFlow view, and passes them to the page, which groups tuples itself; it works on the desktop and on the web. A step opens its source line. The view is how the owner checks the explorer: no separate catalogue is planned ([FX-D11](../work/backlog.md)).
+VS Code asks the server for the whole graph of one start (`zenwave/flowStateGraph`) and the flow's EventFlow view, and passes them to the page, which groups tuples itself; it works on the desktop and on the web. A step opens its source line; a line that belongs to a ZDL (an E6 state) names its system, and VS Code opens that system's ZDL as the server resolved it, or says it could not.
+
+When the flow or a ZDL it uses is edited, a visible panel is drawn again once per pause, and a hidden one when it is shown. It stays on the finding and step, or the state, that the user was looking at when they still exist; when they do not, or when the user's own simulation steps are lost, the page says so. A click made on a graph that has been replaced opens nothing. The messages between the page and its host (`zenwave.stategraph.webview`, version 1) are documented in the README of `@zenwave360/vistas-stategraph-webview`.
+
+The view is how the owner checks the explorer: no separate catalogue is planned ([FX-D11](../work/backlog.md)).
 
 <a id="fx-r19"></a>
 ### FX-R19 (experimental). A finding's message tells what happens, how, and where
