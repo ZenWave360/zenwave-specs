@@ -223,15 +223,15 @@ Every edge of the state graph ([FX-R11](#fx-r11)) carries what a trace step carr
 <a id="fx-r18"></a>
 ### FX-R18 (experimental). VS Code draws the state graph, with three synchronised areas
 
-A webview panel, opened from a finding (at its last state, with its trace loaded) or from a command on a flow and start, shows ([mockup](https://claude.ai/artifact/MgocNCWRupjjhpNUoyR9jS), accepted by the owner 2026-12-21):
+A panel built in vistas as a package of its own beside the EventFlow (owner 2026-12-22), hosted by VS Code in a webview, opened from a finding (at its last state, with its trace loaded) or from a command on a flow and start, shows ([mockup](https://claude.ai/artifact/MgocNCWRupjjhpNUoyR9jS), accepted by the owner 2026-12-21):
 - **F, the graph by member tuple.** One node per distinct tuple of view member states, in layers from the start; edges that change no member fold into their node as a count; borders mark good and bad states at rest; the tuples of the current trace and the current step are filled. A click loads the shortest trace to the first state of that tuple; the panel lists the concrete states of the tuple, and a click on one loads its trace.
 - **A, the timeline.** One row per step of the current trace, one column per view member; a cell shows the member's state, marked with its previous state when the step changed it; the step's command or timer, trigger, line, emitted events, `noop` reason and assumptions. First, previous, play and pause, next, last; a click on a row moves there.
 - **Manual simulation.** The steps enabled at the current state, with their member changes and events; choosing one cuts the trace there and follows it.
 - **State detail.** Pending deliveries, armed and spent timers, continuations, ends, verdict.
 - **Findings**, each with its message ([FX-R19](#fx-r19)); a click loads its trace.
-- **E, the EventFlow diagram** with the current step lit, as the replay of [FX-R13](#fx-r13) does with vistas. vistas draws a `noop` exit as Mermaid does, a dashed exit labelled `noop: reason`, and labels a call's edge with the member it `returns` (owner 2026-12-21).
+- **E, the EventFlow diagram** in the same page, with the current step lit, as the replay of [FX-R13](#fx-r13) does with vistas; F, A and E are kept in step inside the page, with no messages between panels. vistas draws a `noop` exit as Mermaid does, a dashed exit labelled `noop: reason`, and labels a call's edge with the member it `returns` (owner 2026-12-21).
 
-The panel asks the server for the whole graph of one start (`zenwave/flowStateGraph`) and groups tuples itself; it works on the desktop and on the web. A step opens its source line. The view is how the owner checks the explorer: no separate catalogue is planned ([FX-D11](../work/backlog.md)).
+VS Code asks the server for the whole graph of one start (`zenwave/flowStateGraph`) and the flow's EventFlow view, and passes them to the page, which groups tuples itself; it works on the desktop and on the web. A step opens its source line. The view is how the owner checks the explorer: no separate catalogue is planned ([FX-D11](../work/backlog.md)).
 
 <a id="fx-r19"></a>
 ### FX-R19 (experimental). A finding's message tells what happens, how, and where
