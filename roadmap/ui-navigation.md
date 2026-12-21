@@ -67,7 +67,7 @@ not prefixed with the `@ui` base, so a command can land on another service's pag
 An unknown parameter fails the generation. Values are URL-encoded as path segments. A path is
 only valid with `redirect:` (no handler to forward to).
 
-*Built* 2026-12-16: the plan helper of the Spring sets (`springmvc/helpers/ui.js`, shared by jte)
+*Built* 2026-12-16 (examples `0c35b19`): the plan helper of the Spring sets (`springmvc/helpers/ui.js`, shared by jte)
 parses the path into a Java string expression (`segment(...)`, `UriUtils.encodePathSegment`), each
 navigate partial has one more branch, and a handler whose path reads the returned aggregate keeps it
 in a variable; `node-ssr-htmx` builds the URL (`encodeURIComponent`) in `_pathUrl`. Test model

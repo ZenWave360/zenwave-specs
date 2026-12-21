@@ -262,7 +262,7 @@ Decisions are in [0013](../decisions/0013-platform-capabilities-are-asked-for.md
 Rules: [UI navigation](../roadmap/ui-navigation.md). UN-R1 to UN-R5 exist in `springmvc` and `springmvc-jte` (examples repo `main`, 2026-12-15). Owner: `zenwave-sdk-template-examples`.
 
 - [x] **UN/1** UN-R6 redirect to a path with parameters in `springmvc` and `springmvc-jte` (`springmvc/helpers/ui.js` `_target`, both `navigate` partials), test model, ARCHITECTURE.
-- [x] **UN/2** UN-R6 in `node-ssr-htmx` (`helpers/ui.js` `_successUrl`). **Done 2026-12-16** with UN/1, test model `models/ui-redirect-paths`; Node sets also gained two aggregates in one app (one `IntegrationEvent` import) and `Long` fields on the aggregate.
+- [x] **UN/2** UN-R6 in `node-ssr-htmx` (`helpers/ui.js` `_successUrl`). **Done 2026-12-16** with UN/1 (examples `0c35b19`), test model `models/ui-redirect-paths`; Node sets also gained `Long` fields on the aggregate. Several aggregates in one app came after, in examples `c815d06`: enums in the `domain/` of the first aggregate that uses them, `events.ts` per aggregate, an event facade per service, one Kafka producer (`src/event-publisher.ts`) with each event on its `@asyncapi` topic, test model `models/multi-aggregate-enums`.
 - [x] **UN/3** UN-R7 command outcomes in `nodejs-rest-api`: error classes, `@commitOn`, REST errors as Problem Details, primitive/`Blob` returns, `{paymentId}` paths; done when `payments-command-outcomes` builds.
 - [x] **UN/4** UN-R7 `onFailure` in `node-ssr-htmx`, after UN/3; drop the generation error. **Done 2026-12-16** with UN/3 (examples `6e4a46f`, `40e00f0`): errors extend `CommandError`, not `DomainError` (owner); also BigDecimal in the Node sets, which the model needs.
 
