@@ -12,9 +12,9 @@ Why this before TLA+: once ZFL-X1 to X4 exist the structural part is mechanical,
 
 ## Scope
 
-**In:** one instance; the ZFL-X view, timers and expected end states; ZDL lifecycles, transitions, `withEvents`; interleaving of deliveries and timers; checks E1 to E8; a JSON result and diagnostics with traces; the explored state graph as JSON ([FX-R11](#fx-r11)); a counterexample as a sequence diagram ([FX-R12](#fx-r12)) and replayed on the EventFlow diagram ([FX-R13](#fx-r13)); tools for agents through the language server, with no Java ([FX-R14](#fx-r14)); the interface of a data extension.
+**In:** one instance; the ZFL-X view, timers and expected end states; ZDL lifecycles, transitions, `withEvents`; interleaving of deliveries and timers; checks E1 to E8; a JSON result and diagnostics with traces; the explored state graph as JSON ([FX-R11](#fx-r11)); a counterexample as a sequence diagram ([FX-R12](#fx-r12)) and replayed on the EventFlow diagram ([FX-R13](#fx-r13)); `noop` exits and state conditions ([FX-R15](#fx-r15)); the state graph drawn and navigated in VS Code ([FX-R18](#fx-r18)), agreed 2026-12-21 from the [state graph brief](../work/flow-graph-brief.md); tools for agents through the language server, with no Java ([FX-R14](#fx-r14)); the interface of a data extension.
 
-**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2); drawing the whole state graph and navigating it interactively (later; [FX-R11](#fx-r11) is its input; opened 2026-12-21 in the [state graph brief](../work/flow-graph-brief.md)); a Java CLI through zenwave-sdk.
+**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2); a Java CLI through zenwave-sdk.
 
 ## How it relates to the state machine rules
 
@@ -35,7 +35,7 @@ The explorer does not replace the walk: the walk names a variant and stays cheap
 | dsl-views | the sequence diagram of a trace ([FX-R12](#fx-r12)) |
 | zenwave-lsp | running it on open flows, publishing its findings as warnings, the requests for the result, the state graph and the trace diagram ([FX-R14](#fx-r14)) |
 | vistas | highlighting a trace step on the EventFlow diagram ([FX-R13](#fx-r13)) |
-| VS Code | the trace replay controls, and the agent tools over the server's requests ([FX-R14](#fx-r14)); [FV-R8](state-machines.md#fv-r8) and [FV-R9](state-machines.md#fv-r9) may later count explorer findings |
+| VS Code | the trace replay controls, the state graph view ([FX-R18](#fx-r18)), and the agent tools over the server's requests ([FX-R14](#fx-r14)); [FV-R8](state-machines.md#fv-r8) and [FV-R9](state-machines.md#fv-r9) may later count explorer findings |
 
 ## How it works today
 
@@ -92,6 +92,7 @@ Every point where the languages do not say what happens is a switch with a name 
 | | `outsideFromSyntax` | `none`: no syntax is read as a declaration | `transitionRowWithoutTo` | estimate [FX-G2](#fx-g2) |
 | <a id="fx-s7"></a>FX-S7 | `createWhenExists` | `silent` for a single member; a new instance for a `[]` member | `overwrite` | estimate [FX-G3](#fx-g3) |
 | <a id="fx-s8"></a>FX-S8 | `timers` | [ZFL-X2](zfl-language.md#zfl-x2): armed by the `after` event, disarmed atomically by any `unless` event, may fire at any moment while armed, at most once | — | owner, [FV-D5](../work/backlog.md) |
+| | `unlessRace` | `true`: an armed timer may still fire after one of its `unless` events, as a scheduler's cancellation can lose the race; the flow's `noop` conditions must cover it ([FX-R16](#fx-r16)) | `false`: the `unless` event disarms atomically | owner 2026-12-21, [FX-D10](../work/backlog.md) |
 | | `atTimerArming` | `onCreate`: armed once the member holding the field exists; never re-armed | — | estimate [FX-G7](#fx-g7) |
 | | `legacyTime` | `afterPattern`: a `start` with `@time("… after E [and not A or B …]")` is read as a timer; other texts are plain starts | `off` | estimate [FX-G12](#fx-g12) |
 | <a id="fx-s9"></a>FX-S9 | `retryBound` | `2` executions per command inside one cycle of the policy graph; past it, only outcomes that leave the cycle | any number | brief |
@@ -104,6 +105,7 @@ Every point where the languages do not say what happens is a switch with a name 
 | <a id="fx-s13"></a>FX-S13 | `arrayMembers` | a `[]` member is a multiset of instance states; a command applies to every instance in one of its `from` states | — | owner [FV-D5](../work/backlog.md) (every instance); estimate [FX-G8](#fx-g8) |
 | <a id="fx-s14"></a>FX-S14 | `outsideFlowCommands` | `ignored` | — | default taken in [FV-D5](../work/backlog.md) |
 | <a id="fx-s15"></a>FX-S15 | `stateCap` | `100000` | any number | brief |
+| <a id="fx-s16"></a>FX-S16 | `ruleChoice` | `perTrace`: an `on rules(x)` condition is chosen once per trace, held or not, and keeps that choice for the rest of it | `perStep` | owner 2026-12-21, [FX-D9](../work/backlog.md) |
 
 <a id="fx-r4"></a>
 ### FX-R4 (experimental). The explored state is the control of one instance, and hashes canonically
@@ -178,7 +180,7 @@ Until the work for `and` joins and `async call` is done ([FX/4](../work/backlog.
 <a id="fx-r11"></a>
 ### FX-R11 (experimental). The explored state graph can be asked for, as JSON
 
-For one start, the explorer can return the graph it explored. A node is a state ([FX-R4](#fx-r4)): its id, each member's state, the pending deliveries, the armed timers, the ends reached, and whether it is at rest and good or bad. An edge is a step ([FX-R5](#fx-r5)): its kind (delivery, async call, timer), the command or timer, its source line, the events it emits, and the assumptions it made. Ids are stable: the same input gives the same ids, from the canonical order of [FX-R5](#fx-r5), so a debugging session or a later view can refer to a state across runs of an unchanged flow. The graph is cut at `stateCap`, and says so. It is for debugging now and is the input of a later interactive view of the state graph, which is not part of this work. *Example:* Arcadia from `StartOrderCheckout` gives a few hundred nodes; the node a D1 trace ends in is at rest and bad, and its id is the last state id of that trace ([FX-R7](#fx-r7)).
+For one start, the explorer can return the graph it explored. A node is a state ([FX-R4](#fx-r4)): its id, each member's state, the pending deliveries, the armed timers, the ends reached, and whether it is at rest and good or bad. An edge is a step ([FX-R5](#fx-r5)): its kind (delivery, async call, timer), the command or timer, its source line, the events it emits, and the assumptions it made. Ids are stable: the same input gives the same ids, from the canonical order of [FX-R5](#fx-r5), so a debugging session or a later view can refer to a state across runs of an unchanged flow. The graph is cut at `stateCap`, and says so. It is for debugging and is the input of the state graph view ([FX-R18](#fx-r18)). *Example:* Arcadia from `StartOrderCheckout` gives a few hundred nodes; the node a D1 trace ends in is at rest and bad, and its id is the last state id of that trace ([FX-R7](#fx-r7)).
 
 <a id="fx-r12"></a>
 ### FX-R12 (experimental). A counterexample is shown as a sequence diagram
@@ -194,6 +196,39 @@ From a finding, VS Code opens the flow's EventFlow diagram (the full diagram, no
 ### FX-R14 (experimental). Agents use the explorer through the language server, with no Java
 
 The explorer runs where the server runs, on Node and in the browser, so it needs no Java. The server has requests for the result ([FX-R7](#fx-r7)), the state graph ([FX-R11](#fx-r11)) and a trace's sequence diagram ([FX-R12](#fx-r12)), each with the semantics switches as optional parameters ([FX-R3](#fx-r3)), so a caller can ask "and with `delivery = atLeastOnce`?". VS Code offers them to agents in the editor as language model tools (`contributes.languageModelTools`, `vscode.lm.registerTool`): explore a flow, get the state graph, explain a finding. For agents outside the editor during assisted coding, a command line on Node from the npm package of the server is the way, not zenwave-sdk. *Example:* an agent in VS Code asked to "check the place order flow" calls the explore tool, reads the D1 trace, proposes an `unless` on the timer, edits the flow and calls the tool again to see the finding gone.
+
+<a id="fx-r15"></a>
+### FX-R15 (experimental). A `noop` is a step that changes nothing, and declared conditions are evaluated, not guessed
+
+The explorer reads [ZFL-X5 to ZFL-X7](zfl-language.md#zfl-x5). When a step reaches `on <condition> noop`, the step consumes its delivery or its timer, changes no member and emits nothing, and carries `noop` with its reason on the edge and the trace step. A state condition is evaluated on the state at that point of the step. `call X returns M` reads M's state in the same atomic step ([FX-G4](#fx-g4)); the explorer invents no response for it. A declared failure of the call is another branch, without the state read. `on rules(x)` is a choice: both branches are explored, the branch is listed in `assumed` (`rules(minimumAmount) holds`), and with `ruleChoice=perTrace` ([FX-S16](#fx-s16)) the same rule keeps its branch for the rest of the trace; a data extension that gives the rule a predicate replaces the choice ([FX-R8](#fx-r8)). Checks: E5 is a command outside every `from` that no `noop` condition covers; E6 adds a `noop` no trace reaches, and a command whose `noop` conditions hold in every state it is reached in; a finding whose trace depends only on assumed rule branches says so in its message. *Example:* Arcadia's expiry with `call getPayment returns Payment` and `on { Payment: not none } noop("payment owns the end")` no longer releases the stock while a payment is in flight, so the E1 at `confirmOrder` (line 178), the E1 at `releaseStock` (line 284) and the E3 at `orderCancelled` (line 361) of 2026-12-21 are not found ([FX-AC7](#fx-ac7)).
+
+<a id="fx-r16"></a>
+### FX-R16 (experimental). An `unless` is an optimisation; the `noop` is the guarantee
+
+With `unlessRace=true` ([FX-S8](#fx-s8)), an `unless` event marks the timer as cancelled but leaves one more firing possible, as a scheduler's cancel can come after the job started. The firing runs the timer's body, whose `noop` conditions decide. A timer that, under the race, reaches a state its conditions do not cover is found like any other step (E3, E5). *Example:* `timer after OrderCreated "10 minutes" unless PaymentDeclined do expireReservation` with no `noop` on Payment gives a trace where `PaymentDeclined` arrives, `releaseStock` releases the stock, and the timer still fires on a reservation that is no longer RESERVED: E5, unless a `noop` or a declared rejection ([CO-R10](command-outcomes.md#co-r10)) covers it.
+
+<a id="fx-r17"></a>
+### FX-R17 (experimental). The state graph tells every state and step apart
+
+Every edge of the state graph ([FX-R11](#fx-r11)) carries what a trace step carries ([FX-R7](#fx-r7)): `diff`, `flowNodes`, `flowEdges`, and `noop` when it is one. Every node carries all of its state ([FX-R4](#fx-r4)), so two nodes never look the same in the JSON: besides members, pending deliveries, continuations, armed timers and ends, the timers spent (fired or cancelled), the retry counters, and for a continuation the outcome already chosen. *Why:* on 2026-12-21 Arcadia gave 694 nodes of which only 234 differed in the JSON (`s3` and `s4` after `authorizePayment` looked the same, the chosen outcome being hidden), so a view could not explain them.
+
+<a id="fx-r18"></a>
+### FX-R18 (experimental). VS Code draws the state graph, with three synchronised areas
+
+A webview panel, opened from a finding (at its last state, with its trace loaded) or from a command on a flow and start, shows ([mockup](https://claude.ai/artifact/MgocNCWRupjjhpNUoyR9jS), accepted by the owner 2026-12-21):
+- **F, the graph by member tuple.** One node per distinct tuple of view member states, in layers from the start; edges that change no member fold into their node as a count; borders mark good and bad states at rest; the tuples of the current trace and the current step are filled. A click loads the shortest trace to the first state of that tuple; the panel lists the concrete states of the tuple, and a click on one loads its trace.
+- **A, the timeline.** One row per step of the current trace, one column per view member; a cell shows the member's state, marked with its previous state when the step changed it; the step's command or timer, trigger, line, emitted events, `noop` reason and assumptions. First, previous, play and pause, next, last; a click on a row moves there.
+- **Manual simulation.** The steps enabled at the current state, with their member changes and events; choosing one cuts the trace there and follows it.
+- **State detail.** Pending deliveries, armed and spent timers, continuations, ends, verdict.
+- **Findings**, each with its message ([FX-R19](#fx-r19)); a click loads its trace.
+- **E, the EventFlow diagram** with the current step lit, as the replay of [FX-R13](#fx-r13) does with vistas.
+
+The panel asks the server for the whole graph of one start (`zenwave/flowStateGraph`) and groups tuples itself; it works on the desktop and on the web. A step opens its source line. The view is how the owner checks the explorer: no separate catalogue is planned ([FX-D11](../work/backlog.md)).
+
+<a id="fx-r19"></a>
+### FX-R19 (experimental). A finding's message tells what happens, how, and where
+
+dsl-kotlin writes each finding's text, the same for every client: **what happens**, in plain words (`the order ends CANCELLED while the Payment is AUTHORIZED`); **how it gets there**, the commands and timers of its trace in one line, without the start step; **what was expected**, the `end` line or the `from` of the row. The JSON keeps `message` and adds `story: { what, how, expected }`. A `noop` reason and an assumed rule branch appear in it when the trace takes them. The diagnostic shows `what`, its related information the rest, and its code actions open the panel ([FX-R18](#fx-r18)), the replay and the sequence diagram.
 
 ## Acceptance
 
@@ -214,6 +249,12 @@ The explorer runs where the server runs, on Node and in the browser, so it needs
 
 <a id="fx-ac6"></a>
 **FX-AC6. Time.** Each flow above explores in under one second on the JVM and on Node.
+
+<a id="fx-ac7"></a>
+**FX-AC7. Arcadia with `noop`.** `place-order-flow.experimental.zfl` migrated to ZFL-X5 and X6 (`call getPayment returns Payment`, `on { Payment: not none } noop`, `on { StockReservation: not RESERVED } noop`, `on { Fulfillment: none } noop` on `cancelFulfillment`) against the modulith ZDLs with `getPayment(...) Payment?`: no E1 and no E3 from `StartOrderCheckout`, no E8 on `cancelFulfillment`; the remaining findings are triaged by hand.
+
+<a id="fx-ac8"></a>
+**FX-AC8. The view.** From the E3 of [FX-AC1](#fx-ac1) or any finding of FX-AC7, the panel opens at its bad state; play steps through the trace with the member changes of every step; manual simulation from `s0` reaches that bad state by choosing steps; no two nodes of the graph look the same.
 
 ## Open questions
 

@@ -207,3 +207,34 @@ These rules are **experimental** (owner, 2026-11-22). They are merged so they ca
 ### ZFL-X4 (experimental). Two linters check them, and their findings are warnings
 
 `view`, `timer`, `by`, `after`, `at` and `unless` are contextual words and stay usable as names, so no existing flow breaks (owner, 2026-11-22, before the release); `none` is an identifier. A single-file linter checks what the ZFL alone can say (one view and first; root without path; members listed once; timer events and commands exist; end keys are view members; an event ends one outcome only; a failure event has a consumer or is an end). A cross-file linter also reads the ZDLs of `systems`, supplied by the caller (members and paths exist and match the key's type; every event correlates; `start` fields reach the commands that need them; `at` fields are dates or times; expected states belong to the lifecycle and some command reaches them). All findings are warnings. The editor shows the single-file ones; the cross-file linter is not wired into the server yet. Open, for the owner: a variant keyed by its end event cannot express two state variants for one event (Arcadia `orderCancelled`); the Arcadia expiry timer has no `unless`.
+
+## Experimental: no-op exits, state conditions and what a call returns
+
+Agreed with the owner on 2026-12-21, in the design conversation of the [state graph brief](../work/flow-graph-brief.md), decisions [FX-D7 to FX-D10](../work/backlog.md). **Experimental**, like ZFL-X1 to X4: merged to be tried on real flows, may change or be rolled back, not in the user docs. Why: a command that may do nothing had no way to say so, so the explorer ran it anyway and reported traces that cannot happen (Arcadia's expiry timer released stock while a payment was in flight, 3 of 6 findings on 2026-12-21). The check that stops a command lives where it runs, in its listener; a scheduler that cancels its job on an `unless` event is an optimisation that can lose the race, so the language states the check, not the cancellation.
+
+<a id="zfl-x5"></a>
+### ZFL-X5 (experimental). `noop` is an exit, and `on` also takes a state condition
+
+`noop` and `noop("reason")` are an exit of a command, beside `response`, `emits` and `emits response` ([ZFL-R1](#zfl-r1)): the command changes nothing and emits nothing; the reason is optional text for people and messages. `on` takes, besides events and responses, a state condition in braces, the predicate of an `end` ([ZFL-X3](#zfl-x3)): `{ Member: STATE }`, `{ Member: [A, B] }`, `none`, and `not` before a state or a list; several members in one condition all hold (and), several `on` lines are alternatives in order. For a `[]` member a condition holds when every instance of that aggregate for this flow instance holds it, `not` applying to each instance, and a member with no instance is `none`; so `{ StockReservation: not RESERVED }` reads "no reservation of this order is RESERVED", and holds with none. "At least one" (`any`) is not in v1. Allowed in the body of `when`, `timer` and `do`; lines run in order, so a condition sees what the lines before it made available. A state condition may name only members whose aggregate belongs to the bounded context of the block's `service`, or one a `call … returns` before it made available ([ZFL-X6](#zfl-x6)). `noop` and `not` are contextual words, like `view` and `timer` ([ZFL-X4](#zfl-x4)). Out of v1: `if`, `reads`, `any`, conditions on events seen, timers, counters or fields (fields go through rules, [ZFL-X7](#zfl-x7)). A `noop` inside a `do X` reached by `call` answers nothing, so no `on` of the caller fires and the caller goes on (estimate, not decided by the owner).
+
+*Example:*
+
+```zfl
+timer after OrderCreated "10 minutes" do expireReservation {
+    on { StockReservation: not RESERVED } noop("late fire")
+    service CatalogInventory.InventoryService
+    call getPayment returns Payment
+    on { Payment: not none } noop("payment owns the end")
+    emits StockReleased
+}
+```
+
+<a id="zfl-x6"></a>
+### ZFL-X6 (experimental). `call X returns M` makes the state of a view member available
+
+`call getPayment returns Payment` says that the call brings the aggregate `Payment`, a member of the view, and that from that line on its state may be named in `on { … }`, even if it belongs to another bounded context. `returns` is required for that: a state condition on a member of another bounded context with no `call … returns` of it before is a warning. The cross-file linter checks that the ZDL method returns that aggregate (`Payment` or `Payment?`; with `?` the state may be `none`). Failures stay as they are: a declared failure is handled by its own `on` (`on PaymentLookupFailed emits …`), and is not listed on the call line. The editor shows the failures the ZDL declares as a dim inlay hint at the end of the call line, `may fail: PaymentLookupFailed`; a declared failure the flow does not handle is an information, not a warning. Mermaid labels the call's arrow with the member it returns. `returns` is a contextual word.
+
+<a id="zfl-x7"></a>
+### ZFL-X7 (experimental). `on rules(name)` is a condition in natural language
+
+`on rules(minimumAmount) noop("…")` names a rule of the flow's `rules` block ([ZFL-R11](#zfl-r11), [ZFL-R12](#zfl-r12)) as the condition. A rule is text: tools cannot evaluate it, so the explorer treats it as a choice and explores both, marked as an assumption ([FX-R15](flow-explorer.md#fx-r15)), until a data extension gives it a predicate ([FX-R8](flow-explorer.md#fx-r8)). Use a state condition when the condition is a state; a rule only when it needs data. An unknown rule name is an error.

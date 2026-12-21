@@ -1,6 +1,6 @@
 # Brief: seeing and navigating the flow explorer's state graph in VS Code
 
-**Status:** brief for a design conversation, written 2026-12-21 from the owner's request of the same day. Nothing in it is decided. The outcome of the conversation goes into [flow-explorer.md](../dsl-kotlin/flow-explorer.md) as new rules (FX-R15 onwards) and into the [backlog](backlog.md), with the owner's decisions recorded as FX-D6 onwards.
+**Status:** brief for a design conversation, written 2026-12-21 from the owner's request of the same day. **Decided the same day:** [ZFL-X5 to X7](../dsl-kotlin/zfl-language.md#zfl-x5), [FX-R15 to FX-R19](../dsl-kotlin/flow-explorer.md#fx-r15), FX-D7 to FX-D12 and tasks FX/17 to FX/24 in the [backlog](backlog.md); this brief is kept as the record of the questions. The outcome of the conversation goes into [flow-explorer.md](../dsl-kotlin/flow-explorer.md) as new rules (FX-R15 onwards) and into the [backlog](backlog.md), with the owner's decisions recorded as FX-D6 onwards.
 
 ## Why
 
