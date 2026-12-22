@@ -246,8 +246,8 @@ What an answer means is read from the ZDL method, the same for a command the flo
 | The answer is | The command |
 | --- | --- |
 | a success: the return type, a `returns` or an event of a `@success` | takes its `@transition` row |
-| a failure: another type of the union, the `error` of a `@failure` | changes no state, unless its `@failure` has a `to` |
-| the type of a field of the `output` it returns (a wrapper) | takes its row: the ZDL does not say whether it failed |
+| a failure: another type of the union, the `error` or an event of a `@failure`, or the type of a field of a failure `output` | changes no state, unless its `@failure` has a `to` |
+| the type of a field of its return type, an `output` (a wrapper) | takes its row: the ZDL does not say whether it failed |
 | none of them | cannot answer it: a warning ([ZFL-R3](#zfl-r3)), and that `on` is not explored |
 
 When the ZDL or the method cannot be read, nothing is checked and the flow is read as written. *Example:* a flow whose `expireReservation` calls `Payments.PaymentsService.getPayment returns Payment` without declaring `getPayment`.
