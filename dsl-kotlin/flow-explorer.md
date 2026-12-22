@@ -215,6 +215,12 @@ By default an `unless` event disarms the timer, and the implementation of the sc
 - A state condition on a member with no `@lifecycle` is explored both ways, as an assumption on the step, like `on rules(x)`; the linter warns that the member has no states. The start is not *incomplete* for it.
 - The lifecycle walk of [FV-R4](state-machines.md#fv-r4) honours `noop` exits and state conditions as the explorer does.
 
+*Decided by the owner, 2026-12-22 ([FX-D16](../work/backlog.md)):*
+- `call X returns M`, when X ends in a `noop`, brings M as it is, not `none`: a `noop` means "I do nothing", not "M does not exist". *Example:* with `do getReservation { noop }` and a Reservation RESERVED, `on { Reservation: none } emits Failed` does not fire.
+- With `unlessRace=true`, a state whose only work left is the late firing of a cancelled timer is at rest: the checks at rest run there, and again where the flow rests after that firing.
+- With `crossContextRead=stale`, an event that a call to the command's own context emitted before the read stays emitted when a later `noop` undoes that call's change. It is a known limit of that option; the default has no such case.
+- While a `noop` may still undo a finished call to the command's own context, that call's events wait until the command ends. They are emitted if the change stays, and never if it is undone. This is the exception to "each command emits at its own last row" ([FX-G9](#fx-g9)).
+
 <a id="fx-r17"></a>
 ### FX-R17 (experimental). The state graph tells every state and step apart
 
