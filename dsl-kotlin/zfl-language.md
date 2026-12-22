@@ -250,7 +250,7 @@ What an answer means is read from the ZDL method, the same for a command the flo
 | the type of a field of its return type, an `output` (a wrapper) | takes its row: the ZDL does not say whether it failed |
 | none of them | cannot answer it: a warning ([ZFL-R3](#zfl-r3)), and that `on` is not explored |
 
-A command that the flow declares and calls is explored with the answers it lists. When its method can also answer others, a warning at the command names them: "'reserve' can also answer Unavailable, which the flow does not list" (owner, 2026-12-22). It counts the types of the union and the `error` of each `@failure`; one whose event the command `emits` is listed, and a wrapper, an `async call` or a command nobody calls gives no warning.
+A command that the flow declares and calls is explored with the answers it lists. When its method can also answer others, a warning at the command names them: "'reserve' can also answer Unavailable, which the flow does not list" (owner, 2026-12-22). It counts the types of the union and the `error` of each `@failure`; one whose event the command `emits` or answers is listed, `call X returns T` lists T, a return type that is a wrapper is not named (its failures are), and a command nobody calls, or only with `async call`, gives no warning.
 
 When the ZDL or the method cannot be read, nothing is checked and the flow is read as written. *Example:* a flow whose `expireReservation` calls `Payments.PaymentsService.getPayment returns Payment` without declaring `getPayment`.
 
