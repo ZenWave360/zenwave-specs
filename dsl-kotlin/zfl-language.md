@@ -33,6 +33,8 @@ It reads as plain language: "call getBookingTerms; if the slot cannot be booked,
 
 It is an error when an event in an `on` is not a declared response of the `call` it follows: `SlotNotBookable` must be a `response` of `do getBookingTerms`. It is a warning when the `on` lines after a call handle every response it declares and lines follow them, because those lines cannot run.
 
+The cross-file linter also checks each name against the ZDL method of the call: an `on` of a call, qualified or not, or a `response` of a called command that the method cannot answer ([ZFL-X8](#zfl-x8)) is a warning at that line (owner, 2026-12-22). *Example:* `on Typo` after `call Inventory.StockService.reserve`, whose method returns `Reserved | Unavailable`.
+
 <a id="zfl-r4"></a>
 ### ZFL-R4 (proposed). Exits are marked in the model, and diagrams draw them as exits
 
@@ -237,7 +239,18 @@ timer after OrderCreated "10 minutes" do expireReservation {
 <a id="zfl-x8"></a>
 ### ZFL-X8 (experimental). A call names a command of the flow, or a qualified command of a system
 
-`call confirmStockReservation` (and `async call`) names a command declared in the flow; an unqualified name that the flow does not declare is an error. `call Inventory.StockService.confirmStockReservation` names a command of a system's ZDL that the flow does not declare: `System.Service.command`, the system as in `systems`, the service and method of its ZDL. The cross-file linter checks that the method exists; its effect is its `@transition` rows ([FX-R15](flow-explorer.md#fx-r15)). The owner approved the qualified form on 2026-12-22. *Example:* a flow whose `expireReservation` calls `Payments.PaymentsService.getPayment returns Payment` without declaring `getPayment`.
+`call confirmStockReservation` (and `async call`) names a command declared in the flow; an unqualified name that the flow does not declare is an error. `call Inventory.StockService.confirmStockReservation` names a command of a system's ZDL that the flow does not declare: `System.Service.command`, the system as in `systems`, the service and method of its ZDL. The cross-file linter checks that the method exists; its effect is its `@transition` rows ([FX-R15](flow-explorer.md#fx-r15)). The owner approved the qualified form on 2026-12-22.
+
+What an answer means is read from the ZDL method, the same for a command the flow declares and for a qualified one (owner, 2026-12-22):
+
+| The answer is | The command |
+| --- | --- |
+| a success: the return type, a `returns` or an event of a `@success` | takes its `@transition` row |
+| a failure: another type of the union, the `error` of a `@failure` | changes no state, unless its `@failure` has a `to` |
+| the type of a field of the `output` it returns (a wrapper) | takes its row: the ZDL does not say whether it failed |
+| none of them | cannot answer it: a warning ([ZFL-R3](#zfl-r3)), and that `on` is not explored |
+
+When the ZDL or the method cannot be read, nothing is checked and the flow is read as written. *Example:* a flow whose `expireReservation` calls `Payments.PaymentsService.getPayment returns Payment` without declaring `getPayment`.
 
 <a id="zfl-x7"></a>
 ### ZFL-X7 (experimental). `on rules(name)` is a condition in natural language
