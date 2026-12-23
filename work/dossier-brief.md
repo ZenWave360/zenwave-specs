@@ -1,6 +1,6 @@
 # Dossier: brief for the design session
 
-**Status:** brief written 2026-12-23 from the owner's request of the same day. Nothing here is decided. The recommendations are the agent's.
+**Status:** brief written 2026-12-23 from the owner's request of the same day. The recommendations are the agent's; what the owner has answered is marked as such.
 
 ## What the owner wants
 
@@ -32,7 +32,14 @@ VS Code has the screen to choose and order. dsl-kotlin generates from a JSON, so
 - (c) A Markdown file with links to models.
 - Recommended: (a) first. Moving it to the language later remains possible, once it is known which data it needs.
 
-**DO-Q2. Who reads the dossier?** Business, architects or developers? It decides the default blocks and how much detail each has. An example of a dossier you have written by hand would answer most of this.
+**DO-Q2. Who reads the dossier?** Answered 2026-12-23 by the owner: business, to approve it. Architects and developers read the models, the code and the Markdown by hand; a dossier for architects is possible, not a goal. There is no example dossier to copy.
+
+The owner also asked for **presets**: a named choice of blocks and order to start from. Still open:
+- Which presets. Recommended: one, *Business approval*, and the user's own saved selections. Others when someone needs them.
+- What the business preset holds. Today's blocks mix business and technical content: field types (`Instant`), `POST /orders`, service class names, AsyncAPI channels. Useful as they are: the flow's description, its happy path and its outcomes, the lifecycle of each aggregate, the rules. The glossary would need to lose its types, and the commands their triggers.
+- So a block may need a level of detail (business, full), not only to be in or out.
+
+**DO-Q11. What does "approve" mean?** Reading it, or leaving a record: version, date, who approved it, and what changed since the last approved one? Recommended: the document carries the version and the commit of the models; signatures and comparison come later.
 
 **DO-Q3. What is a block?** Whole sections (Services, Aggregates, Glossary), or also one aggregate, one service, one variant of a flow?
 - Recommended: whole sections first, with ids that leave room for single elements.
@@ -57,7 +64,7 @@ VS Code has the screen to choose and order. dsl-kotlin generates from a JSON, so
 
 ## A first step that fits every answer
 
-`dsl-docs` accepts an ordered list of sources and, for each, an ordered list of block ids, and returns one Markdown document. Its default gives today's order. The JSON format, the screen and the exports are built on it. It assumes only that sections are blocks (DO-Q3), so it can start when that answer is yes.
+`dsl-docs` accepts an ordered list of sources and, for each, an ordered list of block ids, and returns one Markdown document. Its default gives today's order. The JSON format, the screen and the exports are built on it. It assumes only that sections are blocks (DO-Q3). In progress since 2026-12-23 on dsl-kotlin `feature/dossier-blocks`, experimental, local.
 
 ## Out of this session
 
