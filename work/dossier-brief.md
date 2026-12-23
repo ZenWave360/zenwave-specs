@@ -64,7 +64,9 @@ The owner also asked for **presets**: a named choice of blocks and order to star
 
 ## A first step that fits every answer
 
-`dsl-docs` accepts an ordered list of sources and, for each, an ordered list of block ids, and returns one Markdown document. Its default gives today's order. The JSON format, the screen and the exports are built on it. It assumes only that sections are blocks (DO-Q3). In progress since 2026-12-23 on dsl-kotlin `feature/dossier-blocks`, experimental, local.
+`dsl-docs` accepts an ordered list of sources and, for each, an ordered list of block ids, and returns one Markdown document. Its default gives today's order. The JSON format, the screen and the exports are built on it. It assumes only that sections are blocks (DO-Q3). Built 2026-12-23 on dsl-kotlin `feature/dossier-blocks` (`20e01ae`), experimental, local, not reviewed nor merged: `DslDocs.dossier(entries, title)` and `DslDocs.dossierBlocks(source)`, which lists the blocks a screen can offer. Its example is `dsl-docs/src/commonTest/resources/snapshots/dossier/arcadia-place-order.md`.
+
+What that example shows, for a business reader: the flow's description reads well; the path names are chains of event names (`from StartOrderCheckout → StockReservedResult → …`); titles are code names (`PlaceOrderFlow`); the glossary has types, channels and topics, and most of its descriptions are empty in the models; the fixed texts are in English only.
 
 ## Out of this session
 
