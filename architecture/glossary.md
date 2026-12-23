@@ -30,6 +30,7 @@ defines the term properly.
 | **ZDL** | ZenWave Domain Language: aggregates, entities, commands, events and services inside a bounded context | [parser contracts](../dsl-kotlin/parser-architecture-and-contracts.md) |
 | **ZFL** | ZenWave Flow Language: business flows across bounded contexts, as policies connecting commands and events | [parser contracts](../dsl-kotlin/parser-architecture-and-contracts.md) |
 | **Outcome** | A named, mutually exclusive branch of a ZFL command | [outcome spec](../dsl-kotlin/outcome-spec.md) |
+| **Rule** | Business logic in words, in a `rules` block of a ZDL or a ZFL flow, named by the commands that apply it with `@rules(…)`. Not a policy, which is `when <event> do <command>` | [ZFL-R11](../dsl-kotlin/zfl-language.md#zfl-r11) |
 | **Plugin declaration** | A `config { plugins { ... } }` entry in a ZDL file: one configured SDK run | [SDK runner](../zenwave-platform-vscode/sdk-runner.md) |
 | **Plugin catalogue** | What the SDK reports about its own plugins and their options | [plugin catalogue](../flows/sdk-plugin-catalogue.md) |
 
