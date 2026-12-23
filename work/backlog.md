@@ -181,11 +181,13 @@ Order (2026-12-21): block 1, the language and the explorer: FX/17 → FX/18 → 
   2. The walk applies one transition per call ([FV-R4](../dsl-kotlin/state-machines.md#fv-r4)).
   3. A branch whose events are held only by outcomes of other states is not explored, in the explorer and the walk ([CO-R9](../dsl-kotlin/command-outcomes.md#co-r9)).
   4. The outcome checks lose the exception for chained rows ([CO-R6](../dsl-kotlin/command-outcomes.md#co-r6)).
+  5. Owner 2026-12-23, after the first review: an event does not name a state only another row has ([FX-G9](../dsl-kotlin/flow-explorer.md#fx-g9)); an outcome without `from` holds only where the row that applies has its `to`; a success answered by type follows the `@success` states ([CO-R9](../dsl-kotlin/command-outcomes.md#co-r9)).
   - Tests: the examples of FX-G9 and CO-R9, on JVM and Node. The tests that expect a chain by default ask for `rowChaining=steps`, or change with the reason in the commit.
   - Arcadia: `AUTHORIZATION_REQUESTED` is removed from the modulith payments model by the design session (FX-D12), not committed yet on 2026-12-23. With it, before this task, `place-order-flow.experimental.zfl` gives 1084 states, 0 bad and four E7, the same with `steps` and `alternatives`. Take the new models for the acceptance fixtures once they are committed.
   - Includes the `rowChaining=alternatives` difference between explorer and walk listed in FX/29.
 - [ ] **FX/25** Later, not scheduled: rule predicates from a data extension ([FX-R8](../dsl-kotlin/flow-explorer.md#fx-r8)), so `on rules(x)` stops being an assumption. No grammar change (FX-D13).
 - [ ] **FX/24** (2026-12-22: FX-AC7 and FX-AC8 pass on JVM, Node, desktop and web; closes with FX/22) Acceptance: [FX-AC7](../dsl-kotlin/flow-explorer.md#fx-ac7) and [FX-AC8](../dsl-kotlin/flow-explorer.md#fx-ac8) on JVM and Node, desktop and web. After FX/21 to FX/23.
+- [ ] **DOSSIER/1** Design conversation with the owner: compose a document of a system from chosen and ordered ZDLs, ZFLs and blocks, from use cases, with a screen in VS Code and export ([brief](dossier-brief.md), asked 2026-12-23). Nothing built.
 
 ## Command outcomes, agreed 2026-12-11
 
