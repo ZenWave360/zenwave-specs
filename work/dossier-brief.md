@@ -1,6 +1,22 @@
 # Dossier: brief for the design session
 
-**Status:** brief written 2026-12-23 from the owner's request of the same day. The recommendations are the agent's; what the owner has answered is marked as such.
+**Status:** answered 2026-12-24 in the design session. The design is in [flows/dossier.md](../flows/dossier.md), which wins over this brief; the tasks are in the [backlog](backlog.md#dossier-tasks). Below the answers, the brief stays as it was written on 2026-12-23.
+
+## Answers, 2026-12-24
+
+| Question | Answer |
+| --- | --- |
+| DO-Q1, use case | (c): one Markdown file of the spec per use case, with links to the models. [DOS-R1 to DOS-R4](../flows/dossier.md#dos-r1) |
+| DO-Q2, reader and presets | Two presets, stakeholders and architects. [DOS-R8](../flows/dossier.md#dos-r8) |
+| DO-Q3, block | Single elements from the start, and *Full blueprint*. [DOS-R7](../flows/dossier.md#dos-r7) |
+| DO-Q4, own text | No. Only the text of the spec. [DOS-R10](../flows/dossier.md#dos-r10) |
+| DO-Q5, glossary | One, with the context of each term. [DOS-R12](../flows/dossier.md#dos-r12) |
+| DO-Q6, where it is saved | `*.dossier.json`, versioned. [DOS-R17](../flows/dossier.md#dos-r17) |
+| DO-Q7, model changes | Warnings, new elements unchecked, and marks of what changed since a base. [DOS-R18](../flows/dossier.md#dos-r18), [DOS-R14](../flows/dossier.md#dos-r14) |
+| DO-Q8, exports | Markdown and one HTML file. [DOS-R19](../flows/dossier.md#dos-r19) |
+| DO-Q9, outside VS Code | Nothing in the SDK. `dsl-docs` stays callable as a library; no command line is planned. [Who owns what](../flows/dossier.md#who-owns-what) |
+| DO-Q10, the screen | A page in the vistas. [DOS-R16](../flows/dossier.md#dos-r16) |
+| DO-Q11, approve | The spec is approved, by tagging its commit. [DOS-R13](../flows/dossier.md#dos-r13) |
 
 ## What the owner wants
 

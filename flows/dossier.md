@@ -1,0 +1,127 @@
+# Dossier
+
+<a id="dossier"></a>
+
+A document made from the specs of a system, for a person to read instead of navigating the models. It starts from the use cases and links down to the design that implements them.
+
+**Status:** proposed, 2026-12-24, from the design session with the owner of that day. Every rule was agreed there, except the details marked *agent's detail*. Not built: only a first experiment of `dsl-docs` exists ([DOS-T1](#dos-t1)). The questions of the session and where each answer went are in the [brief](../work/dossier-brief.md).
+
+## What it is for
+
+It supports a spec-driven workflow, where the models are the spec. Two readers approve the same spec from different sides:
+
+| | Stakeholders | Architects |
+| --- | --- | --- |
+| Question | Did you understand my business? | Is the design correct and complete? |
+| Interested in | use cases, glossary, perhaps flowcharts or sequence diagrams | also APIs, aggregates, commands, events, ADRs |
+
+**What is approved is the spec, not the document.** Approving means tagging the commit the dossier came from. The document is disposable: nobody edits or maintains it. Feedback changes the spec, and a new dossier is generated.
+
+**Out:** editing models from the dossier, signatures or a record of who approved, examples with results, templates and styles, a PDF or Word converter, any new function in zenwave-sdk.
+
+<a id="who-owns-what"></a>
+## Who owns what
+
+| Repository | Owns |
+| --- | --- |
+| dsl-kotlin (`dsl-docs`) | reading a use case, the selection tree, the presets, the Markdown document, the comparison of two versions of the models. It reads no files and no git |
+| zenwave-lsp | reading the files and serving the requests, as in [decision 0020](../decisions/0020-previews-come-from-dsl-docs-through-the-server.md) |
+| zenwave-architectural-vistas | the page with the outline and the preview, reusable in IntelliJ and on the web |
+| zenwave-platform-vscode | opening `*.dossier.json`, reading git, saving the exports |
+| zenwave-sdd | writing the use cases, in `zenwave-grill-domain` |
+
+zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be discontinued (owner, 2026-12-24).
+
+## What exists today
+
+<a id="dos-t1"></a>
+**DOS-T1.** `DslDocs.dossier(entries, title)` and `DslDocs.dossierBlocks(source)` are on dsl-kotlin `feature/dossier-blocks` (`20e01ae`), experimental, not reviewed nor merged. They write one chapter per model with whole sections. [DOS-R5](#dos-r5) and [DOS-R7](#dos-r7) replace both ideas. Read 2026-12-24.
+
+<a id="dos-t2"></a>
+**DOS-T2.** The levels below the use case are already in the models. A ZFL names the ZDL of each system with `@zdl(…)`, its services and their commands, and the actor of a start with `@actor(…)`. The use case is the only new level. Read 2026-12-24 in the `place-order-flow.zfl` example of zenwave-sdd.
+
+## Use cases
+
+<a id="dos-r1"></a>
+**DOS-R1 (proposed). A use case is something an actor wants to achieve with the system, and every way it can end.** The actor is a person, a role or another system, and could leave satisfied when it ends. An intermediate step, an internal reaction, a screen, an endpoint or a table is not a use case. A new field is a change to an existing use case. *Example:* "Book a slot" is one; "check availability" inside the booking is not, nor is `when PaymentAuthorized do confirmOrder`.
+
+<a id="dos-r2"></a>
+**DOS-R2 (proposed). A use case is one Markdown file of the spec, with a fixed form.** It has a title, the actor, the goal in business words, the ends, and links to the models. It does not repeat the steps or the alternative paths, which come from the flow. It belongs to the spec and is approved with it, so it is never written in the dossier's own file. *Example* (the exact form is an agent's detail):
+
+```markdown
+# Book a slot
+
+- **Actor:** Citizen, or Staff on their behalf
+- **Goal:** have a place in a sports facility at a given time
+- **Ends:** booked, slot taken, rejected
+- **Model:** [BookSlotFlow](../business-flows/book-slot.zfl)
+```
+
+<a id="dos-r3"></a>
+**DOS-R3 (proposed). A use case links to a flow, or straight to an element of a ZDL when it needs no flow.** The link is a normal Markdown link, with the path of the element after `#`, never a line number. The element can be a command, an aggregate, an event or a field. GitHub opens the file without going to the element. A link that finds nothing is a warning. *Example:* `[confirmOrder](../models/orders.zdl#OrdersCheckoutService.confirmOrder)`.
+
+<a id="dos-r4"></a>
+**DOS-R4 (proposed). Use cases are found by convention, and any file can be added by hand.** The convention is a `use-cases/` folder beside the folder of the flows. A **+** button adds files from anywhere in the workspace. The architecture manifest does not declare them for now. Without use cases, the dossier starts at the flows.
+
+## The document
+
+<a id="dos-r5"></a>
+**DOS-R5 (proposed). The document goes by layers, and shows each thing once.** Use cases, then business flows, then one blueprint per bounded context, plus the glossary and the ADRs. A use case links to the flows and elements that implement it, and a blueprint links back to the use cases that use it. *Example:* two use cases that touch `OrdersCheckout` link to the same blueprint; it is not repeated under each one.
+
+<a id="dos-r6"></a>
+**DOS-R6 (proposed). The first order is the order of the story.** Use cases go in the order they were chosen. Contexts and commands go as they take part in the happy path, then those only in alternative paths. The user can change the order of the parts and of what is inside them. *Example:* Arcadia's place order gives Orders, Inventory, Payments, Fulfillment, Notifications.
+
+<a id="dos-r7"></a>
+**DOS-R7 (proposed). Single elements are chosen, and a whole context can be.** Choosing a use case checks its flows and, in each context, only what they touch: commands, their aggregates, events and rules. The rest is listed unchecked. *Full blueprint* checks the whole ZDL, and elements can then be unchecked. With the architects preset, each context says in one line what was left out.
+
+<a id="dos-r8"></a>
+**DOS-R8 (proposed). A preset is an order and a first set of checks. It hides nothing.** Both presets come from the same commit.
+
+| Preset | Order |
+| --- | --- |
+| Stakeholders | use cases; glossary; flows, with steps and ends checked, flowchart and sequence available; blueprints, unchecked |
+| Architects | use cases; flows, with their sequence; blueprints, with APIs, aggregates, commands, events and rules; ADRs; glossary |
+
+<a id="dos-r9"></a>
+**DOS-R9 (proposed). The happy path can be shown as steps.** A numbered list with the actor, the commands in order and the end, without services or channels. A step has the description of the ZFL when there is one. The sequence diagram stays as another block.
+
+<a id="dos-r10"></a>
+**DOS-R10 (proposed). The text comes from the spec, and nothing is invented.** Descriptions come from the Markdown and the models, in the language they were written in. An element without a description has none. The fixed texts are in English only. *Example:* an aggregate `Order` without a comment shows its name, never "The order aggregate".
+
+<a id="dos-r11"></a>
+**DOS-R11 (proposed). Names are exact, except where the document decides to humanize one.** The user does not configure it. The places are decided in one point of the code, easy to change, because they will be found by reading real dossiers. The selection screen never humanizes. *Example:* a section title may say "Place order flow", while a command is always `startOrderCheckout`. So the first stakeholders' dossiers will show code names such as `stockGone`.
+
+<a id="dos-r12"></a>
+**DOS-R12 (proposed). There is one glossary for the dossier, sorted, with what was selected.** A term that is in two contexts appears twice, each with its context. The definitions of `GLOSSARY.md` go first when it exists. The fields and their types stay in the blueprint.
+
+<a id="dos-r13"></a>
+**DOS-R13 (proposed). The document says exactly what it came from.** It lists the repository and commit of each source, because the models may live in several repositories. It is marked *Draft* when any source has uncommitted changes. The dossier creates no tags: approving is tagging each listed repository.
+
+## Changes since a version
+
+<a id="dos-r14"></a>
+**DOS-R14 (proposed). A dossier can mark what changed since a tag or a commit.** The base is optional and is chosen when generating, not saved in the selection. The current files are compared with it, uncommitted changes included. The document then starts with *Changes since `<base>`*, with links, and marks each changed element *New* or *Changed*. What was removed appears only in that section.
+
+<a id="dos-r15"></a>
+**DOS-R15 (proposed). The comparison is of models, by element.** The elements are use cases, flows, commands, aggregates, events and rules. It is not word by word, and a change of format alone does not count.
+
+## The screen and its file
+
+<a id="dos-r16"></a>
+**DOS-R16 (proposed). The screen is the outline of the document beside its live preview.** The outline is one tree with checks, in the order of the document, and dragging changes the order. Selecting a use case highlights what belongs to it in the other parts. *Example:* checking "Place an order" checks `PlaceOrderFlow`, and `startOrderCheckout` under `OrdersCheckout`.
+
+<a id="dos-r17"></a>
+**DOS-R17 (proposed). The selection is saved in a versioned file, `*.dossier.json`.** It holds the preset, the chosen elements, their order and the files added by hand, and no text of the document. VS Code opens it with the screen.
+
+<a id="dos-r18"></a>
+**DOS-R18 (proposed). A selection survives changes in the models.** New elements show unchecked and marked as new, except in a context with *Full blueprint*, where they are included. An element that no longer exists is a warning, never an error. Warnings are shown to the user and are not written in the document.
+
+<a id="dos-r19"></a>
+**DOS-R19 (proposed). It exports Markdown and one HTML file.** The HTML has the diagrams already drawn and needs no other file, so it can be sent to someone without VS Code. A PDF is made by printing it from the browser.
+
+## Open questions
+
+- **DOS-Q1.** What exactly is the path after `#` in [DOS-R3](#dos-r3)? The server has [DocumentSymbolRef](../zenwave-lsp/lsp-adapter.md#lsp-2-2), such as `events.OrderPlaced`. Recommended: the same paths, unless they are unpleasant to write by hand. To settle with the Arcadia examples.
+- **DOS-Q2.** Can VS Code on the web read a base from git? Not checked. Until it is, the comparison is offered only where it can be read.
+- **DOS-Q3.** How are the ADRs, `GLOSSARY.md` and the OpenAPI and AsyncAPI files found? Not discussed. Recommended: the ZDL's own references for the APIs, `GLOSSARY.md` and `docs/adr/` by convention as in zenwave-sdd, and the **+** button.
+- **DOS-Q4.** With several repositories, how is the base given? Recommended: one tag that exists in each, as [DOS-R13](#dos-r13) approves them; a repository without it is a warning.

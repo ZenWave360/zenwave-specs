@@ -59,6 +59,15 @@ defines the term properly.
 | **Preview** | The read-only Mermaid or Markdown rendering of a model. Not EventFlow | [model preview](../zenwave-platform-vscode/model-preview.md) |
 | **Page** | The built webview that hosts EventFlow, embedded by IDEs | [webview protocol](../flows/eventflow-webview-protocol.md) |
 
+## Dossier
+
+| Term | Meaning | Defined in |
+| --- | --- | --- |
+| **Use case** | Something an actor wants to achieve with the system, and every way it can end. A Markdown file of the spec | [dossier](../flows/dossier.md#dos-r1) |
+| **Dossier** | A disposable document generated from one version of the spec, for a person to read | [dossier](../flows/dossier.md) |
+| **Blueprint** | The part of a dossier with the design of one bounded context, from its ZDL | [dossier](../flows/dossier.md#dos-r5) |
+| **Preset (dossier)** | An order and a first set of checks for one kind of reader | [dossier](../flows/dossier.md#dos-r8) |
+
 ## Clients
 
 | Term | Meaning | Defined in |

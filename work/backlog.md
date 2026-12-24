@@ -191,7 +191,22 @@ Order (2026-12-21): block 1, the language and the explorer: FX/17 → FX/18 → 
   - Includes the `rowChaining=alternatives` difference between explorer and walk listed in FX/29.
 - [ ] **FX/25** Later, not scheduled: rule predicates from a data extension ([FX-R8](../dsl-kotlin/flow-explorer.md#fx-r8)), so `on rules(x)` stops being an assumption. No grammar change (FX-D13).
 - [ ] **FX/24** (2026-12-22: FX-AC7 and FX-AC8 pass on JVM, Node, desktop and web; closes with FX/22) Acceptance: [FX-AC7](../dsl-kotlin/flow-explorer.md#fx-ac7) and [FX-AC8](../dsl-kotlin/flow-explorer.md#fx-ac8) on JVM and Node, desktop and web. After FX/21 to FX/23.
-- [ ] **DOSSIER/1** Design conversation with the owner: compose a document of a system from chosen and ordered ZDLs, ZFLs and blocks, from use cases, with a screen in VS Code and export ([brief](dossier-brief.md), asked 2026-12-23). Nothing built.
+- [x] **DOSSIER/1** Design conversation with the owner: compose a document of a system from chosen and ordered ZDLs, ZFLs and blocks, from use cases, with a screen in VS Code and export ([brief](dossier-brief.md), asked 2026-12-23). **Done 2026-12-24:** the design is [flows/dossier.md](../flows/dossier.md), the tasks are [below](#dossier-tasks).
+
+## Dossier, agreed 2026-12-24
+
+<a id="dossier-tasks"></a>
+
+Rules: [dossier](../flows/dossier.md) DOS-R1 to DOS-R19, all proposed. In this order, each step usable by itself.
+
+- [ ] **DOSSIER/2** Arcadia: two use cases, one with a ZFL and one straight to a ZDL ([DOS-R1 to DOS-R3](../flows/dossier.md#dos-r1)). It settles DOS-Q1.
+- [ ] **DOSSIER/3** Arcadia: the dossier of both presets written by hand, for the owner to review before any code ([DOS-R5 to DOS-R13](../flows/dossier.md#dos-r5)). Blocked by: DOSSIER/2.
+- [ ] **DOSSIER/4** dsl-kotlin (`dsl-docs`): read use cases, selection tree, presets and the document by layers ([DOS-R1 to DOS-R13](../flows/dossier.md#dos-r1), [DOS-R18](../flows/dossier.md#dos-r18)). It reworks `feature/dossier-blocks` (`20e01ae`), whose API is one chapter per model. Blocked by: DOSSIER/3.
+- [ ] **DOSSIER/5** zenwave-lsp: find and read the files, and serve the tree and the document ([DOS-R4](../flows/dossier.md#dos-r4)). Blocked by: DOSSIER/4.
+- [ ] **DOSSIER/6** vistas: the page with the outline and the preview ([DOS-R16](../flows/dossier.md#dos-r16)). Blocked by: DOSSIER/4.
+- [ ] **DOSSIER/7** VS Code: open `*.dossier.json`, the **+** button, the commit of each source, export Markdown and HTML ([DOS-R4](../flows/dossier.md#dos-r4), [DOS-R13](../flows/dossier.md#dos-r13), [DOS-R17](../flows/dossier.md#dos-r17), [DOS-R19](../flows/dossier.md#dos-r19)). Blocked by: DOSSIER/5, DOSSIER/6.
+- [ ] **DOSSIER/8** Changes since a base: the comparison in `dsl-docs`, the base read from git in VS Code ([DOS-R14](../flows/dossier.md#dos-r14), [DOS-R15](../flows/dossier.md#dos-r15)). Check DOS-Q2 first. Blocked by: DOSSIER/7.
+- [ ] **DOSSIER/9** zenwave-sdd: `zenwave-grill-domain` writes the use cases ([DOS-R2](../flows/dossier.md#dos-r2)). Blocked by: DOSSIER/2.
 
 ## Command outcomes, agreed 2026-12-11
 
