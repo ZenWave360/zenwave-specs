@@ -82,8 +82,8 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 
 | Preset | Order |
 | --- | --- |
-| Stakeholders | use cases; glossary; flows, with steps and ends checked, flowchart and sequence available; blueprints, unchecked |
-| Architects | use cases; flows, with their sequence; blueprints, with APIs, aggregates, commands, events and rules; ADRs; glossary |
+| Stakeholders | use cases; glossary; flows, with steps, ends and rules checked, flowchart and sequence available; blueprints, unchecked |
+| Architects | use cases; flows, with their sequence, ends and rules; blueprints, with APIs, aggregates, commands, events and rules; ADRs; glossary |
 
 <a id="dos-r9"></a>
 **DOS-R9 (proposed). The happy path can be shown as steps.** A numbered list with the actor, the commands in order and the end, without services or channels. A step has the description of the ZFL when there is one. The sequence diagram stays as another block.
@@ -99,6 +99,9 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 
 <a id="dos-r13"></a>
 **DOS-R13 (proposed). The document says exactly what it came from.** It lists the repository and commit of each source, because the models may live in several repositories. It is marked *Draft* when any source has uncommitted changes. The dossier creates no tags: approving is tagging each listed repository.
+
+<a id="dos-r20"></a>
+**DOS-R20 (proposed). The fields of an aggregate are a collapsed block.** The lifecycle is in view, and the table of fields opens with a click, as HTML `<details>` inside the Markdown. The summary gives the name and the number of fields, in plain text on one line, as the preview needs ([MP-R21](../zenwave-platform-vscode/model-preview.md#mp-r21)). The HTML export opens every block when it is printed, so the PDF loses nothing. *Example:* "Fields of Order (13)".
 
 ## Changes since a version
 

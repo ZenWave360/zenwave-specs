@@ -197,16 +197,16 @@ Order (2026-12-21): block 1, the language and the explorer: FX/17 → FX/18 → 
 
 <a id="dossier-tasks"></a>
 
-Rules: [dossier](../flows/dossier.md) DOS-R1 to DOS-R19, all proposed. In this order, each step usable by itself.
+Rules: [dossier](../flows/dossier.md) DOS-R1 to DOS-R20, all proposed. In this order, each step usable by itself.
 
 - [x] **DOSSIER/2** Arcadia: two use cases, one with a ZFL and one straight to a ZDL ([DOS-R1 to DOS-R3](../flows/dossier.md#dos-r1)). **Done 2026-12-24:** `use-cases/` in arcadia-editions-architecture, local. It settled DOS-Q1.
-- [ ] **DOSSIER/3** Arcadia: the dossier of both presets written by hand, for the owner to review before any code ([DOS-R5 to DOS-R13](../flows/dossier.md#dos-r5)). Blocked by: DOSSIER/2.
+- [ ] **DOSSIER/3** Arcadia: the dossier of both presets written by hand, for the owner to review before any code (written 2026-12-24 from the tag `website-docs/2026-12`: [stakeholders](dossier-examples/arcadia-stakeholders.md), [architects](dossier-examples/arcadia-architects.md), the second with two of the six blueprints; open until the owner has read them) ([DOS-R5 to DOS-R13](../flows/dossier.md#dos-r5)). Blocked by: DOSSIER/2.
 - [ ] **DOSSIER/4** dsl-kotlin (`dsl-docs`): read use cases, selection tree, presets and the document by layers ([DOS-R1 to DOS-R13](../flows/dossier.md#dos-r1), [DOS-R18](../flows/dossier.md#dos-r18)). It reworks `feature/dossier-blocks` (`20e01ae`), whose API is one chapter per model. Blocked by: DOSSIER/3.
 - [ ] **DOSSIER/5** zenwave-lsp: find and read the files, and serve the tree and the document ([DOS-R4](../flows/dossier.md#dos-r4)). Blocked by: DOSSIER/4.
 - [ ] **DOSSIER/6** vistas: the page with the outline and the preview ([DOS-R16](../flows/dossier.md#dos-r16)). Blocked by: DOSSIER/4.
 - [ ] **DOSSIER/7** VS Code: open `*.dossier.json`, the **+** button, the commit of each source, export Markdown and HTML ([DOS-R4](../flows/dossier.md#dos-r4), [DOS-R13](../flows/dossier.md#dos-r13), [DOS-R17](../flows/dossier.md#dos-r17), [DOS-R19](../flows/dossier.md#dos-r19)). Blocked by: DOSSIER/5, DOSSIER/6.
 - [ ] **DOSSIER/8** Changes since a base: the comparison in `dsl-docs`, the base read from git in VS Code ([DOS-R14](../flows/dossier.md#dos-r14), [DOS-R15](../flows/dossier.md#dos-r15)). Check DOS-Q2 first. Blocked by: DOSSIER/7.
-- [ ] **DOSSIER/9** zenwave-sdd: `zenwave-grill-domain` writes the use cases ([DOS-R2](../flows/dossier.md#dos-r2)). Blocked by: DOSSIER/2.
+- [x] **DOSSIER/9** zenwave-sdd: `zenwave-grill-domain` writes the use cases ([DOS-R2](../flows/dossier.md#dos-r2)). **Done 2026-12-24**, local commit on zenwave-sdd, not tried in a real session. `zenwave-grill-models` and `zenwave-extend-models` check them, and the grilling asks for a business description of every flow, step and aggregate (owner), because the dossier prints them as they are ([DOS-R10](../flows/dossier.md#dos-r10)).
 
 ## Command outcomes, agreed 2026-12-11
 
