@@ -138,14 +138,14 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R23 (proposed; the owner approved the convention 2026-12-24, the details are an agent's). The server finds the files of a dossier.** Paths and ids are relative to the folder of the dossier file. In the workspace folder that holds it, the server takes every `.zfl`, the Markdown files of a `use-cases/` folder beside a folder with a `.zfl`, `GLOSSARY.md` and `docs/adr/*.md`. It adds the models that the flows name with `@zdl` and that the use cases link to, also in another repository, and the files added by hand. An API needs no file: it comes from the annotations of the ZDL. Text open in the editor goes before the one on disk. A file that is named and is not there is a warning. *Example:* with `use-cases/place-an-order.md` beside `business-flows/`, a new `arcadia.dossier.json` offers that use case without adding anything.
 
 <a id="dos-r24"></a>
-**DOS-R24 (proposed; agent's detail). One request serves the screen, and the server keeps no state of it.** `zenwave/dossier`, announced as `capabilities.experimental.dossier`:
+**DOS-R24 (proposed; agent's detail). One request serves the screen, and the server keeps no state of it.** `zenwave/dossier`, announced in `capabilities.experimental.customRequests` ([decision 0002](../decisions/0002-server-advertises-its-requests.md)):
 
 | | Fields |
 | --- | --- |
-| params | `textDocument: { uri }`, the dossier file, which may not exist yet; `selection?`, its JSON object, unsaved changes included; at most one `action?`: `{ check: { id, checked } }`, `{ full: { id, full } }` or `{ preset }`; `title?`, `date?`, `versions?` ([DOS-R13](#dos-r13)); `document?`, `false` to skip the Markdown |
+| params | `textDocument: { uri }`, the dossier file, which may not exist yet; `selection?`, its JSON object, unsaved changes included; at most one `action?`: `{ check: { id, checked } }`, `{ full: { id, full } }` or `{ preset }`; `title?`, `date?`, `versions?` ([DOS-R13](#dos-r13)); `document?`, `false` to skip the Markdown; `candidates?`, the URIs of the files the client found, which replace the listing of folders where the server cannot list them, as on the web |
 | result | `selection`, after the action; `outline: { parts, problems }`; `document?: { content, problems }`; `sources: [{ path, uri, kind }]`, so the client can read the commit of each |
 
-The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order is a `selection` with its `items` in that order. A `selection` that cannot be read is an error of the request, with the reason. Without `selection`, the server uses the text of the file, and the default when there is none.
+The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order is a `selection` with its `items` in that order. A `selection` that cannot be read is an error of the request, with the reason. So is a dossier file that exists and cannot be read, so that a client never writes the default over it. Without `selection`, the server uses the text of the file, and the default when there is none.
 
 <a id="dos-r25"></a>
 **DOS-R25 (proposed; agent's detail). The page asks and the host answers.** The page of vistas never talks to the server nor saves files. It draws the Markdown and its diagrams itself, and makes the HTML of the export, because only it has the diagrams drawn ([DOS-R19](#dos-r19)). Every message has the envelope of the other pages of vistas.
@@ -153,7 +153,7 @@ The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order i
 | Direction | Messages |
 | --- | --- |
 | host to page | `state { revision, title, selection, outline, document, sources, busy? }`; `error { message }` |
-| page to host | `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items }`; `addFiles`; `removeFile { path }`; `openSource { path }`; `export { format: "markdown" or "html", content }` |
+| page to host | `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items }`; `addFiles`; `removeFile { path }`; `openSource { path }`; `openLink { href }`, for `http(s)` and `mailto`; `export { format: "markdown" or "html", content }` |
 
 ## Open questions
 
