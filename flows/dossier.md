@@ -4,7 +4,7 @@
 
 A document made from the specs of a system, for a person to read instead of navigating the models. It starts from the use cases and links down to the design that implements them.
 
-**Status:** partial, 2026-12-24: the document is built in `dsl-docs`, in dsl-kotlin's local develop, not published ([DOS-T1](#dos-t1)); the server, the screen, the exports and the comparison are not. Agreed from the design session with the owner of that day. Every rule was agreed there, except the details marked *agent's detail*. The questions of the session and where each answer went are in the [brief](../work/dossier-brief.md).
+**Status:** partial, 2026-12-24: the document, the server and the page exist in the local develops of dsl-kotlin ([DOS-T1](#dos-t1)), zenwave-lsp and vistas, not published; VS Code (opening the file, the exports and the base of the comparison) is not. Agreed from the design session with the owner of that day. Every rule was agreed there, except the details marked *agent's detail*. The questions of the session and where each answer went are in the [brief](../work/dossier-brief.md).
 
 ## What it is for
 
@@ -64,7 +64,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R3 (exists). A use case links to a flow, or straight to an element of a ZDL when it needs no flow.** The link is a normal Markdown link, with the short name of the element after `#`, never a line number: `#PlaceOrderFlow`, `#OrdersCheckoutService.confirmOrder`, `#Order`, `#Order.status`, `#OrderCreated`. The path of the file is relative, also when the model is in another repository cloned beside this one, as the first path of `@zdl` is; such a link does not open on GitHub, and one in the same repository opens the file without going to the element. A name that finds nothing, or more than one element, is a warning. *Example:* `[publishProduct](../../arcadia-editions-modulith-api/catalog-products-domain-model.zdl#ProductCatalogService.publishProduct)`.
 
 <a id="dos-r4"></a>
-**DOS-R4 (partial: only the start at the flows without use cases; finding the files is DOSSIER/5 and DOSSIER/7). Use cases are found by convention, and any file can be added by hand.** The convention is a `use-cases/` folder beside the folder of the flows. A **+** button adds files from anywhere in the workspace. The architecture manifest does not declare them for now. Without use cases, the dossier starts at the flows.
+**DOS-R4 (partial: the server finds the files; adding one by hand from the screen is DOSSIER/7). Use cases are found by convention, and any file can be added by hand.** The convention is a `use-cases/` folder beside the folder of the flows. A **+** button adds files from anywhere in the workspace. The architecture manifest does not declare them for now. Without use cases, the dossier starts at the flows.
 
 ## The document
 
@@ -135,10 +135,10 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 ## How the parts talk
 
 <a id="dos-r23"></a>
-**DOS-R23 (proposed; the owner approved the convention 2026-12-24, the details are an agent's). The server finds the files of a dossier.** Paths and ids are relative to the folder of the dossier file. In the workspace folder that holds it, the server takes every `.zfl`, the Markdown files of a `use-cases/` folder beside a folder with a `.zfl`, `GLOSSARY.md` and `docs/adr/*.md`. It adds the models that the flows name with `@zdl` and that the use cases link to, also in another repository, and the files added by hand. An API needs no file: it comes from the annotations of the ZDL. Text open in the editor goes before the one on disk. A file that is named and is not there is a warning. *Example:* with `use-cases/place-an-order.md` beside `business-flows/`, a new `arcadia.dossier.json` offers that use case without adding anything.
+**DOS-R23 (exists; the owner approved the convention 2026-12-24, the details are an agent's). The server finds the files of a dossier.** Paths and ids are relative to the folder of the dossier file. In the workspace folder that holds it, the server takes every `.zfl`, the Markdown files of a `use-cases/` folder beside a folder with a `.zfl`, `GLOSSARY.md` and `docs/adr/*.md`. It adds the models that the flows name with `@zdl` and that the use cases link to, also in another repository, and the files added by hand. An API needs no file: it comes from the annotations of the ZDL. Text open in the editor goes before the one on disk. A file that is named and is not there is a warning. *Example:* with `use-cases/place-an-order.md` beside `business-flows/`, a new `arcadia.dossier.json` offers that use case without adding anything.
 
 <a id="dos-r24"></a>
-**DOS-R24 (proposed; agent's detail). One request serves the screen, and the server keeps no state of it.** `zenwave/dossier`, announced in `capabilities.experimental.customRequests` ([decision 0002](../decisions/0002-server-advertises-its-requests.md)):
+**DOS-R24 (exists; agent's detail). One request serves the screen, and the server keeps no state of it.** `zenwave/dossier`, announced in `capabilities.experimental.customRequests` ([decision 0002](../decisions/0002-server-advertises-its-requests.md)):
 
 | | Fields |
 | --- | --- |
