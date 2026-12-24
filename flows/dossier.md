@@ -35,7 +35,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 ## What exists today
 
 <a id="dos-t1"></a>
-**DOS-T1.** `DslDocs` of dsl-kotlin has `dossierOutline(input)`, the tree with its checks; `dossierCheck`, `dossierFull` and `dossierPreset`, which return a new selection; and `dossier(input)`, the Markdown and its problems. Everything goes to JSON. The caller gives the text of the files, the version of each repository, the title and the date. Experimental. The dossiers of Arcadia in both presets are the snapshots `snapshots/dossier/arcadia-*.md` of its tests. Merge `e5f6c51`, local. Read 2026-12-24.
+**DOS-T1.** `DslDocs` of dsl-kotlin has `dossierOutline(input)`, the tree with its checks; `dossierCheck`, `dossierFull` and `dossierPreset`, which return a new selection; `dossier(input)`, the Markdown and its problems; and `dossierRequest(input, action, document)`, which does all of it reading the models once. Everything goes to JSON. The caller gives the text of the files, the version of each repository, the title and the date. Experimental. The dossiers of Arcadia in both presets are the snapshots `snapshots/dossier/arcadia-*.md` of its tests. Merge `c5bb0c1`, local. Read 2026-12-24.
 
 <a id="dos-t2"></a>
 **DOS-T2.** The levels below the use case are already in the models. A ZFL names the ZDL of each system with `@zdl(…)`, its services and their commands, and the actor of a start with `@actor(…)`. The use case is the only new level. Read 2026-12-24 in the `place-order-flow.zfl` example of zenwave-sdd.
@@ -112,10 +112,10 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 ## Changes since a version
 
 <a id="dos-r14"></a>
-**DOS-R14 (proposed). A dossier can mark what changed since a tag or a commit.** The base is optional and is chosen when generating, not saved in the selection. The current files are compared with it, uncommitted changes included. The document then starts with *Changes since `<base>`*, with links, and marks each changed element *New* or *Changed*. What was removed appears only in that section.
+**DOS-R14 (partial: `dsl-docs` writes it; choosing the version is DOSSIER/8). A dossier can mark what changed since a tag or a commit.** The base is optional and is chosen when generating, not saved in the selection. The current files are compared with it, uncommitted changes included. The document then starts with *Changes since `<base>`*, with links, and marks each changed element *New* or *Changed*. What was removed appears only in that section.
 
 <a id="dos-r15"></a>
-**DOS-R15 (proposed). The comparison is of models, by element.** The elements are use cases, flows, commands, aggregates, events and rules. It is not word by word, and a change of format alone does not count. A description does count, because the document prints it. A file that one of the two versions cannot give, because it is broken or its repository has no such version, is named in the section as not compared, so nobody reads silence as "no change" (*agent's detail*).
+**DOS-R15 (exists). The comparison is of models, by element.** The elements are use cases, flows, commands, aggregates, events and rules. It is not word by word, and a change of format alone does not count. A description does count, because the document prints it. A file that one of the two versions cannot give, because it is broken or its repository has no such version, is named in the section as not compared, so nobody reads silence as "no change" (*agent's detail*).
 
 ## The screen and its file
 
@@ -126,7 +126,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R17 (proposed). The selection is saved in a versioned file, `*.dossier.json`.** It holds the preset, the chosen elements, their order and the files added by hand, and no text of the document. VS Code opens it with the screen.
 
 <a id="dos-r18"></a>
-**DOS-R18 (partial: checking any element clears the *new* mark of all of them; showing the marks and warnings is DOSSIER/6). A selection survives changes in the models.** New elements show unchecked and marked as new, except in a context with *Full blueprint*, where they are included. An element that no longer exists is a warning, never an error. Warnings are shown to the user and are not written in the document.
+**DOS-R18 (partial: showing the marks and warnings is DOSSIER/6). A selection survives changes in the models.** New elements show unchecked and marked as new, except in a context with *Full blueprint*, where they are included. An element that no longer exists is a warning, never an error. Warnings are shown to the user and are not written in the document.
 
 <a id="dos-r19"></a>
 **DOS-R19 (proposed). It exports Markdown and one HTML file.** The HTML has the diagrams already drawn and needs no other file, so it can be sent to someone without VS Code. A PDF is made by printing it from the browser.
