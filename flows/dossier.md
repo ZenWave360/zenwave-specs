@@ -148,7 +148,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order is a `selection` with its `items` in that order. A `selection` that cannot be read is an error of the request, with the reason. So is a dossier file that exists and cannot be read, so that a client never writes the default over it. Without `selection`, the server uses the text of the file, and the default when there is none.
 
 <a id="dos-r25"></a>
-**DOS-R25 (proposed; agent's detail). The page asks and the host answers.** The page of vistas never talks to the server nor saves files. It draws the Markdown and its diagrams itself, and makes the HTML of the export, because only it has the diagrams drawn ([DOS-R19](#dos-r19)). Every message has the envelope of the other pages of vistas.
+**DOS-R25 (proposed; agent's detail). The page asks and the host answers.** The page of vistas never talks to the server nor saves files. It draws the Markdown and its diagrams itself, and makes the HTML of the export, because only it has the diagrams drawn ([DOS-R19](#dos-r19)). Every message has the envelope of the other pages of vistas. The host takes only the order from `order`, never the checks, because the page may have changes the server has not answered yet.
 
 | Direction | Messages |
 | --- | --- |
