@@ -115,7 +115,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R14 (proposed). A dossier can mark what changed since a tag or a commit.** The base is optional and is chosen when generating, not saved in the selection. The current files are compared with it, uncommitted changes included. The document then starts with *Changes since `<base>`*, with links, and marks each changed element *New* or *Changed*. What was removed appears only in that section.
 
 <a id="dos-r15"></a>
-**DOS-R15 (proposed). The comparison is of models, by element.** The elements are use cases, flows, commands, aggregates, events and rules. It is not word by word, and a change of format alone does not count.
+**DOS-R15 (proposed). The comparison is of models, by element.** The elements are use cases, flows, commands, aggregates, events and rules. It is not word by word, and a change of format alone does not count. A description does count, because the document prints it. A file that one of the two versions cannot give, because it is broken or its repository has no such version, is named in the section as not compared, so nobody reads silence as "no change" (*agent's detail*).
 
 ## The screen and its file
 
@@ -142,7 +142,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 
 | | Fields |
 | --- | --- |
-| params | `textDocument: { uri }`, the dossier file, which may not exist yet; `selection?`, its JSON object, unsaved changes included; at most one `action?`: `{ check: { id, checked } }`, `{ full: { id, full } }` or `{ preset }`; `title?`, `date?`, `versions?` ([DOS-R13](#dos-r13)); `document?`, `false` to skip the Markdown; `candidates?`, the URIs of the files the client found, which replace the listing of folders where the server cannot list them, as on the web |
+| params | `textDocument: { uri }`, the dossier file, which may not exist yet; `selection?`, its JSON object, unsaved changes included; at most one `action?`: `{ check: { id, checked } }`, `{ full: { id, full } }` or `{ preset }`; `title?`, `date?`, `versions?` ([DOS-R13](#dos-r13)); `since?`: `{ label, files: [{ path, text }], missing?: [path] }`, the version to compare with ([DOS-R14](#dos-r14)), read from git by the client, where `missing` are the files of a repository that has no such version; `document?`, `false` to skip the Markdown; `candidates?`, the URIs of the files the client found, which replace the listing of folders where the server cannot list them, as on the web |
 | result | `selection`, after the action; `outline: { parts, problems }`; `document?: { content, problems }`; `sources: [{ path, uri, kind }]`, so the client can read the commit of each |
 
 The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order is a `selection` with its `items` in that order. A `selection` that cannot be read is an error of the request, with the reason. So is a dossier file that exists and cannot be read, so that a client never writes the default over it. Without `selection`, the server uses the text of the file, and the default when there is none.
@@ -153,7 +153,7 @@ The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order i
 | Direction | Messages |
 | --- | --- |
 | host to page | `state { revision, title, selection, outline, document, sources, busy? }`; `error { message }` |
-| page to host | `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items }`; `addFiles`; `removeFile { path }`; `openSource { path }`; `openLink { href }`, for `http(s)` and `mailto`; `export { format: "markdown" or "html", content }` |
+| page to host | `since { label? }`, to choose the version or, without `label`, to stop comparing: the host asks which; `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items }`; `addFiles`; `removeFile { path }`; `openSource { path }`; `openLink { href }`, for `http(s)` and `mailto`; `export { format: "markdown" or "html", content }` |
 
 ## Open questions
 
