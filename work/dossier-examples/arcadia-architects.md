@@ -37,7 +37,7 @@ Architects · 2026-12-24
 - **Ends:**
   - the product is published, and is on sale from its launch date
   - it is refused, because the product is already published or is retired
-- **Model:** `publishProduct`, in [Product Catalog](#product-catalog)
+- **Model:** [`publishProduct`](#publishproduct), in [Product Catalog](#product-catalog)
 
 ## Place order flow
 
@@ -155,7 +155,7 @@ Left out: `getOrder`.
 
 | Operation | Command |
 | --- | --- |
-| `POST /orders/start-checkout` | `startOrderCheckout` |
+| `POST /orders/start-checkout` | [`startOrderCheckout`](#startordercheckout) |
 
 #### Aggregate `Order`
 
@@ -191,21 +191,295 @@ stateDiagram-v2
 
 #### Commands
 
-| Command | Triggered by | Calls | Events |
+##### `startOrderCheckout`
+
+Persists the Order only on OrderCreated; StockUnavailable answers 409 and persists nothing (P-03 A).
+
+- Triggered by: `POST /orders/start-checkout`
+- Calls: `InventoryService.reserveStock`, in Catalog Inventory
+- Emits: [`OrderCreated`](#ordercreated) or [`StockUnavailable`](#stockunavailable)
+- Output: [`Order`](#aggregate-order)
+
+<details>
+<summary>Input StartOrderCheckoutInput (6)</summary>
+
+| Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `startOrderCheckout` | `POST /orders/start-checkout` | `InventoryService.reserveStock` | `OrderCreated` or `StockUnavailable` |
-| `confirmOrder` | `PaymentAuthorized` | `InventoryService.confirmStockReservation` | `OrderConfirmed` or `OrderConfirmationRejected` |
-| `cancelOrder` | `StockReleased` | | `OrderCancelled` |
+| `customerId` | `String` | yes |  |
+| `customerEmail` | `String` | yes |  |
+| `paymentMethodId` | `String` | yes |  |
+| `currency` | `String` | yes |  |
+| `items` | `OrderItemInput[]` | yes |  |
+| `shippingAddress` | `ShippingAddressInput` | yes |  |
+
+`OrderItemInput`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `sku` | `String` | yes |  |
+| `quantity` | `Integer` | yes |  |
+| `unitPrice` | `BigDecimal` | yes |  |
+
+`ShippingAddressInput`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `String` | yes |  |
+| `line1` | `String` | yes |  |
+| `line2` | `String` |  |  |
+| `city` | `String` | yes |  |
+| `region` | `String` |  |  |
+| `postalCode` | `String` | yes |  |
+| `country` | `String` | yes |  |
+
+</details>
+
+##### `confirmOrder`
+
+No-op on CONFIRMED (redelivery). On CANCELLED, or when the stock is no longer held (NOT_HELD), the Order is not confirmed and OrderConfirmationRejected asks payments to void.
+
+- Triggered by: event `PaymentAuthorized`, in Payments Processing
+- Calls: `InventoryService.confirmStockReservation`, in Catalog Inventory
+- Emits: [`OrderConfirmed`](#orderconfirmed) or [`OrderConfirmationRejected`](#orderconfirmationrejected)
+- Output: [`Order`](#aggregate-order)
+
+<details>
+<summary>Input ConfirmOrderInput (1)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | `String` | yes |  |
+
+</details>
+
+##### `cancelOrder`
+
+No-op, no event, on CANCELLED (redelivered StockReleased).
+
+- Triggered by: event `StockReleased`, in Catalog Inventory
+- Emits: [`OrderCancelled`](#ordercancelled)
+- Output: [`Order`](#aggregate-order)
+
+<details>
+<summary>Input CancelOrderInput (2)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | `String` | yes |  |
+| `reason` | `String` | yes | From StockReleased.reason (StockReleaseReason name). |
+
+</details>
 
 #### Events
 
-| Event | Channel | Fields |
-| --- | --- | --- |
-| `OrderCreated` | `order-created-event-v1` | `orderId`, `version`, `customerId`, `customerEmail`, `paymentMethodId`, `amount`, `currency` |
-| `StockUnavailable` | `stock-unavailable-event-v1` | `orderId`, `customerId`, `customerEmail`, `unavailableItems` |
-| `OrderConfirmed` | `order-confirmed-event-v1` | `orderId`, `version`, `customerId`, `confirmedAt`, `items`, `shippingAddress` |
-| `OrderCancelled` | `order-cancelled-event-v1` | `orderId`, `version`, `customerId`, `customerEmail`, `reason`, `cancelledAt` |
-| `OrderConfirmationRejected` | `order-confirmation-rejected-event-v1` | `orderId`, `customerId`, `reason`, `rejectedAt` |
+##### `OrderCreated`
+
+- Emitted by: [`startOrderCheckout`](#startordercheckout)
+- Channel: `order-created-event-v1`
+- Topic: `orders-checkout.order-created.event.avro.v1`
+
+```mermaid
+classDiagram
+    class OrderCreated {
+        <<event>>
+        String orderId
+        Integer version
+        String customerId
+        String customerEmail
+        String paymentMethodId
+        BigDecimal amount
+        String currency
+    }
+```
+
+<details>
+<summary>Fields of OrderCreated (7)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | `String` |  |  |
+| `version` | `Integer` |  |  |
+| `customerId` | `String` |  |  |
+| `customerEmail` | `String` |  |  |
+| `paymentMethodId` | `String` |  |  |
+| `amount` | `BigDecimal` |  | Order total (Order.totalAmount), named to match AuthorizePaymentInput. |
+| `currency` | `String` |  |  |
+
+</details>
+
+##### `StockUnavailable`
+
+- Emitted by: [`startOrderCheckout`](#startordercheckout)
+- Channel: `stock-unavailable-event-v1`
+- Topic: `orders-checkout.stock-unavailable.event.avro.v1`
+
+```mermaid
+classDiagram
+    class StockUnavailable {
+        <<event>>
+        String orderId
+        String customerId
+        String customerEmail
+        StockUnavailableItem[] unavailableItems
+    }
+    class StockUnavailableItem {
+        String sku
+        Integer requestedQuantity
+        Integer availableQuantity
+    }
+    StockUnavailable --> "*" StockUnavailableItem : unavailableItems
+```
+
+<details>
+<summary>Fields of StockUnavailable (4)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | `String` |  |  |
+| `customerId` | `String` |  |  |
+| `customerEmail` | `String` |  |  |
+| `unavailableItems` | `StockUnavailableItem[]` |  |  |
+
+`StockUnavailableItem`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `sku` | `String` |  |  |
+| `requestedQuantity` | `Integer` |  |  |
+| `availableQuantity` | `Integer` |  |  |
+
+</details>
+
+##### `OrderConfirmed`
+
+- Emitted by: [`confirmOrder`](#confirmorder)
+- Channel: `order-confirmed-event-v1`
+- Topic: `orders-checkout.order-confirmed.event.avro.v1`
+
+```mermaid
+classDiagram
+    class OrderConfirmed {
+        <<event>>
+        String orderId
+        Integer version
+        String customerId
+        Instant confirmedAt
+        OrderConfirmedItem[] items
+        OrderConfirmedShippingAddress shippingAddress
+    }
+    class OrderConfirmedItem {
+        String sku
+        Integer quantity
+    }
+    class OrderConfirmedShippingAddress {
+        String name
+        String line1
+        String line2
+        String city
+        String region
+        String postalCode
+        String country
+    }
+    OrderConfirmed --> "*" OrderConfirmedItem : items
+    OrderConfirmed --> OrderConfirmedShippingAddress : shippingAddress
+```
+
+<details>
+<summary>Fields of OrderConfirmed (6)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | `String` |  |  |
+| `version` | `Integer` |  |  |
+| `customerId` | `String` |  |  |
+| `confirmedAt` | `Instant` |  |  |
+| `items` | `OrderConfirmedItem[]` |  |  |
+| `shippingAddress` | `OrderConfirmedShippingAddress` |  |  |
+
+`OrderConfirmedItem`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `sku` | `String` |  |  |
+| `quantity` | `Integer` |  |  |
+
+`OrderConfirmedShippingAddress`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `String` |  |  |
+| `line1` | `String` |  |  |
+| `line2` | `String` |  |  |
+| `city` | `String` |  |  |
+| `region` | `String` |  |  |
+| `postalCode` | `String` |  |  |
+| `country` | `String` |  |  |
+
+</details>
+
+##### `OrderCancelled`
+
+- Emitted by: [`cancelOrder`](#cancelorder)
+- Channel: `order-cancelled-event-v1`
+- Topic: `orders-checkout.order-cancelled.event.avro.v1`
+
+```mermaid
+classDiagram
+    class OrderCancelled {
+        <<event>>
+        String orderId
+        Integer version
+        String customerId
+        String customerEmail
+        String reason
+        Instant cancelledAt
+    }
+```
+
+<details>
+<summary>Fields of OrderCancelled (6)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | `String` |  |  |
+| `version` | `Integer` |  |  |
+| `customerId` | `String` |  |  |
+| `customerEmail` | `String` |  |  |
+| `reason` | `String` |  | Order.cancellationReason |
+| `cancelledAt` | `Instant` |  |  |
+
+</details>
+
+##### `OrderConfirmationRejected`
+
+The authorization arrived for an order that is cancelled or whose stock is no longer held; payments voids it.
+
+- Emitted by: [`confirmOrder`](#confirmorder)
+- Channel: `order-confirmation-rejected-event-v1`
+- Topic: `orders-checkout.order-confirmation-rejected.event.avro.v1`
+
+```mermaid
+classDiagram
+    class OrderConfirmationRejected {
+        <<event>>
+        String orderId
+        String customerId
+        String reason
+        Instant rejectedAt
+    }
+```
+
+<details>
+<summary>Fields of OrderConfirmationRejected (4)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `orderId` | `String` |  |  |
+| `customerId` | `String` |  |  |
+| `reason` | `String` |  | ORDER_CANCELLED or STOCK_NOT_HELD |
+| `rejectedAt` | `Instant` |  |  |
+
+</details>
 
 #### Rules
 
@@ -234,7 +508,7 @@ Left out: `createProduct`, `updateProduct`, `retireProduct`, `ProductRetired`.
 
 | Operation | Command |
 | --- | --- |
-| `POST /products/{id}/publish` | `publishProduct` |
+| `POST /products/{id}/publish` | [`publishProduct`](#publishproduct) |
 
 #### Aggregate `Product`
 
@@ -262,15 +536,66 @@ stateDiagram-v2
 
 #### Commands
 
-| Command | Triggered by | Calls | Events |
-| --- | --- | --- | --- |
-| `publishProduct` | `POST /products/{id}/publish` | | `ProductPublished` |
+##### `publishProduct`
+
+- Triggered by: `POST /products/{id}/publish`
+- Emits: [`ProductPublished`](#productpublished)
+- Input: `id`
+- Output: [`Product`](#aggregate-product)
 
 #### Events
 
-| Event | Channel | Fields |
-| --- | --- | --- |
-| `ProductPublished` | `product-published-event-v1` | `productId`, `sku`, `name`, `price`, `currency`, `editionSize`, `trackingMode`, `launchAt`, `publishedAt` |
+##### `ProductPublished`
+
+- Emitted by: [`publishProduct`](#publishproduct)
+- Channel: `product-published-event-v1`
+- Topic: `catalog-products.product-published.event.avro.v1`
+
+```mermaid
+classDiagram
+    class ProductPublished {
+        <<event>>
+        String productId
+        String sku
+        String name
+        BigDecimal price
+        String currency
+        Integer editionSize
+        InventoryTrackingMode trackingMode
+        Instant launchAt
+        Instant publishedAt
+    }
+    class InventoryTrackingMode {
+        <<enumeration>>
+        QUANTITY
+        SERIALIZED
+    }
+    ProductPublished --> InventoryTrackingMode : trackingMode
+```
+
+<details>
+<summary>Fields of ProductPublished (9)</summary>
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `productId` | `String` |  |  |
+| `sku` | `String` |  |  |
+| `name` | `String` |  |  |
+| `price` | `BigDecimal` |  |  |
+| `currency` | `String` |  |  |
+| `editionSize` | `Integer` |  |  |
+| `trackingMode` | `InventoryTrackingMode` |  |  |
+| `launchAt` | `Instant` |  |  |
+| `publishedAt` | `Instant` |  |  |
+
+`InventoryTrackingMode`
+
+| Value |
+| --- |
+| `QUANTITY` |
+| `SERIALIZED` |
+
+</details>
 
 #### Rules
 

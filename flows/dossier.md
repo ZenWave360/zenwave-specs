@@ -103,6 +103,12 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 <a id="dos-r20"></a>
 **DOS-R20 (proposed). The fields of an aggregate are a collapsed block.** The lifecycle is in view, and the table of fields opens with a click, as HTML `<details>` inside the Markdown. The summary gives the name and the number of fields, in plain text on one line, as the preview needs ([MP-R21](../zenwave-platform-vscode/model-preview.md#mp-r21)). The HTML export opens every block when it is printed, so the PDF loses nothing. *Example:* "Fields of Order (13)".
 
+<a id="dos-r21"></a>
+**DOS-R21 (proposed). Each event has its own entry.** In view: its description, the commands that emit it, channel, topic and key, and its class diagram. Its fields are a collapsed block, as in [DOS-R20](#dos-r20), with the types inside it. Channel, topic and key come from the `@asyncapi` of the event in the ZDL. What the ZDL does not say is left out, without a warning. *Example:* `@asyncapi({channel: "stock-unavailable", topic: "orders.stock-unavailable", key: orderId})` gives the three lines; without `key`, there is no Key line.
+
+<a id="dos-r22"></a>
+**DOS-R22 (proposed). Each command has its own entry.** In view: its description, what triggers it (the method and URL, or the event it listens to), the commands it calls, and links to the events it emits. Its input and its output are collapsed blocks of fields. An output that is an aggregate of the document is a link to it instead, so its fields are not repeated ([DOS-R5](#dos-r5)), and an input without a type, such as `id`, is one line (both *agent's detail*). *Example:* `confirmOrder` is triggered by the event `PaymentAuthorized`, and links to `OrderConfirmed` and `OrderConfirmationRejected`.
+
 ## Changes since a version
 
 <a id="dos-r14"></a>
