@@ -46,19 +46,22 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R1 (proposed). A use case is something an actor wants to achieve with the system, and every way it can end.** The actor is a person, a role or another system, and could leave satisfied when it ends. An intermediate step, an internal reaction, a screen, an endpoint or a table is not a use case. A new field is a change to an existing use case. *Example:* "Book a slot" is one; "check availability" inside the booking is not, nor is `when PaymentAuthorized do confirmOrder`.
 
 <a id="dos-r2"></a>
-**DOS-R2 (proposed). A use case is one Markdown file of the spec, with a fixed form.** It has a title, the actor, the goal in business words, the ends, and links to the models. It does not repeat the steps or the alternative paths, which come from the flow. It belongs to the spec and is approved with it, so it is never written in the dossier's own file. *Example* (the exact form is an agent's detail):
+**DOS-R2 (proposed). A use case is one Markdown file of the spec, with a fixed form.** It has a title, the actor, the goal and the list of ends in business words, and links to the models. It does not repeat the steps or the alternative paths, which come from the flow. It belongs to the spec and is approved with it, so it is never written in the dossier's own file. *Example* (the exact form is an agent's detail):
 
 ```markdown
 # Book a slot
 
 - **Actor:** Citizen, or Staff on their behalf
 - **Goal:** have a place in a sports facility at a given time
-- **Ends:** booked, slot taken, rejected
-- **Model:** [BookSlotFlow](../business-flows/book-slot.zfl)
+- **Ends:**
+  - the slot is booked
+  - someone else took the slot first
+  - the booking is rejected
+- **Model:** [BookSlotFlow](../business-flows/book-slot.zfl#BookSlotFlow)
 ```
 
 <a id="dos-r3"></a>
-**DOS-R3 (proposed). A use case links to a flow, or straight to an element of a ZDL when it needs no flow.** The link is a normal Markdown link, with the path of the element after `#`, never a line number. The element can be a command, an aggregate, an event or a field. GitHub opens the file without going to the element. A link that finds nothing is a warning. *Example:* `[confirmOrder](../models/orders.zdl#OrdersCheckoutService.confirmOrder)`.
+**DOS-R3 (proposed). A use case links to a flow, or straight to an element of a ZDL when it needs no flow.** The link is a normal Markdown link, with the short name of the element after `#`, never a line number: `#PlaceOrderFlow`, `#OrdersCheckoutService.confirmOrder`, `#Order`, `#Order.status`, `#OrderCreated`. The path of the file is relative, also when the model is in another repository cloned beside this one, as the first path of `@zdl` is; such a link does not open on GitHub, and one in the same repository opens the file without going to the element. A name that finds nothing, or more than one element, is a warning. *Example:* `[publishProduct](../../arcadia-editions-modulith-api/catalog-products-domain-model.zdl#ProductCatalogService.publishProduct)`.
 
 <a id="dos-r4"></a>
 **DOS-R4 (proposed). Use cases are found by convention, and any file can be added by hand.** The convention is a `use-cases/` folder beside the folder of the flows. A **+** button adds files from anywhere in the workspace. The architecture manifest does not declare them for now. Without use cases, the dossier starts at the flows.
@@ -121,7 +124,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 
 ## Open questions
 
-- **DOS-Q1.** What exactly is the path after `#` in [DOS-R3](#dos-r3)? The server has [DocumentSymbolRef](../zenwave-lsp/lsp-adapter.md#lsp-2-2), such as `events.OrderPlaced`. Recommended: the same paths, unless they are unpleasant to write by hand. To settle with the Arcadia examples.
+- **DOS-Q1.** What exactly is the path after `#`? Answered by the owner 2026-12-24: the short name, not the internal path of the server (`services.X.methods.y`). In [DOS-R3](#dos-r3).
 - **DOS-Q2.** Can VS Code on the web read a base from git? Not checked. Until it is, the comparison is offered only where it can be read.
 - **DOS-Q3.** How are the ADRs, `GLOSSARY.md` and the OpenAPI and AsyncAPI files found? Not discussed. Recommended: the ZDL's own references for the APIs, `GLOSSARY.md` and `docs/adr/` by convention as in zenwave-sdd, and the **+** button.
 - **DOS-Q4.** With several repositories, how is the base given? Recommended: one tag that exists in each, as [DOS-R13](#dos-r13) approves them; a repository without it is a warning.

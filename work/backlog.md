@@ -199,7 +199,7 @@ Order (2026-12-21): block 1, the language and the explorer: FX/17 → FX/18 → 
 
 Rules: [dossier](../flows/dossier.md) DOS-R1 to DOS-R19, all proposed. In this order, each step usable by itself.
 
-- [ ] **DOSSIER/2** Arcadia: two use cases, one with a ZFL and one straight to a ZDL ([DOS-R1 to DOS-R3](../flows/dossier.md#dos-r1)). It settles DOS-Q1.
+- [x] **DOSSIER/2** Arcadia: two use cases, one with a ZFL and one straight to a ZDL ([DOS-R1 to DOS-R3](../flows/dossier.md#dos-r1)). **Done 2026-12-24:** `use-cases/` in arcadia-editions-architecture, local. It settled DOS-Q1.
 - [ ] **DOSSIER/3** Arcadia: the dossier of both presets written by hand, for the owner to review before any code ([DOS-R5 to DOS-R13](../flows/dossier.md#dos-r5)). Blocked by: DOSSIER/2.
 - [ ] **DOSSIER/4** dsl-kotlin (`dsl-docs`): read use cases, selection tree, presets and the document by layers ([DOS-R1 to DOS-R13](../flows/dossier.md#dos-r1), [DOS-R18](../flows/dossier.md#dos-r18)). It reworks `feature/dossier-blocks` (`20e01ae`), whose API is one chapter per model. Blocked by: DOSSIER/3.
 - [ ] **DOSSIER/5** zenwave-lsp: find and read the files, and serve the tree and the document ([DOS-R4](../flows/dossier.md#dos-r4)). Blocked by: DOSSIER/4.
