@@ -152,8 +152,8 @@ The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order i
 
 | Direction | Messages |
 | --- | --- |
-| host to page | `state { revision, title, selection, outline, document, sources, busy? }`; `error { message }` |
-| page to host | `since { label? }`, to choose the version or, without `label`, to stop comparing: the host asks which; `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items }`; `addFiles`; `removeFile { path }`; `openSource { path }`; `openLink { href }`, for `http(s)` and `mailto`; `export { format: "markdown" or "html", content }` |
+| host to page | `state { revision, title, selection, outline, document, sources, since?: { label }, busy? }`; `error { message }` |
+| page to host | `compare`, and the host asks with which version; `stopComparing`; `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items }`; `addFiles`; `removeFile { path }`; `openSource { path }`; `openLink { href }`, for `http(s)` and `mailto`; `export { format: "markdown" or "html", content }` |
 
 ## Open questions
 
