@@ -75,7 +75,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R6 (proposed). The first order is the order of the story.** Use cases go in the order they were chosen. Contexts and commands go as they take part in the happy path, then those only in alternative paths. The user can change the order of the parts and of what is inside them. *Example:* Arcadia's place order gives Orders, Inventory, Payments, Fulfillment, Notifications.
 
 <a id="dos-r7"></a>
-**DOS-R7 (proposed). Single elements are chosen, and a whole context can be.** Choosing a use case checks its flows and, in each context, only what they touch: commands, their aggregates, events and rules. The rest is listed unchecked. *Full blueprint* checks the whole ZDL, and elements can then be unchecked. With the architects preset, each context says in one line what was left out.
+**DOS-R7 (proposed). Single elements are chosen, and a whole context can be.** Choosing a use case checks its flows and, in each context, only what they touch: commands, their aggregates, events and rules. The rest is listed unchecked. A command brings only the aggregates it touches, and all those of its service when the model does not say which (owner, 2026-12-24). *Example:* in `service S for (Order, Invoice)`, a command that returns `Order` brings only `Order`. *Full blueprint* checks the whole ZDL, and elements can then be unchecked. With the architects preset, each context says in one line what was left out.
 
 <a id="dos-r8"></a>
 **DOS-R8 (proposed). A preset is an order and a first set of checks. It hides nothing.** Both presets come from the same commit.
