@@ -120,7 +120,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 ## The screen and its file
 
 <a id="dos-r16"></a>
-**DOS-R16 (proposed). The screen is the outline of the document beside its live preview.** The outline is one tree with checks, in the order of the document, and dragging changes the order. Selecting a use case highlights what belongs to it in the other parts. *Example:* checking "Place an order" checks `PlaceOrderFlow`, and `startOrderCheckout` under `OrdersCheckout`.
+**DOS-R16 (partial: the page exists in vistas; VS Code is DOSSIER/7). The screen is the outline of the document beside its live preview.** The outline is one tree with checks, in the order of the document, and dragging changes the order. Selecting a use case highlights what belongs to it in the other parts. *Example:* checking "Place an order" checks `PlaceOrderFlow`, and `startOrderCheckout` under `OrdersCheckout`.
 
 <a id="dos-r17"></a>
 **DOS-R17 (proposed). The selection is saved in a versioned file, `*.dossier.json`.** It holds the preset, the chosen elements, their order and the files added by hand, and no text of the document. VS Code opens it with the screen.
