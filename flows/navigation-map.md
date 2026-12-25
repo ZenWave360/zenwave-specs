@@ -79,7 +79,7 @@ When a screen shows a list, and its service has `@ui` and a query that takes an 
 | `typed` | the person knows it: text, a number, a date, a yes or no, an enum |
 | `missing` | nobody can know it by heart: an `id`, a name that ends in `Id`, `Ids` or `Version`, or a type that is an entity. Never an enum or a yes or no |
 
-An optional datum is never `missing`. What another screen, or another file, shows of the same person counts as shown, and only names are compared: a list of other people's bookings also shows a `citizenId`. The data inside a nested input are not looked at. *Example:* `registerCitizen` asks for eight data. `email` and `displayName` are typed; `privacyPolicyVersion` is missing, because no screen shows the policy.
+An optional datum is never `missing`. What the screen of the action shows, in any file, counts as shown; what other screens show counts only when it comes earlier in the same file, since nothing says which file goes first. Only names are compared: a list of other people's bookings also shows a `citizenId`. The data inside a nested input are not looked at. *Example:* `registerCitizen` asks for eight data. `email` and `displayName` are typed; `privacyPolicyVersion` is missing, because no screen shows the policy.
 
 This does not change `em.input-not-shown`, which lists both. A name is only a clue: `subject`, which comes from the session, is taken as typed.
 
@@ -92,7 +92,7 @@ This does not change `em.input-not-shown`, which lists both. A name is only a cl
 | `nav.input-missing` | warning | a required datum is `missing` ([NAV-R7](#nav-r7)); one finding per action |
 | `nav.view-without-screen` | warning | a screen of origin `unnamed` ([NAV-R2](#nav-r2)); one per view and actor |
 | `nav.nothing-after` | info | an event of an action, seen by nobody afterwards; one per action, unless another of its events is |
-| `nav.not-in-a-journey` | info | commands and queries of a service with `@ui` that no event model uses; one per service, which names them. Not those that run by themselves, by a `@listener` or a ZFL, nor the details of [NAV-R5](#nav-r5). Only of the modules that the event models use, or whose ZDL is in their folder: the host may offer other systems |
+| `nav.not-in-a-journey` | info | commands and queries of a service with `@ui` that no event model uses; one per service, which names them. Not those that run by themselves, by a `@listener`, a `@timer` or a ZFL, nor the details of [NAV-R5](#nav-r5). Only of the modules that the event models use, or whose ZDL is in their folder: the host may offer other systems |
 
 Each has the screen or action it is about, and its place in a file: file, line, column and end column. The place is in the event model, except the last one, which is in the ZDL. They are shown on the map, not as diagnostics of the editor: they are about the whole folder. What is not known gives no finding, as in [EM-R8](event-modeling.md#em-r8). The findings of the event model itself are not repeated.
 
