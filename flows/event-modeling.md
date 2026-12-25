@@ -128,6 +128,8 @@ Tried on 2026-12-25 with a throwaway reader: same blocks and flows as the parser
 - `ui Actor.Screen` is a person, `pcr` an automation, `cmd` a command, `rmo` a view, `evt` an event; the long forms too.
 - Commands and views are `Module.name` or `Module.Service.name`, events `Module.Event`. The short form is the usual one, because Mermaid draws a lane for each module only with two parts; the service is needed when several have that name ([EM-R15](#em-r15)). An event of `External` comes from outside and is not looked for in a ZDL.
 - **Flows.** `->>` states one, for each frame that it names. A frame without it gets the inferred one of Mermaid: from the nearest earlier frame of another lane, none for the first frame and for `rf`. What we check is what the person sees drawn. An arrow between two kinds that Event Modeling does not join, such as two events, is no flow of the model.
+- **A diagram where no command, view or event has a module is a sketch**, or an example of Mermaid: it is read and not checked against any ZDL. As soon as one of them has its module, the ones without are `em.name`.
+- An event whose arrow comes from another event is the warning `em.event-from-event`, because nobody can check who emits it: two events of one command, of different modules, need `->>` to the command in the second.
 - The data of a command, inline or in its `data` block, are its input, as `name: Type`. A value that is not the name of a type gives a datum without type.
 - A slice starts at each `ui`, `pcr` and `rf`. The diagram has no slices of its own, and nothing depends on where they are cut but what is seen before ([EM-R9](#em-r9)).
 - `note`, `gwt`, `entity` and titles are read and ignored.
@@ -149,7 +151,7 @@ Two arrows to one command say that both events lead to it. They do not say wheth
 ### EM-R18 (proposed). In Markdown, each `mermaid` fence with an event model is a part of one model
 
 - A `*.md` file is read for its fences marked `mermaid` that hold an event model. Everything else in it is ignored, other diagrams included. A file without any gives nothing.
-- The file is **one person and one task**: its fences, in order, are one timeline, so that what a fence shows has been seen in the next ones. Each fence has its own frame numbers. The name of its slices starts with the heading before it.
+- The file is **one person and one task**: its fences, in order, are one timeline, so that what a fence shows has been seen in the next ones. Alternative endings of one command go in the same diagram, with `->>` ([EM-R17](#em-r17)), not in a fence each. Each fence has its own frame numbers. The name of its slices starts with the heading before it.
 - Fences in lists and quotes, with backticks or `~~~`, and one that is still open at the end of the file, are read. A fence inside another is text.
 - The places of the findings are those of the Markdown file.
 
