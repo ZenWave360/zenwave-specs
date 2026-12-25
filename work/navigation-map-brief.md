@@ -28,7 +28,7 @@ What is missing: the graph itself, its checks, the drawing of a screen and the p
 | The idea | Today | To decide |
 | --- | --- | --- |
 | Arrows must be written; those that Mermaid infers are not used | We read the arrows that Mermaid draws, and warn when an event has no command behind it ([EM-R17](../flows/event-modeling.md#em-r17)) | whether to ask for written arrows, in the method or in the linter |
-| A command line first, with several subcommands | Terminal checks go through zenwave-sdk only (owner, 2026-12-24) | whether the graph is an output of an SDK plugin |
+| A command line first, with several subcommands | Terminal checks go through zenwave-sdk only (FX-D18, owner, 2026-12-25) | whether the graph is an output of an SDK plugin |
 | TEML as a third format | No reader planned | nothing until someone needs it |
 | New annotations: entry point, guard, back | `@ui` is an experiment of the template sets, not part of the language | any new syntax needs the owner's approval |
 | Marks for saga steps | Not needed: the ZFL says it | nothing |
