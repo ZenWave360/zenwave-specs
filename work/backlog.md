@@ -223,9 +223,9 @@ Rules: [dossier](../flows/dossier.md) DOS-R1 to DOS-R25; each says whether it ex
 
 Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decisions/0028-event-modeling-formats-are-readers.md). Order: EM/1 → EM/2 → EM/3 and EM/4 → EM/5 → EM/6. Local only: nothing is pushed or published without the owner.
 
-- [ ] **EM/1** dsl-kotlin: one public lookup in a ZDL (service, method, its input with types and which are required, the events it emits, what it listens to), used by the ZFL checks too. **CLI/0** goes here: `ZflFlowChecks.usageDiagnostics` of zenwave-lsp moves to dsl-kotlin with its rule ids.
-- [ ] **EM/2** dsl-kotlin: module `dsl-eventmodeling` with the model, the Emlang reader, the choice of ZDL and the checks (EM-R1 to EM-R10, EM-R13), one call for the hosts.
-- [ ] **EM/2b** dsl-kotlin: the model of EM-R1 as blocks and flows, with EM-R14 and EM-R15; the checks on flows; EM-R8 to EM-R10 as changed; a second reader in the tests (EM-R2). Before EM/3 and EM/4, which build on it.
+- [x] **EM/1** dsl-kotlin: one public lookup in a ZDL (service, method, its input with types and which are required, the events it emits, what it listens to), used by the ZFL checks too. **CLI/0** goes here: `ZflFlowChecks.usageDiagnostics` of zenwave-lsp moves to dsl-kotlin with its rule ids.
+- [x] **EM/2** dsl-kotlin: module `dsl-eventmodeling` with the model, the Emlang reader, the choice of ZDL and the checks (EM-R1 to EM-R10, EM-R13), one call for the hosts.
+- [x] **EM/2b** dsl-kotlin: the model of EM-R1 as blocks and flows, with EM-R14 and EM-R15; the checks on flows; EM-R8 to EM-R10 as changed; a second reader in the tests (EM-R2). Before EM/3 and EM/4, which build on it.
 - [ ] **EM/3** zenwave-sdk: `Lint` with `eventModelFile` (EM-R11), and the ZFL findings of CLI/0.
 - [ ] **EM/4** zenwave-lsp: diagnostics of event models on both servers (EM-R12); its copy of the CLI/0 checks is removed.
 - [ ] **EM/5** VS Code: the files reach the server; packaged smoke (EM-R12). On `feature/event-modeling`, over `feature/dossier`.

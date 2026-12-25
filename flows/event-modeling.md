@@ -104,7 +104,7 @@ A finding has rule id, severity, message, format id, and file, line, column and 
 <a id="em-r4"></a>
 ### EM-R4 (proposed). `*.em.yaml` and `*.em.yml` are event models, and the reader is chosen by content
 
-A file with that name whose root has only `slices`, `timelines` or `imports` is Emlang. One that no reader recognises gives one error, `em.format-unknown`, which lists the formats known. Other YAML files are never read as event models.
+A file with that name whose root has `slices`, `timelines` or `imports` is Emlang; any other key of the root is an `em.format-unknown` at that key, and the rest is read. One that no reader recognises gives one error, `em.format-unknown`, which lists the formats known. Other YAML files are never read as event models.
 
 <a id="em-r5"></a>
 ### EM-R5 (proposed). We read what we use and ignore the rest that Emlang allows
@@ -162,7 +162,7 @@ It is true when:
 
 When it is not, it is `em.event-not-emitted`, and the message says that neither the command nor any flow after it emits the event. An inferred flow that is not true gives no finding when the event has another inferred flow, to a command that reacts to it by a `@listener` or in a ZFL. *Example:* in `BookingConfirmed`, `recordBooking`, `BookingRecorded`, `BookingModified`, `recordBookingModification`, the fourth is not emitted by `recordBooking`, but the last command listens to it. The same when its other inferred flow goes to a view and there is an earlier view between the command and the event: the event is only what the second view reads.
 
-**What is not known gives no finding.** When a block could not be found in its ZDL, that has its own finding, and its flows are neither true nor false: they give no `em.event-not-emitted`, and no chain of [EM-R10](#em-r10) is built through its inferred flows. When the search for a path meets a module whose ZDL cannot be read, `em.event-not-emitted` is not given either. So one mistake gives one finding, also while someone is typing.
+**What is not known gives no finding.** When a block could not be found in its ZDL, that has its own finding, and its flows are neither true nor false: they give no `em.event-not-emitted`, and no chain of [EM-R10](#em-r10) is built through its inferred flows. When the search for a path meets a module whose ZDL cannot be read, or one that the host does not have, `em.event-not-emitted` is not given either. So one mistake gives one finding, also while someone is typing.
 
 <a id="em-r13"></a>
 ### EM-R13 (proposed). A step may stand for a whole flow
