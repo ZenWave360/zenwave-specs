@@ -31,7 +31,7 @@ The map joins the event models directly in a folder, not in its subfolders, beca
 <a id="nav-r2"></a>
 ### NAV-R2 (proposed). A screen is the `Actor.Screen` of the event model
 
-Its id is that name, and the same name in several files or fences is one screen. The pages that a generator makes, such as `bookingsList`, are not screens of their own: they are found through what they show ([NAV-R6](#nav-r6)). A screen shows the views that go to it, and the ones written in a row with them. What it shows is the union of all its appearances. In Markdown no arrow joins two fences: a screen that opens a task and shows nothing anywhere takes the last views of the task before, if they are of the same person. A half-written name, without a screen, gives none.
+Its id is that name, and the same name in several files or fences is one screen. The pages that a generator makes, such as `bookingsList`, are not screens of their own: they are found through what they show ([NAV-R6](#nav-r6)). A screen shows the views that go to it, and the ones written in a row with them. What it shows is the union of all its appearances. No arrow joins two fences, or two slices: a screen that opens one and shows nothing anywhere takes the last views of the task before, if they are of the same person. A half-written name, without a screen, gives none.
 
 Two kinds of screen are added, and each says where it comes from:
 
@@ -58,7 +58,7 @@ A result is an event of the command in the event model, or an error of its resul
 
 **Nothing is joined across a cut**: an `rf`, another fence, or another slice. There is one exception, for formats that cut a change and its view in two slices: when nothing follows the event in its slice and the next one of the timeline begins with a view, that view is what follows.
 
-A screen that follows another in a journey, without an action that leads to it, is joined to it as `next`: the author wrote that the person goes on.
+A screen that follows another in a journey, without an action that leads to it, is joined to it as `next`: the author wrote that the person goes on. An `rf` starts again, so nothing is `next` across it.
 
 <a id="nav-r5"></a>
 ### NAV-R5 (proposed). From a list to its detail
