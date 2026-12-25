@@ -96,7 +96,7 @@ This does not change `em.input-not-shown`, which lists both. A name is only a cl
 | `nav.nothing-after` | info | an event of an action, seen by nobody afterwards; one per action, unless another of its events is |
 | `nav.not-in-a-journey` | info | commands and queries of a service with `@ui` that no event model uses; one per service, which names them. Not those that run by themselves, by a `@listener`, a `@timer` or a ZFL, nor the details of [NAV-R5](#nav-r5). Only of the modules that the event models use, or whose ZDL is in their folder: the host may offer other systems |
 
-Each has the screen or action it is about, and its place in a file: file, line, column and end column. The place is in the event model, except the last one, which is in the ZDL. They are shown on the map, not as diagnostics of the editor: they are about the whole folder. What is not known gives no finding, as in [EM-R8](event-modeling.md#em-r8). The findings of the event model itself are not repeated.
+Each has the screen, action or unused service it is about, and its place in a file: file, line, column and end column. The place is in the event model, except the last one, which is in the ZDL. They are shown on the map, not as diagnostics of the editor: they are about the whole folder. What is not known gives no finding, as in [EM-R8](event-modeling.md#em-r8). The findings of the event model itself are not repeated.
 
 <a id="nav-r9"></a>
 ### NAV-R9 (proposed). The JSON is the contract, for the page and for agents
@@ -117,12 +117,12 @@ One object: `screens`, `actions`, `views`, `edges`, `unused`, `findings` and `fi
 <a id="nav-r11"></a>
 ### NAV-R11 (proposed). A wireframe says what is there, not how it looks
 
-A list is a table with a few of its columns and grey bars; a detail is its fields; a form is one box per datum with a hint of its type, and the mark of [NAV-R7](#nav-r7). Fields of `shown` say so and those `missing` stand out. There are no example values, positions, styles or images, and nothing to configure: when someone wants that, they want a design tool.
+A list is a table with a few of its columns and grey bars; a detail is its fields; a form is one box per datum with a hint of its type, and the mark of [NAV-R7](#nav-r7). Fields of `shown` say so and those `missing` stand out. The names of an enum are hints. There are no example values, positions, styles or images, and nothing to configure: when someone wants that, they want a design tool.
 
 <a id="nav-r12"></a>
 ### NAV-R12 (proposed). The page asks and the host answers
 
-As the page of the dossier ([DOS-R25](dossier.md#dos-r25)), with the same envelope: protocol `zenwave.navigation.webview`, version 1. A new `state` keeps the place and the zoom when the card in view still exists.
+As the page of the dossier ([DOS-R25](dossier.md#dos-r25)), with the same envelope: protocol `zenwave.navigation.webview`, version 1. A new `state` keeps the place and the zoom when the card in view still exists; if it does not, the page goes to the previous one walked. `focus` acts when it changes, and `null` clears it, so the same card can be asked for again.
 
 | Direction | Messages |
 | --- | --- |
