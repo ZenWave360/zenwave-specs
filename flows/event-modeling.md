@@ -129,6 +129,7 @@ The host supplies the ZDLs it has; the library chooses. Case, `-`, `_`, `.` and 
 - When two ids match, it is an error, `em.module-ambiguous`, which gives both: write the longer name.
 - When several files have the same `id` (copies in worktrees or examples), the one that shares the longest path with the event model wins; on a tie, it is ambiguous.
 - A ZDL without `id` is matched by its file name, without the ending `-domain-model` or `domain-model`.
+- A name that is the whole `id`, or the whole file name of a ZDL without `id`, wins over one that is only the end of another.
 - No match is `em.module-missing`. A ZDL with syntax errors is `em.zdl-invalid`. Either is reported once per module, and nothing else about that module is.
 
 Hosts do not offer ZDLs or ZFLs in folders that start with `.`, nor in `target`, `build` and `node_modules`, unless the event model is inside one of them or the user names the file.
@@ -149,7 +150,7 @@ Hosts do not offer ZDLs or ZFLs in folders that start with `.`, nor in `target`,
 | `em.input-type` | the command takes it with another type |
 | `em.input-required` | the command declares input data and leaves out a required one |
 
-The input of a command is `id`, when it takes it, and the fields of its input type. A ZDL gives no type to `id`, so its type is not checked. A field that is a list is `Type[]`. A command without input data gives none of the last three.
+The input of a command is `id`, when it takes it, and the fields of its input type, those brought by `@copy` included. A ZDL gives no type to `id`, so its type is not checked. A field that is a list is `Type[]`. A command without input data gives none of the last three.
 
 <a id="em-r8"></a>
 ### EM-R8 (proposed). The flow from a command to an event has to be true
@@ -159,7 +160,9 @@ It is true when:
 1. the command emits the event: it is in its `withEvents` or in its outcomes ([CO rules](../dsl-kotlin/command-outcomes.md)); or
 2. the command leads to it through automatic steps ([EM-R13](#em-r13)).
 
-When it is not, it is `em.event-not-emitted`, and the message says that neither the command nor any flow after it emits the event. An inferred flow that is not true gives no finding when the event has another inferred flow, to a command that reacts to it by a `@listener` or in a ZFL. *Example:* in `BookingConfirmed`, `recordBooking`, `BookingRecorded`, `BookingModified`, `recordBookingModification`, the fourth is not emitted by `recordBooking`, but the last command listens to it.
+When it is not, it is `em.event-not-emitted`, and the message says that neither the command nor any flow after it emits the event. An inferred flow that is not true gives no finding when the event has another inferred flow, to a command that reacts to it by a `@listener` or in a ZFL. *Example:* in `BookingConfirmed`, `recordBooking`, `BookingRecorded`, `BookingModified`, `recordBookingModification`, the fourth is not emitted by `recordBooking`, but the last command listens to it. The same when its other inferred flow goes to a view and there is an earlier view between the command and the event: the event is only what the second view reads.
+
+**What is not known gives no finding.** When a block could not be found in its ZDL, that has its own finding, and its flows are neither true nor false: they give no `em.event-not-emitted`, and no chain of [EM-R10](#em-r10) is built through its inferred flows. When the search for a path meets a module whose ZDL cannot be read, `em.event-not-emitted` is not given either. So one mistake gives one finding, also while someone is typing.
 
 <a id="em-r13"></a>
 ### EM-R13 (proposed). A step may stand for a whole flow
