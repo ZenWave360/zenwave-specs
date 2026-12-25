@@ -85,7 +85,7 @@ Event Modeling knows nothing of ZDL. What a block refers to is a separate refere
 | fields | of commands, by our convention | free data | typed | typed | typed |
 | context | before the `/` | before the `.` | none; aggregates | `context` | `bounded_context` |
 
-It is the test of the design: a column that needed something new in the model would mean that the model is wrong. Only Emlang has a reader; the others are read from their documents, not tried.
+It is the test of the design: a column that needed something new in the model would mean that the model is wrong. Only Emlang has a reader; the others are read from their documents, not tried. One gap is known: TEML names no context, so its blocks would have no module to refer to ([EM-R15](#em-r15)) and nothing would be checked. Its reader would need a convention for it; the model does not change.
 
 **Left out until something uses it**, and each can be added without changing what there is: examples (given, when, then, and the errors of a command), chapters, and where each field comes from. The original asks that every field has an origin and a destination; [EM-R9](#em-r9) checks one part of it.
 
@@ -112,7 +112,7 @@ A file with that name whose root has only `slices`, `timelines` or `imports` is 
 - All the spellings of a kind (`c`, `cmd`, `command`), slices as a list or with `steps`, several documents in a file.
 - `Module/Service.method` for commands and views, `Module/Event` for events. The module is the text before the first `/`. A name without its module or, in commands and views, without its service is an error, `em.name`.
 - `props` of a command are its input data. **This is our convention**: Emlang gives `props` no meaning. A value that is not text gives a datum without type.
-- Its flows are inferred from the order inside a slice: a trigger goes to the next command; a command to the events after it, up to the next command or trigger; the events just before a command, with no trigger between, to that command; the events before a view, up to the previous view, to that view; a view to the next trigger of the slice. An event between two commands gets both flows.
+- Its flows are inferred from the order inside a slice: a trigger goes to the next command; a command to the events after it, up to the next command or trigger; the events before a command, back to the previous command or trigger, to that command, also with a view in between; the events before a view, up to the previous view, to that view; a view to the next trigger of the slice, and a view written between a trigger and its command to that trigger, because it is what the person has on the screen. An event between two commands gets both flows.
 - Ignored without a finding: `tests`, exceptions, `props` of other elements.
 - `imports` is an error, `em.imports-unsupported`, on its line: ignoring it would give false findings. The rest of the file is still read.
 - Text that is not YAML or not the shape of Emlang is an error, `em.syntax`. A timeline that names a slice that does not exist is `em.slice-missing`. The rest of Emlang's own rules belong to `emlang lint`.
@@ -179,6 +179,8 @@ The host supplies the ZFLs it has, as it does the ZDLs. A system of a ZFL is the
 | `em.view-changes-state` | a view is a method with events or a `@transition` |
 | `em.belongs-in-zfl` | automatic work that needs a ZFL and is in none, [EM-R10](#em-r10) |
 
+An earlier view is one of an earlier slice of the timeline, or one that leads to the command by flows in its own slice. In a format where nobody is said to ask for a command, it is not checked.
+
 `em.input-not-shown` is one finding per command, which names all the data missing, not one per datum. A view shows the fields of what it returns, those of nested types included; an entity also shows its `id`. `bookingId` and the `id` of a Booking are the same datum, and a view that shows `bookingId` also shows the `bookingIds` that a command takes. The same finding in several timelines is given once.
 
 *Example:* `bookSlot` requires `acceptedUsageRulesVersion`, and no view of the citizen shows the usage rules or their version.
@@ -188,7 +190,9 @@ A view is not required to be a "query" as diagrams count them: `listMyBookings` 
 <a id="em-r10"></a>
 ### EM-R10 (proposed). A chain of automatic steps has its detail in a ZFL
 
-A command is automatic when an event or an automation goes to it, and no person or external system does. A chain is an automatic command whose event goes to another automatic command. The event model may show it, as a summary, but it is a process that the system coordinates: `em.belongs-in-zfl` is the warning for each command of a chain, after the first, that no ZFL runs on that event.
+A command is automatic when an event or an automation goes to it, and no person or external system does. A chain is an automatic command whose event goes to another automatic command. The event model may show it, as a summary, but it is a process that the system coordinates: `em.belongs-in-zfl` is the warning for each command of a chain, after the first, that no ZFL runs on that event. The chain is followed by the event of the ZDL, also from one slice to another, and only through flows that are true ([EM-R8](#em-r8)). A command run by an event from outside is a translation and starts no chain.
+
+When a command reacts, by a `@listener` or in a ZFL, to one of the events that go to it, the inferred flows from its other events do not count: they come only from the order. Stated flows always count. *Example:* in `BookingRecorded`, `BookingModified`, `recordBookingModification`, only the second runs the command.
 
 A single reaction needs no ZFL, also when it goes from one module to another: the `@listener` of the ZDL says it. *Example:* `BookingConfirmed` of Bookings, then `NotificationService.sendNotification` of Notifications. This replaces the rule of the same day by which crossing modules was enough (owner, 2026-12-25, after trying it: it asked for ZFLs that only repeated a `@listener`).
 
@@ -210,4 +214,5 @@ The server publishes them for an open event model, and again when the model, one
 
 - Showing the link with ZFL: from a step to the flow behind it, and back. The checks already use it ([EM-R13](#em-r13)); no syntax is needed.
 - Diagrams, the dossier, hover, completion and going to the ZDL from a name.
+- A chain that goes through a view (event, view, automation, command): the model does not say which event of the view runs the command.
 - Other formats, or one of our own; `imports`; examples.
