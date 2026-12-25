@@ -224,12 +224,12 @@ Rules: [dossier](../flows/dossier.md) DOS-R1 to DOS-R25; each says whether it ex
 Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decisions/0028-event-modeling-formats-are-readers.md). Order: EM/1 → EM/2 → EM/3 and EM/4 → EM/5 → EM/6. Local only: nothing is pushed or published without the owner.
 
 - [ ] **EM/1** dsl-kotlin: one public lookup in a ZDL (service, method, its input with types and which are required, the events it emits, what it listens to), used by the ZFL checks too. **CLI/0** goes here: `ZflFlowChecks.usageDiagnostics` of zenwave-lsp moves to dsl-kotlin with its rule ids.
-- [ ] **EM/2** dsl-kotlin: module `dsl-eventmodeling` with the model, the Emlang reader, the choice of ZDL and the checks (EM-R1 to EM-R10), one call for the hosts.
+- [ ] **EM/2** dsl-kotlin: module `dsl-eventmodeling` with the model, the Emlang reader, the choice of ZDL and the checks (EM-R1 to EM-R10, EM-R13), one call for the hosts.
 - [ ] **EM/3** zenwave-sdk: `Lint` with `eventModelFile` (EM-R11), and the ZFL findings of CLI/0.
 - [ ] **EM/4** zenwave-lsp: diagnostics of event models on both servers (EM-R12); its copy of the CLI/0 checks is removed.
 - [ ] **EM/5** VS Code: the files reach the server; packaged smoke (EM-R12). On `feature/event-modeling`, over `feature/dossier`.
 - [ ] **EM/6** zenwave-sdd: `lint-zdl.sh` and the skills (EM-R11).
-- [ ] **EM/7** Later, not scheduled: the link between a slice and a ZFL; `imports`; other formats; diagrams, dossier, hover, completion and navigation.
+- [ ] **EM/7** Later, not scheduled: going from a step to the ZFL behind it and back; `imports`; other formats; diagrams, dossier, hover, completion and navigation.
 
 ## Command outcomes, agreed 2026-12-11
 
