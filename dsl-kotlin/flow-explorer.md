@@ -14,7 +14,7 @@ Why this before TLA+: once ZFL-X1 to X4 exist the structural part is mechanical,
 
 **In:** one instance; the ZFL-X view, timers and expected end states; ZDL lifecycles, transitions, `withEvents`; interleaving of deliveries and timers; checks E1 to E8; a JSON result and diagnostics with traces; the explored state graph as JSON ([FX-R11](#fx-r11)); a counterexample as a sequence diagram ([FX-R12](#fx-r12)) and replayed on the EventFlow diagram ([FX-R13](#fx-r13)); `noop` exits and state conditions ([FX-R15](#fx-r15)); the state graph drawn and navigated in VS Code ([FX-R18](#fx-r18)), agreed 2026-12-21 from the [state graph brief](../work/flow-graph-brief.md); tools for agents through the language server, with no Java ([FX-R14](#fx-r14)); the interface of a data extension.
 
-**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2); a Java CLI through zenwave-sdk.
+**Out:** data (amounts, counts, field values); durations; several instances of the same flow; composition across flows (v2); TLA+ emission (v2).
 
 ## How it relates to the state machine rules
 
@@ -35,6 +35,7 @@ The explorer does not replace the walk: the walk names a variant and stays cheap
 | dsl-views | the sequence diagram of a trace ([FX-R12](#fx-r12)) |
 | zenwave-lsp | running it on open flows, publishing its findings as warnings, the requests for the result, the state graph and the trace diagram ([FX-R14](#fx-r14)) |
 | vistas | highlighting a trace step on the EventFlow diagram ([FX-R13](#fx-r13)); the state graph panel of [FX-R18](#fx-r18), F, A and E in one page |
+| zenwave-sdk | running it on a ZFL file from a terminal, with the `Lint` report and exit codes ([FX-R14](#fx-r14)) |
 | VS Code | the trace replay controls, hosting the state graph panel of vistas ([FX-R18](#fx-r18)), and the agent tools over the server's requests ([FX-R14](#fx-r14)); [FV-R8](state-machines.md#fv-r8) and [FV-R9](state-machines.md#fv-r9) may later count explorer findings |
 
 ## How it works today
@@ -194,9 +195,9 @@ For one start, the explorer can return the graph it explored. A node is a state 
 From a finding, VS Code opens the flow's EventFlow diagram (the full diagram, not a variant) and highlights the nodes and edges of the current step of the trace, dimming the rest; next and previous move through the steps, and a step shows its state change and assumptions beside the diagram. vistas highlights a given list of node and edge ids; it does not compute the trace. *Example:* stepping through D1 lights `authorizePayment`, then the `expireReservation` timer, then `cancelOrder`, and the last step shows `E3: Payment CAPTURED, expected VOIDED`.
 
 <a id="fx-r14"></a>
-### FX-R14 (experimental). Agents use the explorer through the language server, with no Java
+### FX-R14 (experimental). In the editor the explorer runs in the language server; outside it, in the `Lint` of zenwave-sdk
 
-The explorer runs where the server runs, on Node and in the browser, so it needs no Java. The server has requests for the result ([FX-R7](#fx-r7)), the state graph ([FX-R11](#fx-r11)) and a trace's sequence diagram ([FX-R12](#fx-r12)), each with the semantics switches as optional parameters ([FX-R3](#fx-r3)), so a caller can ask "and with `delivery = atLeastOnce`?". VS Code offers them to agents in the editor as language model tools (`contributes.languageModelTools`, `vscode.lm.registerTool`): explore a flow, get the state graph, explain a finding. For agents outside the editor during assisted coding, a command line on Node from the npm package of the server is the way, not zenwave-sdk. *Example:* an agent in VS Code asked to "check the place order flow" calls the explore tool, reads the D1 trace, proposes an `unless` on the timer, edits the flow and calls the tool again to see the finding gone.
+In the editor the explorer runs where the server runs, on Node and in the browser, so it needs no Java. The server has requests for the result ([FX-R7](#fx-r7)), the state graph ([FX-R11](#fx-r11)) and a trace's sequence diagram ([FX-R12](#fx-r12)), each with the semantics switches as optional parameters ([FX-R3](#fx-r3)), so a caller can ask "and with `delivery = atLeastOnce`?". VS Code offers them to agents in the editor as language model tools (`contributes.languageModelTools`, `vscode.lm.registerTool`): explore a flow, get the state graph, explain a finding. Outside the editor, agents and CI run `jbang zw -p Lint zflFile=<file.zfl>`: the ZFL linters, then the explorer, whose findings are warnings with their trace and, in the JSON report, the sequence diagram of [FX-R12](#fx-r12). The language server has no command line ([FX-D18](../work/backlog.md)). *Example:* an agent in VS Code asked to "check the place order flow" calls the explore tool, reads the D1 trace, proposes an `unless` on the timer, edits the flow and calls the tool again to see the finding gone.
 
 <a id="fx-r15"></a>
 ### FX-R15 (experimental). A `noop` is a step that changes nothing, and declared conditions are evaluated, not guessed
