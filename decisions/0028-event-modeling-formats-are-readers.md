@@ -8,4 +8,6 @@
 
 **Why a module.** `dsl-kotlin` does not read YAML, and everyone who parses a ZDL would carry it. New formats go in the same module, not in one each: every published module adds files to Maven Central, where we have a limit.
 
-**Rejected.** Checking Emlang directly: changing the format would mean rewriting the checks. A ZenWave language of our own: one more to maintain, for something a small YAML already says.
+**Rejected.** Checking Emlang directly: changing the format would mean rewriting the checks.
+
+**Not now, and not ruled out** (owner, 2026-12-25). A compact ZenWave language of our own: one more to maintain, for something a small YAML already says. It would be one more reader. So would any other format that gains traction.
