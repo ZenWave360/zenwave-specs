@@ -161,7 +161,7 @@ vistas and VS Code, added 2026-11-27:
 - [x] **FX/14** (local develop 2026-11-27) VS Code language model tools over the server requests: explore a flow, get the state graph, explain a finding ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)). After FX/13. **Can advance.**
 - [x] **FX/15** (local develop 2026-11-28) A Node command line from the server's npm package for agents outside the editor ([FX-R14](../dsl-kotlin/flow-explorer.md#fx-r14)). After FX/13. **Lower priority.**
 - [ ] **FX/31** (local develop of zenwave-sdk and zenwave-lsp 2026-12-25, not pushed) `Lint` of zenwave-sdk takes `zflFile`; `zenwave-flow` (FX/15) is removed (FX-D18). The SDK needs dsl-kotlin after 1.12.0 to read `call System.Service.command`: release dsl-kotlin, then the SDK.
-- [ ] **CLI/0** The checks of a flow against its ZDLs that live in zenwave-lsp (`ZflFlowChecks.usageDiagnostics`: a service, command or event that the ZDL lacks) move to dsl-kotlin, so that the SDK reports them too.
+- [x] **CLI/0** The checks of a flow against its ZDLs that live in zenwave-lsp (`ZflFlowChecks.usageDiagnostics`: a service, command or event that the ZDL lacks) move to dsl-kotlin, so that the SDK reports them too.
 - [ ] **CLI/1** Later, not scheduled: a lint command of dsl-kotlin itself, in a module of its own (JBang, npm). Needs the ZDL linters that are Java in zenwave-sdk (references, calls, listeners) in dsl-kotlin.
 - [ ] **CLI/2** Later, not scheduled: CLI/1 as a native binary (Chocolatey, Homebrew). Needs `ElkFlowLayoutEngine`, which exists only for JVM and JS, out of the module the linter depends on.
 - [x] **FX/16** (2026-12-21) Design conversation: see and navigate the state graph in VS Code, with every view member's state per command, play and simulation, clearer messages, and confidence in the explorer ([brief](flow-graph-brief.md)). Outcome: [ZFL-X5 to X7](../dsl-kotlin/zfl-language.md#zfl-x5), [FX-R15 to FX-R19](../dsl-kotlin/flow-explorer.md#fx-r15), FX-D7 to FX-D12, and the tasks below.
@@ -227,7 +227,7 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 - [x] **EM/2** dsl-kotlin: module `dsl-eventmodeling` with the model, the Emlang reader, the choice of ZDL and the checks (EM-R1 to EM-R10, EM-R13), one call for the hosts.
 - [x] **EM/2b** dsl-kotlin: the model of EM-R1 as blocks and flows, with EM-R14 and EM-R15; the checks on flows; EM-R8 to EM-R10 as changed; a second reader in the tests (EM-R2). Before EM/3 and EM/4, which build on it.
 - [x] **EM/2c** dsl-kotlin: the Mermaid reader (EM-R17) and the islands in Markdown (EM-R18). Mermaid is the main format. Spike: `grok-work/mermaid-em-spike`. Before EM/3 and EM/4, which take the new files.
-- [ ] **EM/3** zenwave-sdk: `Lint` with `eventModelFile` (EM-R11), and the ZFL findings of CLI/0.
+- [x] **EM/3** zenwave-sdk: `Lint` with `eventModelFile` (EM-R11), and the ZFL findings of CLI/0.
 - [ ] **EM/4** zenwave-lsp: diagnostics of event models on both servers (EM-R12); its copy of the CLI/0 checks is removed.
 - [ ] **EM/5** VS Code: the files reach the server; packaged smoke (EM-R12). On `feature/event-modeling`, over `feature/dossier`.
 - [ ] **EM/6** zenwave-sdd: `lint-zdl.sh` and the skills (EM-R11).
