@@ -31,7 +31,7 @@ The map joins the event models directly in a folder, not in its subfolders, beca
 <a id="nav-r2"></a>
 ### NAV-R2 (proposed). A screen is the `Actor.Screen` of the event model
 
-Its id is that name, and the same name in several files or fences is one screen. The pages that a generator makes, such as `bookingsList`, are not screens of their own: they are found through what they show ([NAV-R6](#nav-r6)). A screen shows the views that go to it, and the ones written in a row with them. What it shows is the union of all its appearances. In Markdown no arrow joins two fences: a screen that opens a task and shows nothing anywhere takes the last views of the task before.
+Its id is that name, and the same name in several files or fences is one screen. The pages that a generator makes, such as `bookingsList`, are not screens of their own: they are found through what they show ([NAV-R6](#nav-r6)). A screen shows the views that go to it, and the ones written in a row with them. What it shows is the union of all its appearances. In Markdown no arrow joins two fences: a screen that opens a task and shows nothing anywhere takes the last views of the task before, if they are of the same person. A half-written name, without a screen, gives none.
 
 Two kinds of screen are added, and each says where it comes from:
 
@@ -53,20 +53,22 @@ A **journey** is the task of a heading in Markdown, and a timeline in the other 
 
 A result is an event of the command in the event model, or an error of its result union in the ZDL.
 
-- **An event** leads to the screen that shows the views after it: one of the same journey first, then any of the same actor. Several events of one command may lead to different screens, and one event leads to one: when two journeys disagree, the first in the order of [NAV-R9](#nav-r9). *Example:* `PaymentCaptured` to the order, `StockUnavailable` to the catalogue.
+- **An event** leads to the screen that shows the views after it: one of the same journey first, then any of the same actor. The views after it are the ones it has a flow to, and the ones written in a row with them. So of two endings drawn one after the other, only those with an arrow to the view lead there. Several events of one command may lead to different screens, and one event leads to one: when two journeys disagree, the first in the order of [NAV-R9](#nav-r9). *Example:* `PaymentCaptured` to the order, `StockUnavailable` to the catalogue.
 - **An error** leads to the page of `@ui(onFailure)`, and without it stays on the form, which is the default of [UN-R4](../roadmap/ui-navigation.md#un-r4). The graph says which of the two it is.
+
+**Nothing is joined across a cut**: an `rf`, another fence, or another slice. There is one exception, for formats that cut a change and its view in two slices: when nothing follows the event in its slice and the next one of the timeline begins with a view, that view is what follows.
 
 A screen that follows another in a journey, without an action that leads to it, is joined to it as `next`: the author wrote that the person goes on.
 
 <a id="nav-r5"></a>
 ### NAV-R5 (proposed). From a list to its detail
 
-When a screen shows a list, and its service has `@ui` and a query that takes an id and returns the same type, that query is the detail, and the list opens it. If no screen of that actor shows it, a screen of origin `zdl` does. Nothing else is worked out without a command: tabs and menus are not drawn, and *back* belongs to the page that shows the map. The entries of an actor are the screens that open a journey.
+When a screen shows a list, and its service has `@ui` and a query that takes an id and returns the same type, that query is the detail, and the list opens it. A method that looks like a command (`approveOrder(id) Order`) is not one: the method with `@get` goes first, then the one named as a query. If no screen of that actor shows it, a screen of origin `zdl` does. Nothing else is worked out without a command: tabs and menus are not drawn, and *back* belongs to the page that shows the map. The entries of an actor are the screens that open a journey.
 
 <a id="nav-r6"></a>
 ### NAV-R6 (proposed). The event model decides where a success leads, and `@ui` is compared with it
 
-`@ui` is not required. When the service has it, its page (`onSuccess`, or the default of [UN-R1](../roadmap/ui-navigation.md#un-r1)) is looked for among the screens of that actor: `…List` is the one with the list of that service, `…Details` the one with its detail, and a path the one with the service of that `@ui`. If it is another screen than the event model's, it is a finding, and the map follows the event model. A page that is on no screen is not compared.
+`@ui` is not required. When the service has it, its page (`onSuccess`, or the default of [UN-R1](../roadmap/ui-navigation.md#un-r1)) is looked for among the screens of that actor: `…List` is the one with the list of that service, `…Details` the one with its detail, and a path the one with the service of that `@ui`. If it is another screen than the event model's, it is a finding, and the map follows the event model. A page that is on no screen is not compared, nor is one whose name fits no aggregate of the service.
 
 *Example:* after `bookSlot`, Pista Aberta's event model shows `listMyBookings`, and its ZDL goes to the detail.
 
