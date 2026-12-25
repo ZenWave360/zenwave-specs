@@ -230,7 +230,7 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 - [x] **EM/3** zenwave-sdk: `Lint` with `eventModelFile` (EM-R11), and the ZFL findings of CLI/0.
 - [x] **EM/4** zenwave-lsp: diagnostics of event models on both servers (EM-R12); its copy of the CLI/0 checks is removed.
 - [ ] **EM/5** VS Code: the files reach the server; packaged smoke (EM-R12). On `feature/event-modeling`, over `feature/dossier`.
-- [ ] **EM/6** zenwave-sdd: `lint-zdl.sh` and the skills (EM-R11).
+- [x] **EM/6** zenwave-sdd: `lint-zdl.sh` and the skills (EM-R11).
 - [ ] **EM/7** Later, not scheduled: going from a step to the ZFL behind it and back; `imports`; other formats; diagrams, dossier, hover, completion and navigation.
 
 ## Navigation map, idea of 2026-12-25
