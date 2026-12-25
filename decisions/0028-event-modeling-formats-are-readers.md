@@ -11,3 +11,5 @@
 **Rejected.** Checking Emlang directly: changing the format would mean rewriting the checks.
 
 **Not now, and not ruled out** (owner, 2026-12-25). A compact ZenWave language of our own: one more to maintain, for something a small YAML already says. It would be one more reader. So would any other format that gains traction.
+
+**Changed the same day** (owner). Mermaid is the main format and Emlang the second. It is drawn wherever Mermaid is, lives inside the documentation as a fence, states flows and tells automations apart. The model needed no change to read it.

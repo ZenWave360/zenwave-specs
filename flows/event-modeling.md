@@ -8,7 +8,7 @@
 
 An event model describes the processes a **person** drives: they see something, decide, act and see the result. [ZFL](../dsl-kotlin/zfl-language.md) keeps the processes the **system** drives. One step of an event model may stand for several automatic steps that a ZFL has in detail: the person sees one thing happen ([EM-R13](#em-r13)). ZenWave reads an event model and checks it against the ZDLs and the ZFLs, in the editor and from a terminal.
 
-The model is written in someone else's format. The first is [Emlang 1.2](https://emlang-project.github.io/spec-1.2.html) (YAML). It is young and we do not commit to it or to any other: each format is a reader of one intermediate model, and the checks know only that model ([decision 0028](../decisions/0028-event-modeling-formats-are-readers.md)).
+The model is written in someone else's format. The main one is [the event modeling diagram of Mermaid](https://mermaid.js.org/syntax/eventmodeling.html), in a file of its own or inside Markdown (owner, 2026-12-25). [Emlang 1.2](https://emlang-project.github.io/spec-1.2.html) (YAML), the first we read, stays as the second until the owner drops it. We do not commit to any: each format is a reader of one intermediate model, and the checks know only that model ([decision 0028](../decisions/0028-event-modeling-formats-are-readers.md)).
 
 ## Who owns what
 
@@ -85,7 +85,7 @@ Event Modeling knows nothing of ZDL. What a block refers to is a separate refere
 | fields | of commands, by our convention | free data | typed | typed | typed |
 | context | before the `/` | before the `.` | none; aggregates | `context` | `bounded_context` |
 
-It is the test of the design: a column that needed something new in the model would mean that the model is wrong. Only Emlang has a reader; the others are read from their documents, not tried. One gap is known: TEML names no context, so its blocks would have no module to refer to ([EM-R15](#em-r15)) and nothing would be checked. Its reader would need a convention for it; the model does not change.
+It is the test of the design: a column that needed something new in the model would mean that the model is wrong. Mermaid and Emlang have a reader; the others are read from their documents, not tried. One gap is known: TEML names no context, so its blocks would have no module to refer to ([EM-R15](#em-r15)) and nothing would be checked. Its reader would need a convention for it; the model does not change.
 
 **Left out until something uses it**, and each can be added without changing what there is: examples (given, when, then, and the errors of a command), chapters, and where each field comes from. The original asks that every field has an origin and a destination; [EM-R9](#em-r9) checks one part of it.
 
@@ -102,7 +102,7 @@ A finding has rule id, severity, message, format id, and file, line, column and 
 ## Reading Emlang
 
 <a id="em-r4"></a>
-### EM-R4 (proposed). `*.em.yaml` and `*.em.yml` are event models, and the reader is chosen by content
+### EM-R4 (proposed). `*.em.yaml` and `*.em.yml` are Emlang, and the reader is chosen by content
 
 A file with that name whose root has `slices`, `timelines` or `imports` is Emlang; any other key of the root is an `em.format-unknown` at that key, and the rest is read. One that no reader recognises gives one error, `em.format-unknown`, which lists the formats known. Other YAML files are never read as event models.
 
@@ -116,6 +116,44 @@ A file with that name whose root has `slices`, `timelines` or `imports` is Emlan
 - Ignored without a finding: `tests`, exceptions, `props` of other elements.
 - `imports` is an error, `em.imports-unsupported`, on its line: ignoring it would give false findings. The rest of the file is still read.
 - Text that is not YAML or not the shape of Emlang is an error, `em.syntax`. A timeline that names a slice that does not exist is `em.slice-missing`. The rest of Emlang's own rules belong to `emlang lint`.
+
+## Reading Mermaid
+
+Tried on 2026-12-25 with a throwaway reader: same blocks and flows as the parser of Mermaid 13 in the 71 valid files of its own tests that were compared, and the same findings as Emlang on the two models of Arcadia.
+
+<a id="em-r17"></a>
+### EM-R17 (proposed). An `eventmodeling` diagram is an event model, and its flows are the arrows that Mermaid draws
+
+- `*.mmd` and `*.mermaid` whose diagram starts with `eventmodeling`, after front matter, directives and comments. Any other diagram is not an event model and gives nothing, not `em.format-unknown`.
+- `ui Actor.Screen` is a person, `pcr` an automation, `cmd` a command, `rmo` a view, `evt` an event; the long forms too.
+- Commands and views are `Module.name` or `Module.Service.name`, events `Module.Event`. The short form is the usual one, because Mermaid draws a lane for each module only with two parts; the service is needed when several have that name ([EM-R15](#em-r15)). An event of `External` comes from outside and is not looked for in a ZDL.
+- **Flows.** `->>` states one, for each frame that it names. A frame without it gets the inferred one of Mermaid: from the nearest earlier frame of another lane, none for the first frame and for `rf`. What we check is what the person sees drawn. An arrow between two kinds that Event Modeling does not join, such as two events, is no flow of the model.
+- The data of a command, inline or in its `data` block, are its input, as `name: Type`. A value that is not the name of a type gives a datum without type.
+- A slice starts at each `ui`, `pcr` and `rf`. The diagram has no slices of its own, and nothing depends on where they are cut but what is seen before ([EM-R9](#em-r9)).
+- `note`, `gwt`, `entity` and titles are read and ignored.
+- What Mermaid rejects is `em.syntax`, at its place, and so are a `->>` to a frame that does not exist or comes later, and a `[[name]]` without its `data`, which Mermaid leaves out of the drawing. The rest of the diagram is still read.
+
+Several endings of one command need no repetition: each event states where it comes from.
+
+```text
+tf 04 cmd OrdersCheckout.startOrderCheckout
+tf 05 evt PaymentsProcessing.PaymentCaptured ->> 04
+tf 06 rmo OrdersCheckout.getOrder
+tf 07 evt OrdersCheckout.StockUnavailable ->> 04
+tf 08 rmo CatalogProducts.listProductsOnSale
+```
+
+Two arrows to one command say that both events lead to it. They do not say whether it waits for both or reacts to either, so no check reads a join in them: that is what a ZFL says.
+
+<a id="em-r18"></a>
+### EM-R18 (proposed). In Markdown, each `mermaid` fence with an event model is a part of one model
+
+- A `*.md` file is read for its fences marked `mermaid` that hold an event model. Everything else in it is ignored, other diagrams included. A file without any gives nothing.
+- The file is **one person and one task**: its fences, in order, are one timeline, so that what a fence shows has been seen in the next ones. Each fence has its own frame numbers. The name of its slices starts with the heading before it.
+- Fences in lists and quotes, with backticks or `~~~`, and one that is still open at the end of the file, are read. A fence inside another is text.
+- The places of the findings are those of the Markdown file.
+
+Reading Markdown is apart from reading Mermaid: it takes the islands out of a file and gives each to the reader of its format. No other Mermaid diagram is read: a flowchart or a sequence diagram has no words for a command or an event, so its meaning would be a convention of ours.
 
 ## Finding the ZDL of a module
 
@@ -206,12 +244,12 @@ When to write a ZFL, for a person: when the business needs the system to wait, r
 <a id="em-r11"></a>
 ### EM-R11 (proposed). From a terminal: `Lint` with `eventModelFile`
 
-`jbang zw -p Lint eventModelFile=<file> [zdlFiles=<files or folders>] [zflFiles=<files or folders>] [format=json] [strict=true]`, with the report and exit codes of the ZDL and ZFL linters. Without them it offers the ZDLs and the ZFLs under the working folder. The JSON report has the format id of each finding. `lint-zdl.sh` of zenwave-sdd takes `*.em.yaml` and `*.em.yml` beside the other models; as with ZFL, their warnings never fail the run.
+`jbang zw -p Lint eventModelFile=<file> [zdlFiles=<files or folders>] [zflFiles=<files or folders>] [format=json] [strict=true]`, with the report and exit codes of the ZDL and ZFL linters. Without them it offers the ZDLs and the ZFLs under the working folder. The JSON report has the format id of each finding. `lint-zdl.sh` of zenwave-sdd takes `*.em.yaml`, `*.em.yml`, `*.mmd` and `*.md` beside the other models; as with ZFL, their warnings never fail the run.
 
 <a id="em-r12"></a>
 ### EM-R12 (proposed). In the editor: the same findings, as diagnostics
 
-The server publishes them for an open event model, and again when the model, one of its ZDLs or a ZFL changes, open or on disk. The range is the one of [EM-R3](#em-r3), the code is the rule id, and the source is `zenwave`. The file keeps the YAML language of the editor, so its colours and other YAML extensions still work.
+The server publishes them for an open event model, and again when the model, one of its ZDLs or a ZFL changes, open or on disk. The range is the one of [EM-R3](#em-r3), the code is the rule id, and the source is `zenwave`. The file keeps its language in the editor, YAML, Mermaid or Markdown, so its colours and other extensions still work. In Markdown nothing is published outside the fences with an event model, and a file without one costs only the search for a fence.
 
 ## Not now
 
