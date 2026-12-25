@@ -252,7 +252,7 @@ When to write a ZFL, for a person: when the business needs the system to wait, r
 <a id="em-r12"></a>
 ### EM-R12 (proposed). In the editor: the same findings, as diagnostics
 
-The server publishes them for an open event model, and again when the model, one of its ZDLs or a ZFL changes, open or on disk. The range is the one of [EM-R3](#em-r3), the code is the rule id, and the source is `zenwave`. The file keeps its language in the editor, YAML, Mermaid or Markdown, so its colours and other extensions still work. In Markdown nothing is published outside the fences with an event model, and a file without one costs only the search for a fence.
+The server publishes them for an open event model, and again when the model, one of its ZDLs or a ZFL changes, open or on disk. The range is the one of [EM-R3](#em-r3), the code is the rule id, and the source is `zenwave`. The file keeps its language in the editor, YAML, Mermaid or Markdown, so its colours and other extensions still work. In Markdown nothing is published outside the fences with an event model, and a file without one costs only the search for a fence. Where the server cannot list all the files, as in the browser, `em.module-missing`, `em.event-not-emitted` and `em.belongs-in-zfl` are not given: what is not known gives no finding ([EM-R8](#em-r8)).
 
 ## Not now
 
