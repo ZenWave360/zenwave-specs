@@ -237,7 +237,7 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 
 <a id="navigation-map"></a>
 
-Not scheduled. [Brief](navigation-map-brief.md): what exists, where it differs from our decisions, and the questions. Derived from the event models and the ZDLs, so it comes after [Event Modeling](#event-modeling-agreed-2026-12-25) reaches VS Code. No new syntax without the owner's approval.
+Not scheduled. [Brief](navigation-map-brief.md): what exists, what of the original text does not apply, and the questions. Derived from the event models and the ZDLs, so it comes after [Event Modeling](#event-modeling-agreed-2026-12-25) reaches VS Code. No new syntax without the owner's approval.
 
 - [ ] **NAV/1** Design session with the owner: NAV-Q1 to NAV-Q6. Blocked by: EM/6.
 - [ ] **NAV/2** dsl-kotlin: the graph of screens and transitions, as JSON and as a Mermaid diagram, tried on Pista Aberta against its hand-written `docs/ui-screens.md`. Blocked by: NAV/1.

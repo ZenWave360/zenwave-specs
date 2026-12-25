@@ -1,6 +1,6 @@
 # Navigation map: brief for the design session
 
-**Status:** idea of the owner, 2026-12-25, not designed and not scheduled. Tasks: [backlog](backlog.md#navigation-map). The original text is at the end, as it came from another conversation. What is before it compares it with what exists; where the two differ, nothing is decided.
+**Status:** idea of the owner, 2026-12-25, not designed and not scheduled. Tasks: [backlog](backlog.md#navigation-map). The original text is at the end, as it came from another conversation. What is before it says what exists and what does not apply.
 
 ## The idea in short
 
@@ -23,15 +23,20 @@ A real case to test it: `docs/ui-screens.md` of Pista Aberta is that map written
 
 What is missing: the graph itself, its checks, the drawing of a screen and the page to click through.
 
-## Where the idea and our decisions differ
+## What of the text does not apply
 
-| The idea | Today | To decide |
-| --- | --- | --- |
-| Arrows must be written; those that Mermaid infers are not used | We read the arrows that Mermaid draws, and warn when an event has no command behind it ([EM-R17](../flows/event-modeling.md#em-r17)) | whether to ask for written arrows, in the method or in the linter |
-| A command line first, with several subcommands | Terminal checks go through zenwave-sdk only (FX-D18, owner, 2026-12-25) | whether the graph is an output of an SDK plugin |
-| TEML as a third format | No reader planned | nothing until someone needs it |
-| New annotations: entry point, guard, back | `@ui` is an experiment of the template sets, not part of the language | any new syntax needs the owner's approval |
-| Marks for saga steps | Not needed: the ZFL says it | nothing |
+It came from a fresh conversation, to look for ideas, with an agent that did not know our decisions (owner, 2026-12-25). Take the idea, not its details: our decisions stand. So no command line of its own, no TEML reader, and arrows are read as Mermaid draws them.
+
+**The annotations it proposes are not needed to start:**
+
+| Proposed | Where it already is |
+| --- | --- |
+| entry point | the first screen of an event model, or one that no other leads to |
+| guard | who: the actor of the screen. When: the `from` of `@transition` |
+| back, list to detail | the convention of the list and detail pages |
+| mark of a saga step | the ZFL |
+
+If the graph of NAV/2 shows a case that none of these covers, that case is what to discuss with the owner.
 
 ## Questions for the design session
 
