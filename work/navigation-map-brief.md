@@ -49,7 +49,7 @@ If the graph of NAV/2 shows a case that none of these covers, that case is what 
 
 ## A first cut
 
-The graph and its checks, as JSON and as a Mermaid diagram, tried on Pista Aberta against its `ui-screens.md`. The drawings and the page to click through come only if that graph says something that the people did not know.
+The owner wants to see the wireframes, the navigation and the zoom from the start, on Pista Aberta (2026-12-25). So the prototype has the three, made from its event models and ZDLs, and its findings are compared with the hand-written `ui-screens.md`.
 
 ## The original text
 
