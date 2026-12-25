@@ -50,7 +50,7 @@ While a timer ([ZFL-X2](zfl-language.md#zfl-x2)) is armed and not disarmed, the 
 <a id="fv-r6"></a>
 ### FV-R6 (experimental). The checks live in dsl-kotlin, the server shows them
 
-FV-R3 to FV-R5 and the ZFL-X linters are in `dsl-kotlin` (common code, JVM and JS), taking the parsed ZFL and the ZDLs the caller supplies. The server calls them, publishes the warnings ([FV-R1](#fv-r1)), and answers a request with the walk of a flow for the visual rules below.
+FV-R3 to FV-R5 and the ZFL-X linters are in `dsl-kotlin` (common code, JVM and JS), taking the parsed ZFL and the ZDLs the caller supplies. The server calls them, publishes the warnings ([FV-R1](#fv-r1)), and answers a request with the walk of a flow for the visual rules below. A part of the checks that fails gives one warning in its place, and the others still come back; for what a flow uses of its ZDLs, its rule id is `zfl.zdl.check-failed`.
 
 ## Showing it, on top of Problems
 
