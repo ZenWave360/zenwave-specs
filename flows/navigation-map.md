@@ -2,7 +2,7 @@
 
 <a id="navigation-map"></a>
 
-**Status:** rules *proposed*, 2026-12-25. The answers to NAV-Q1 to NAV-Q6 are an agent's, for the owner to confirm: [Decisions](#decisions). Work: [NAV/1 to NAV/5](../work/backlog.md#navigation-map). Origin: the [brief](../work/navigation-map-brief.md) and a throwaway prototype tried on Pista Aberta.
+**Status:** built 2026-12-26 in local branches `feature/navigation-map` of dsl-kotlin, vistas, zenwave-lsp and VS Code, not merged or published. The rules are *proposed*. The answers to NAV-Q1 to NAV-Q6 are an agent's, for the owner to confirm: [Decisions](#decisions). Work: [NAV/1 to NAV/5](../work/backlog.md#navigation-map). Origin: the [brief](../work/navigation-map-brief.md) and a throwaway prototype tried on Pista Aberta.
 
 ## What it is
 

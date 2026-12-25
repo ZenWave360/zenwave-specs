@@ -229,7 +229,7 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 - [x] **EM/2c** dsl-kotlin: the Mermaid reader (EM-R17) and the islands in Markdown (EM-R18). Mermaid is the main format. Spike: `grok-work/mermaid-em-spike`. Before EM/3 and EM/4, which take the new files.
 - [x] **EM/3** zenwave-sdk: `Lint` with `eventModelFile` (EM-R11), and the ZFL findings of CLI/0.
 - [x] **EM/4** zenwave-lsp: diagnostics of event models on both servers (EM-R12); its copy of the CLI/0 checks is removed.
-- [ ] **EM/5** VS Code: the files reach the server; packaged smoke (EM-R12). On `feature/event-modeling`, over `feature/dossier`.
+- [x] **EM/5** (2026-12-26, `c2f31d9`, local) VS Code: the files reach the server; packaged smoke (EM-R12). On `feature/event-modeling`, over `feature/dossier`.
 - [x] **EM/6** zenwave-sdd: `lint-zdl.sh` and the skills (EM-R11).
 - [ ] **EM/7** Later, not scheduled: going from a step to the ZFL behind it and back; `imports`; other formats; diagrams, dossier, hover, completion and navigation.
 
@@ -242,9 +242,11 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 Rules: [navigation map](../flows/navigation-map.md) NAV-R1 to NAV-R14, proposed.
 
 - [ ] **NAV/1** Rules written 2026-12-25 with an agent's answers to NAV-Q1 to NAV-Q6. The owner confirms [the decisions](../flows/navigation-map.md#decisions).
-- [ ] **NAV/2** dsl-kotlin: the graph, its JSON and its Mermaid diagram ([NAV-R1](../flows/navigation-map.md#nav-r1) to [R7](../flows/navigation-map.md#nav-r7), [R9](../flows/navigation-map.md#nav-r9)), tried on Pista Aberta against its hand-written `docs/ui-screens.md`.
-- [ ] **NAV/3** dsl-kotlin: its findings ([NAV-R8](../flows/navigation-map.md#nav-r8)). With NAV/2.
-- [ ] **NAV/4** The page in the vistas ([NAV-R10](../flows/navigation-map.md#nav-r10) to [R12](../flows/navigation-map.md#nav-r12)), the request in zenwave-lsp ([NAV-R13](../flows/navigation-map.md#nav-r13)) and VS Code ([NAV-R14](../flows/navigation-map.md#nav-r14)). Blocked by: NAV/2.
+- [x] **NAV/2** (dsl-kotlin `feature/navigation-map` `fa9ebdc`, 2026-12-25, not merged) dsl-kotlin: the graph, its JSON and its Mermaid diagram ([NAV-R1](../flows/navigation-map.md#nav-r1) to [R7](../flows/navigation-map.md#nav-r7), [R9](../flows/navigation-map.md#nav-r9)), tried on Pista Aberta against its hand-written `docs/ui-screens.md`.
+- [x] **NAV/3** (same) dsl-kotlin: its findings ([NAV-R8](../flows/navigation-map.md#nav-r8)). With NAV/2.
+- [x] **NAV/4** (vistas `5b16f8b`, zenwave-lsp `c1d8801`, VS Code `c2f31d9`, all on `feature/navigation-map`, 2026-12-26, not merged; complete packaged smokes) The page in the vistas ([NAV-R10](../flows/navigation-map.md#nav-r10) to [R12](../flows/navigation-map.md#nav-r12)), the request in zenwave-lsp ([NAV-R13](../flows/navigation-map.md#nav-r13)) and VS Code ([NAV-R14](../flows/navigation-map.md#nav-r14)). Blocked by: NAV/2.
+- [ ] **NAV/6** VS Code: while a ZDL or ZFL is being typed with an error, the note above the map returns at each pause, because its text changes; and a broken ZFL anywhere in the workspace gives it. A fixed text for each file, and only ZFLs that touch the map.
+- [ ] **NAV/7** VS Code, from before the map: 18 `when` clauses write `'zenwave/…' in zenwave.languageServerRequests`, and VS Code does not parse a quoted text before `in`, so it ignores the whole clause and the command shows always. One boolean key for each request. Seen with a probe button on a Markdown file.
 - [ ] **NAV/5** Only after NAV/4: the paths clicked as seeds of the verification contract, in zenwave-sdd.
 
 ## Command outcomes, agreed 2026-12-11
