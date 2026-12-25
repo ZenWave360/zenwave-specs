@@ -233,6 +233,18 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 - [ ] **EM/6** zenwave-sdd: `lint-zdl.sh` and the skills (EM-R11).
 - [ ] **EM/7** Later, not scheduled: going from a step to the ZFL behind it and back; `imports`; other formats; diagrams, dossier, hover, completion and navigation.
 
+## Navigation map, idea of 2026-12-25
+
+<a id="navigation-map"></a>
+
+Not scheduled. [Brief](navigation-map-brief.md): what exists, where it differs from our decisions, and the questions. Derived from the event models and the ZDLs, so it comes after [Event Modeling](#event-modeling-agreed-2026-12-25) reaches VS Code. No new syntax without the owner's approval.
+
+- [ ] **NAV/1** Design session with the owner: NAV-Q1 to NAV-Q6. Blocked by: EM/6.
+- [ ] **NAV/2** dsl-kotlin: the graph of screens and transitions, as JSON and as a Mermaid diagram, tried on Pista Aberta against its hand-written `docs/ui-screens.md`. Blocked by: NAV/1.
+- [ ] **NAV/3** dsl-kotlin: its checks: a command with a screen in no journey, a screen without a way in or out, an outcome that leads nowhere, two destinations for the same outcome. Blocked by: NAV/2.
+- [ ] **NAV/4** Only if NAV/2 proves useful: a simple drawing of each screen from its ZDL fields, and the page to click through, in the vistas.
+- [ ] **NAV/5** Only after NAV/4: the paths clicked as seeds of the verification contract, in zenwave-sdd.
+
 ## Command outcomes, agreed 2026-12-11
 
 <a id="command-outcomes"></a>
