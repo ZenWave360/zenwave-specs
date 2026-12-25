@@ -47,9 +47,10 @@ you need.
 A capability followed end to end. Breaking one of these breaks another repository.
 
 - [EventFlow](flows/eventflow.md): from a ZFL file to an interactive diagram and back to the code.
-- [Event Modeling](flows/event-modeling.md): processes driven by a person, read from Emlang through our own model and checked against the ZDLs.
+- [Event Modeling](flows/event-modeling.md): processes driven by a person, read from Mermaid or Emlang through our own model and checked against the ZDLs.
 - [Dossier](flows/dossier.md): proposed document of a system, from its use cases to the blueprint of each context, for stakeholders and architects.
 - [Bidirectional ZFL visual editing](flows/zfl-visual-editing.md): proposed text-authoritative canvas editing, source preservation and host boundaries.
+- [Navigation map](flows/navigation-map.md): the screens of a system and where each result leads, from its event models and ZDLs.
 - [Webview protocol](flows/eventflow-webview-protocol.md): how a host drives the page.
 - [Visualization requests](flows/lsp-visualization-requests.md): the `zenwave/*` requests, and their [wire reference](flows/lsp-visualization-requests.md#wire-reference).
 - [DSL parser output](flows/dsl-parser-output.md): what a consumer can rely on.

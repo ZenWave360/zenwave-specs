@@ -239,10 +239,12 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 
 **Goes before the flow explorer** (owner, 2026-12-25): seeing the wireframes of Pista Aberta and moving through them, with zoom, is worth more now than any new work on the model checker. A throwaway prototype comes first, `grok-work/navigation-map-spike`, to decide on something seen. [Brief](navigation-map-brief.md): what exists, what of the original text does not apply, and the questions. Derived from the event models and the ZDLs, so it comes after [Event Modeling](#event-modeling-agreed-2026-12-25) reaches VS Code. No new syntax without the owner's approval.
 
-- [ ] **NAV/1** Design session with the owner: NAV-Q1 to NAV-Q6. Blocked by: the prototype.
-- [ ] **NAV/2** dsl-kotlin: the graph of screens and transitions, as JSON and as a Mermaid diagram, tried on Pista Aberta against its hand-written `docs/ui-screens.md`. Blocked by: NAV/1.
-- [ ] **NAV/3** dsl-kotlin: its checks: a command with a screen in no journey, a screen without a way in or out, an outcome that leads nowhere, two destinations for the same outcome. Blocked by: NAV/2.
-- [ ] **NAV/4** A simple drawing of each screen from its ZDL fields, and the page to click through, in the vistas.
+Rules: [navigation map](../flows/navigation-map.md) NAV-R1 to NAV-R14, proposed.
+
+- [ ] **NAV/1** Rules written 2026-12-25 with an agent's answers to NAV-Q1 to NAV-Q6. The owner confirms [the decisions](../flows/navigation-map.md#decisions).
+- [ ] **NAV/2** dsl-kotlin: the graph, its JSON and its Mermaid diagram ([NAV-R1](../flows/navigation-map.md#nav-r1) to [R7](../flows/navigation-map.md#nav-r7), [R9](../flows/navigation-map.md#nav-r9)), tried on Pista Aberta against its hand-written `docs/ui-screens.md`.
+- [ ] **NAV/3** dsl-kotlin: its findings ([NAV-R8](../flows/navigation-map.md#nav-r8)). With NAV/2.
+- [ ] **NAV/4** The page in the vistas ([NAV-R10](../flows/navigation-map.md#nav-r10) to [R12](../flows/navigation-map.md#nav-r12)), the request in zenwave-lsp ([NAV-R13](../flows/navigation-map.md#nav-r13)) and VS Code ([NAV-R14](../flows/navigation-map.md#nav-r14)). Blocked by: NAV/2.
 - [ ] **NAV/5** Only after NAV/4: the paths clicked as seeds of the verification contract, in zenwave-sdd.
 
 ## Command outcomes, agreed 2026-12-11

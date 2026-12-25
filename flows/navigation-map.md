@@ -1,0 +1,169 @@
+# Navigation map
+
+<a id="navigation-map"></a>
+
+**Status:** rules *proposed*, 2026-12-25. The answers to NAV-Q1 to NAV-Q6 are an agent's, for the owner to confirm: [Decisions](#decisions). Work: [NAV/1 to NAV/5](../work/backlog.md#navigation-map). Origin: the [brief](../work/navigation-map-brief.md) and a throwaway prototype tried on Pista Aberta.
+
+## What it is
+
+The screens of a system, what each one shows, what a person can do there and where each result leads, worked out from its [event models](event-modeling.md) and its ZDLs. A person sees it as wireframes, zooms and clicks through them. An agent reads the same graph as JSON. Nobody writes or edits it, and it needs no new syntax or annotation.
+
+It is for reviewing a spec before there is an application: *what does the citizen see after booking, and can they reach it?*
+
+## Who owns what
+
+| Repository | Owns |
+| --- | --- |
+| dsl-kotlin, module `dsl-eventmodeling` | the graph, its findings, its JSON and its Mermaid diagram. It reads no files |
+| zenwave-lsp | finding the files, the request, the places as URIs |
+| zenwave-architectural-vistas | the page: layout, wireframes, zoom, walking through |
+| VS Code | opening the page, and going to the source |
+
+As with the event models, a screen, a transition, a finding or a message decided outside dsl-kotlin is a mistake.
+
+## The graph
+
+<a id="nav-r1"></a>
+### NAV-R1 (proposed). One map is the event models of one folder
+
+The map joins the event models directly in a folder, not in its subfolders, because the same process may be there in another format. *Example:* Pista Aberta has six in `docs/eventmodeling/`, and copies in `emlang/`, `evml/` and `teml/`. It works from the [intermediate model](event-modeling.md#em-r1), so any format gives a map, and two formats of the same process give the same one. Sketches ([EM-R17](event-modeling.md#em-r17)) take no part. A file that cannot be read is named in the result, and the others still give a map.
+
+<a id="nav-r2"></a>
+### NAV-R2 (proposed). A screen is the `Actor.Screen` of the event model
+
+Its id is that name, and the same name in several files or fences is one screen. The pages that a generator makes, such as `bookingsList`, are not screens of their own: they are found through what they show ([NAV-R6](#nav-r6)). A screen shows the views that go to it, and the ones written in a row with them. What it shows is the union of all its appearances.
+
+Two kinds of screen are added, and each says where it comes from:
+
+| Origin | When |
+| --- | --- |
+| `model` | the event model names it |
+| `unnamed` | a view that a person sees and that no screen of that actor shows |
+| `zdl` | the detail of a list, [NAV-R5](#nav-r5) |
+
+<a id="nav-r3"></a>
+### NAV-R3 (proposed). An action is a command on a screen
+
+Only commands that a person asks for. The same command on two screens is two actions, and on the same screen in two journeys it is one. It has its input, the states in which it can be used (the `from` of its `@transition`), its results and its place in each source. A command that is in no ZDL is still an action, without input or errors, since its mistake has its own finding ([EM-R7](event-modeling.md#em-r7)).
+
+A **journey** is the task of a heading in Markdown, and a timeline in the other formats. Each screen and action says its journeys.
+
+<a id="nav-r4"></a>
+### NAV-R4 (proposed). Each result leads to a screen
+
+A result is an event of the command in the event model, or an error of its result union in the ZDL.
+
+- **An event** leads to the screen that shows the views after it: one of the same journey first, then any of the same actor. Several events of one command may lead to different screens. *Example:* `PaymentCaptured` to the order, `StockUnavailable` to the catalogue.
+- **An error** leads to the page of `@ui(onFailure)`, and without it stays on the form, which is the default of [UN-R4](../roadmap/ui-navigation.md#un-r4). The graph says which of the two it is.
+
+A screen that follows another in a journey, without an action that leads to it, is joined to it as `next`: the author wrote that the person goes on.
+
+<a id="nav-r5"></a>
+### NAV-R5 (proposed). From a list to its detail
+
+When a screen shows a list, and its service has `@ui` and a query that takes an id and returns the same type, that query is the detail, and the list opens it. If no screen of that actor shows it, a screen of origin `zdl` does. Nothing else is worked out without a command: tabs and menus are not drawn, and *back* belongs to the page that shows the map. The entries of an actor are the screens that open a journey.
+
+<a id="nav-r6"></a>
+### NAV-R6 (proposed). The event model decides where a success leads, and `@ui` is compared with it
+
+`@ui` is not required. When the service has it, its page (`onSuccess`, or the default of [UN-R1](../roadmap/ui-navigation.md#un-r1)) is looked for among the screens of that actor: `…List` is the one with the list of that service, `…Details` the one with its detail, and a path the one with the service of that `@ui`. If it is another screen than the event model's, it is a finding, and the map follows the event model. A page that is on no screen is not compared.
+
+*Example:* after `bookSlot`, Pista Aberta's event model shows `listMyBookings`, and its ZDL goes to the detail.
+
+<a id="nav-r7"></a>
+### NAV-R7 (proposed). Each datum of an action says where it comes from
+
+| Origin | When |
+| --- | --- |
+| `shown` | an earlier view shows it, by the rule of [EM-R9](event-modeling.md#em-r9) |
+| `typed` | the person knows it: text, a number, a date, a yes or no, an enum |
+| `missing` | nobody can know it by heart: an `id`, a name that ends in `Id`, `Ids` or `Version`, or a type that is an entity |
+
+An optional datum is never `missing`. *Example:* `registerCitizen` asks for eight data. `email` and `displayName` are typed; `privacyPolicyVersion` is missing, because no screen shows the policy.
+
+This does not change `em.input-not-shown`, which lists both. A name is only a clue: `subject`, which comes from the session, is taken as typed.
+
+<a id="nav-r8"></a>
+### NAV-R8 (proposed). Findings
+
+| Rule id | Severity | When |
+| --- | --- | --- |
+| `nav.destination-conflict` | warning | the event model and the ZDL lead to different screens ([NAV-R6](#nav-r6)). The message says whether the ZDL states it or it is the default |
+| `nav.input-missing` | warning | a required datum is `missing` ([NAV-R7](#nav-r7)); one finding per action |
+| `nav.view-without-screen` | warning | a screen of origin `unnamed` ([NAV-R2](#nav-r2)); one per view and actor |
+| `nav.nothing-after` | info | an event of an action, seen by nobody afterwards; one per action, unless another of its events is |
+| `nav.not-in-a-journey` | info | commands and queries of a service with `@ui` that no event model uses; one per service, which names them |
+
+Each has the screen or action it is about, and its place in a file: file, line, column and end column. The place is in the event model, except the last one, which is in the ZDL. They are shown on the map, not as diagnostics of the editor: they are about the whole folder. What is not known gives no finding, as in [EM-R8](event-modeling.md#em-r8). The findings of the event model itself are not repeated.
+
+<a id="nav-r9"></a>
+### NAV-R9 (proposed). The JSON is the contract, for the page and for agents
+
+One object: `screens`, `actions`, `views`, `edges`, `unused`, `findings` and `files`, with stable ids and in a stable order, the one of the files by path and of what is inside them. The fields that the page draws (name, type, enum values, required, description) are in the graph, so no reader needs the ZDLs. There is also a Mermaid flowchart of screens and actions, for a document.
+
+## The page
+
+<a id="nav-r10"></a>
+### NAV-R10 (proposed). All the screens at once, and one at a time
+
+- One band for each actor. A screen is a card with its views, and beside it one card with the form of each action. What no journey uses goes apart, at the end.
+- The wheel zooms at the pointer, dragging moves, and *See all* returns to the whole. Clicking a card goes to it.
+- The buttons of a card walk through: an action to its form, a result to its screen, *Cancel* back. *Back* and the breadcrumbs go over what was walked. A result that leads nowhere is drawn disabled, and says so.
+- The arrows of errors are drawn on request, and always for the card in view.
+- Everything can be done with the keyboard, and the colours are those of the theme of the editor.
+
+<a id="nav-r11"></a>
+### NAV-R11 (proposed). A wireframe says what is there, not how it looks
+
+A list is a table with a few of its columns and grey bars; a detail is its fields; a form is one box per datum with a hint of its type, and the mark of [NAV-R7](#nav-r7). Fields of `shown` say so and those `missing` stand out. There are no example values, positions, styles or images, and nothing to configure: when someone wants that, they want a design tool.
+
+<a id="nav-r12"></a>
+### NAV-R12 (proposed). The page asks and the host answers
+
+As the page of the dossier ([DOS-R25](dossier.md#dos-r25)), with the same envelope: protocol `zenwave.navigation.webview`, version 1. A new `state` keeps the place and the zoom when the card in view still exists.
+
+| Direction | Messages |
+| --- | --- |
+| host to page | `state { revision, title, graph, focus? }`; `error { message }` |
+| page to host | `ready`; `openSource { file, line, column }`, for a card or a finding |
+
+## In the editor
+
+<a id="nav-r13"></a>
+### NAV-R13 (proposed). One request, `zenwave/navigationMap`
+
+Announced in `capabilities.experimental.customRequests` ([decision 0002](../decisions/0002-server-advertises-its-requests.md)).
+
+| | Fields |
+| --- | --- |
+| params | `textDocument: { uri }`, any event model of the folder; `candidates?`, the URIs of the files the client found, where the server cannot list them, as on the web |
+| result | `graph` ([NAV-R9](#nav-r9)), with its files as URIs; `mermaid`; `problems: [{ file, message }]`, the files that could not be read |
+
+The ZDLs are chosen as for the diagnostics ([EM-R6](event-modeling.md#em-r6), [EM-R12](event-modeling.md#em-r12)). Text open in the editor goes before the one on disk.
+
+<a id="nav-r14"></a>
+### NAV-R14 (proposed). VS Code: *Open Navigation Map*
+
+On an event model, from its title, the explorer and the command palette. It opens beside the file, one for each folder, on the screen of the cursor when there is one. It follows the changes of the event models and the ZDLs while it is open. `openSource` goes to the line. With a server that does not announce the request, the command is not offered. It works on the web too.
+
+<a id="decisions"></a>
+## Decisions to confirm
+
+Taken by an agent on 2026-12-25 so the work could start. Each can be changed.
+
+| | Decision |
+| --- | --- |
+| **NAV-Q1** which name a screen has | the one of the event model; the pages of the generator are found by what they show. Nothing is renamed ([NAV-R2](#nav-r2)) |
+| **NAV-Q2** who wins, the event model or `@ui` | the event model, and the difference is a warning, not an error ([NAV-R6](#nav-r6)) |
+| **NAV-Q3** does it need `@ui` | no ([NAV-R6](#nav-r6)) |
+| **NAV-Q4** what moves without a command | from a list to its detail, and the order of a journey. No tabs or menus ([NAV-R4](#nav-r4), [NAV-R5](#nav-r5)) |
+| **NAV-Q5** own page or part of the dossier | its own page. The dossier may put the Mermaid diagram in the document later |
+| **NAV-Q6** how far the drawings go | fields, buttons and hints; no layout ([NAV-R11](#nav-r11)) |
+
+## Not now
+
+- The paths clicked as seeds of the verification contract ([NAV/5](../work/backlog.md#navigation-map)).
+- An HTML file to send to someone, as the dossier has.
+- The graph from a terminal, for agents without an editor: a thin plugin of zenwave-sdk, if it is wanted.
+- Making `em.input-not-shown` tell *typed* from *missing*, as [NAV-R7](#nav-r7) does.
+- What comes from the session, such as who the person is. Nothing in a ZDL says it.
