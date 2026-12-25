@@ -47,6 +47,7 @@ you need.
 A capability followed end to end. Breaking one of these breaks another repository.
 
 - [EventFlow](flows/eventflow.md): from a ZFL file to an interactive diagram and back to the code.
+- [Event Modeling](flows/event-modeling.md): processes driven by a person, read from Emlang through our own model and checked against the ZDLs.
 - [Dossier](flows/dossier.md): proposed document of a system, from its use cases to the blueprint of each context, for stakeholders and architects.
 - [Bidirectional ZFL visual editing](flows/zfl-visual-editing.md): proposed text-authoritative canvas editing, source preservation and host boundaries.
 - [Webview protocol](flows/eventflow-webview-protocol.md): how a host drives the page.

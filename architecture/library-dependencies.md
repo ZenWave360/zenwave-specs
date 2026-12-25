@@ -12,12 +12,14 @@ flowchart TB
         dsl["dsl-kotlin<br/><small>ZDL/ZFL parser, model, validation,<br/>walk and flow explorer</small>"]
         views["dsl-views<br/><small>diagrams: Mermaid, EventFlow, state machines</small>"]
         docs["dsl-docs<br/><small>Markdown documents and previews</small>"]
+        em["dsl-eventmodeling<br/><small>event models: readers and checks (proposed)</small>"]
     end
     views --> dsl
+    em --> dsl
     docs --> views
 ```
 
-`dsl-kotlin` depends on no other ZenWave library. To parse you need `dsl-kotlin`; for diagrams, `dsl-views` (which brings `dsl-kotlin`); for documents, `dsl-docs` (which brings both).
+`dsl-kotlin` depends on no other ZenWave library. To parse you need `dsl-kotlin`; for diagrams, `dsl-views` (which brings `dsl-kotlin`); for documents, `dsl-docs` (which brings both). `dsl-eventmodeling` (which brings `dsl-kotlin`) reads and checks [event models](../flows/event-modeling.md).
 
 ## 2. Up to Visual Studio Code
 
