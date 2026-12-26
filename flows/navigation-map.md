@@ -110,7 +110,7 @@ An event model alone gives a map (owner, 2026-12-26): people who come from Event
 
 - **The ZDL goes first.** When a command or a view is in a ZDL, its fields are those of the ZDL. When it is not, they are the ones that the event model writes ([EM-R19](event-modeling.md#em-r19)), those of all its appearances together. Each action and view says which: `fieldsFrom` is `zdl`, `model` or null.
 - **Fields are optional.** Without them the card is there, and says that its data are not written.
-- [NAV-R7](#nav-r7) works the same with them: a view with its fields shows those, and one without them may show anything. A field that is not said to be optional is required.
+- [NAV-R7](#nav-r7) works the same with them: a view with its fields shows those, and one without them may show anything. What is required is in the ZDL ([EM-R19](event-modeling.md#em-r19)): without it, every field counts.
 - What only a ZDL says is absent, and never guessed: errors, enum values, states, descriptions.
 
 <a id="nav-r16"></a>
