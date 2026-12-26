@@ -253,6 +253,7 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
 - [ ] **NAV/9** The buttons to the ZDL and to the event model on the card in view ([NAV-R10](../flows/navigation-map.md#nav-r10)). The page.
 - [ ] **NAV/10** The destination conflict in the linter and in the editor, with its fix ([NAV-R17](../flows/navigation-map.md#nav-r17)). dsl-kotlin, then zenwave-sdk and zenwave-lsp. Blocked by: nothing; same branch as NAV/8.
 - [ ] **NAV/11** zenwave-sdd: a skill by which an agent derives the ZDLs from the event models. It writes what they say, asks for what they do not (aggregates, states, rules, errors), and ends with the linter. Blocked by: NAV/10.
+- [ ] **NAV/12** Template sets: two services with `@ui` for one aggregate. `springmvc`, and by its file names `springmvc-jte`, name the files by the aggregate, so the second service gets no controller, only a WARN. In Pista Aberta it is the staff desk (`StaffDeskService`, after `MyBookingsService`, both for `Booking`), so its `@ui` changes nothing in the generated code. Found 2026-12-26 while generating a corrected ZDL. To design: names by service when there are several.
 - [ ] **NAV/5** Only after NAV/4: the paths clicked as seeds of the verification contract, in zenwave-sdd.
 
 ## Command outcomes, agreed 2026-12-11
