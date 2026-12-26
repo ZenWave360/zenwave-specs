@@ -131,7 +131,7 @@ The map follows the event model, but the pages are generated from the ZDL, so th
 - It says both ways out: the `onSuccess` to write in the ZDL, and the line of the event model to change if the ZDL is the one that is right. *Example:* in Pista Aberta the four conflicts go to the detail in the ZDL and in the hand-written `docs/ui-screens.md`.
 - It carries a **fix**, the exact edits of the ZDL, worked out in dsl-kotlin: a new `@ui(onSuccess: …)` above the command, or `onSuccess` added or replaced in the `@ui` that it has. With the edits applied the finding is gone and nothing else of the file has changed. No new syntax.
 - There is no fix, and the message says why, when the events of the command lead to different screens, or when no page of the generator is that screen ([UN-R1](../roadmap/ui-navigation.md#un-r1), [UN-R6](../roadmap/ui-navigation.md#un-r6)).
-- Nothing applies it alone. In the editor it is a quick fix; in the terminal the finding prints it, and `format=json` has the edits.
+- Nothing applies it alone. In the editor it is a quick fix, on the desktop: on the web the server cannot list the event models, so there the conflict is only on the map; in the terminal the finding prints it, and `format=json` has the edits.
 
 ## The page
 
