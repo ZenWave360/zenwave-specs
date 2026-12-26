@@ -26,7 +26,7 @@ As with the event models, a screen, a transition, a finding or a message decided
 <a id="nav-r1"></a>
 ### NAV-R1 (proposed). One map is the event models of one folder
 
-The map joins the event models directly in a folder, not in its subfolders, because the same process may be there in another format. *Example:* Pista Aberta has six in `docs/eventmodeling/`, and copies in `emlang/`, `evml/` and `teml/`. It works from the [intermediate model](event-modeling.md#em-r1), so any format gives a map, and two formats of the same process give the same one. Sketches ([EM-R17](event-modeling.md#em-r17)) take no part. A file that cannot be read is named in the result, and the others still give a map.
+The map joins the event models directly in a folder, not in its subfolders, because the same process may be there in another format. *Example:* Pista Aberta has six in `docs/eventmodeling/`, and copies in `emlang/`, `evml/` and `teml/`. It works from the [intermediate model](event-modeling.md#em-r1), so any format gives a map, and two formats of the same process give the same one. Sketches ([EM-R17](event-modeling.md#em-r17)) take part only when the folder has nothing else, so that a first model without modules has its map, and an example beside real ones does not get into theirs. A file that cannot be read is named in the result, and the others still give a map.
 
 <a id="nav-r2"></a>
 ### NAV-R2 (proposed). A screen is the `Actor.Screen` of the event model
@@ -103,6 +103,36 @@ Each has the screen, action or unused service it is about, and its place in a fi
 
 One object: `screens`, `actions`, `views`, `edges`, `unused`, `findings` and `files`, with stable ids and in a stable order, the one of the files by path and of what is inside them. The fields that the page draws (name, type, enum values, required, description) are in the graph, so no reader needs the ZDLs. There is also a Mermaid flowchart of screens and actions, for a document.
 
+<a id="nav-r15"></a>
+### NAV-R15 (proposed). A map without ZDLs
+
+An event model alone gives a map (owner, 2026-12-26): people who come from Event Modeling see their screens before any ZDL exists.
+
+- **The ZDL goes first.** When a command or a view is in a ZDL, its fields are those of the ZDL. When it is not, they are the ones that the event model writes ([EM-R19](event-modeling.md#em-r19)), those of all its appearances together. Each action and view says which: `fieldsFrom` is `zdl`, `model` or null.
+- **Fields are optional.** Without them the card is there, and says that its data are not written.
+- [NAV-R7](#nav-r7) works the same with them: a view with its fields shows those, and one without them may show anything. A field that is not said to be optional is required.
+- What only a ZDL says is absent, and never guessed: errors, enum values, states, descriptions.
+
+<a id="nav-r16"></a>
+### NAV-R16 (proposed). A list is what returns an array
+
+- With a ZDL, a view is a list when its query returns an array, `Booking[]`.
+- Any field that is an array is drawn as a table inside its card, with the fields of its type as columns, one level deep. So a result such as `{ total, bookings: Booking[] }` is a detail with a table. That table opens the detail of its elements, as the lists of [NAV-R5](#nav-r5) do.
+- Without a ZDL nothing says what the view returns: an array field is a table, and a view without any whose name starts with `list` is a list. It is the only thing taken from a name.
+
+## The ZDL is corrected from the event model
+
+<a id="nav-r17"></a>
+### NAV-R17 (proposed). The linter says a destination conflict on the ZDL, and gives the text that corrects it
+
+The map follows the event model, but the pages are generated from the ZDL, so the ZDL has to say the same (owner, 2026-12-26).
+
+- `nav.destination-conflict` is also a finding of the linter and of the editor, at the name of the command in the ZDL. The other findings of [NAV-R8](#nav-r8) stay on the map.
+- It says both ways out: the `onSuccess` to write in the ZDL, and the line of the event model to change if the ZDL is the one that is right. *Example:* in Pista Aberta the four conflicts go to the detail in the ZDL and in the hand-written `docs/ui-screens.md`.
+- It carries a **fix**, the exact edits of the ZDL, worked out in dsl-kotlin: a new `@ui(onSuccess: …)` above the command, or `onSuccess` added or replaced in the `@ui` that it has. With the edits applied the finding is gone and nothing else of the file has changed. No new syntax.
+- There is no fix, and the message says why, when the events of the command lead to different screens, or when no page of the generator is that screen ([UN-R1](../roadmap/ui-navigation.md#un-r1), [UN-R6](../roadmap/ui-navigation.md#un-r6)).
+- Nothing applies it alone. In the editor it is a quick fix; in the terminal the finding prints it, and `format=json` has the edits.
+
 ## The page
 
 <a id="nav-r10"></a>
@@ -112,6 +142,7 @@ One object: `screens`, `actions`, `views`, `edges`, `unused`, `findings` and `fi
 - The wheel zooms at the pointer, dragging moves, and *See all* returns to the whole. Clicking a card goes to it.
 - The buttons of a card walk through: an action to its form, a result to its screen, *Cancel* back. *Back* and the breadcrumbs go over what was walked. A result that leads nowhere is drawn disabled, and says so.
 - The arrows of errors are drawn on request, and always for the card in view.
+- **Where does this come from?** The card in view has small icon buttons, one for the ZDL and one for the event model, on its heading, on each view and on the form of an action. Each opens its line. With several places in the event models, it offers them. A button without a place is not drawn (owner, 2026-12-26).
 - Everything can be done with the keyboard, and the colours are those of the theme of the editor.
 
 <a id="nav-r11"></a>
@@ -146,7 +177,7 @@ The ZDLs are chosen as for the diagnostics ([EM-R6](event-modeling.md#em-r6), [E
 <a id="nav-r14"></a>
 ### NAV-R14 (proposed). VS Code: *Open Navigation Map*
 
-On an event model, from its title, the explorer and the command palette. It opens beside the file, one for each folder, on the screen of the cursor when there is one. It follows the changes of the event models and the ZDLs while it is open. `openSource` goes to the line. With a server that does not announce the request, the command is not offered. It works on the web too.
+On an event model, from its title, the explorer and the command palette. It opens beside the file, one for each folder, on the screen of the cursor when there is one. It follows the changes of the event models and the ZDLs while it is open. `openSource` goes to the line. With a server that does not announce the request, the command is not offered. A folder with event models and no ZDL is enough for the extension to start: by its `*.em.yaml`, `*.em.yml`, `*.mmd` or `*.mermaid`, or by the command itself for Markdown. It works on the web too.
 
 <a id="decisions"></a>
 ## Decisions to confirm
@@ -156,7 +187,7 @@ Taken by an agent on 2026-12-25 so the work could start. Each can be changed.
 | | Decision |
 | --- | --- |
 | **NAV-Q1** which name a screen has | the one of the event model; the pages of the generator are found by what they show. Nothing is renamed ([NAV-R2](#nav-r2)) |
-| **NAV-Q2** who wins, the event model or `@ui` | the event model, and the difference is a warning, not an error ([NAV-R6](#nav-r6)) |
+| **NAV-Q2** who wins, the event model or `@ui` | the event model, and the difference is a warning, not an error ([NAV-R6](#nav-r6)). **Confirmed** by the owner on 2026-12-26, with a way to correct the ZDL ([NAV-R17](#nav-r17)) |
 | **NAV-Q3** does it need `@ui` | no ([NAV-R6](#nav-r6)) |
 | **NAV-Q4** what moves without a command | from a list to its detail, and the order of a journey. No tabs or menus ([NAV-R4](#nav-r4), [NAV-R5](#nav-r5)) |
 | **NAV-Q5** own page or part of the dossier | its own page. The dossier may put the Mermaid diagram in the document later |

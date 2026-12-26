@@ -239,7 +239,9 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 
 **Goes before the flow explorer** (owner, 2026-12-25): seeing the wireframes of Pista Aberta and moving through them, with zoom, is worth more now than any new work on the model checker. A throwaway prototype comes first, `grok-work/navigation-map-spike`, to decide on something seen. [Brief](navigation-map-brief.md): what exists, what of the original text does not apply, and the questions. Derived from the event models and the ZDLs, so it comes after [Event Modeling](#event-modeling-agreed-2026-12-25) reaches VS Code. No new syntax without the owner's approval.
 
-Rules: [navigation map](../flows/navigation-map.md) NAV-R1 to NAV-R14, proposed.
+Rules: [navigation map](../flows/navigation-map.md) NAV-R1 to NAV-R17, proposed.
+
+Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista Aberta, the first real user.
 
 - [ ] **NAV/1** Rules written 2026-12-25 with an agent's answers to NAV-Q1 to NAV-Q6. The owner confirms [the decisions](../flows/navigation-map.md#decisions).
 - [x] **NAV/2** (dsl-kotlin `feature/navigation-map` `fa9ebdc`, 2026-12-25, not merged) dsl-kotlin: the graph, its JSON and its Mermaid diagram ([NAV-R1](../flows/navigation-map.md#nav-r1) to [R7](../flows/navigation-map.md#nav-r7), [R9](../flows/navigation-map.md#nav-r9)), tried on Pista Aberta against its hand-written `docs/ui-screens.md`.
@@ -247,6 +249,10 @@ Rules: [navigation map](../flows/navigation-map.md) NAV-R1 to NAV-R14, proposed.
 - [x] **NAV/4** (vistas `5b16f8b`, zenwave-lsp `c1d8801`, VS Code `c2f31d9`, all on `feature/navigation-map`, 2026-12-26, not merged; complete packaged smokes) The page in the vistas ([NAV-R10](../flows/navigation-map.md#nav-r10) to [R12](../flows/navigation-map.md#nav-r12)), the request in zenwave-lsp ([NAV-R13](../flows/navigation-map.md#nav-r13)) and VS Code ([NAV-R14](../flows/navigation-map.md#nav-r14)). Blocked by: NAV/2.
 - [ ] **NAV/6** VS Code: while a ZDL or ZFL is being typed with an error, the note above the map returns at each pause, because its text changes; and a broken ZFL anywhere in the workspace gives it. A fixed text for each file, and only ZFLs that touch the map.
 - [ ] **NAV/7** VS Code, from before the map: 18 `when` clauses write `'zenwave/…' in zenwave.languageServerRequests`, and VS Code does not parse a quoted text before `in`, so it ignores the whole clause and the command shows always. One boolean key for each request. Seen with a probe button on a Markdown file.
+- [ ] **NAV/8** A map without ZDLs: the fields of views in both readers, [EM-R19](../flows/event-modeling.md#em-r19), [NAV-R15](../flows/navigation-map.md#nav-r15) and [NAV-R16](../flows/navigation-map.md#nav-r16). dsl-kotlin, then the page, the server and VS Code, which has to start without a ZDL.
+- [ ] **NAV/9** The buttons to the ZDL and to the event model on the card in view ([NAV-R10](../flows/navigation-map.md#nav-r10)). The page.
+- [ ] **NAV/10** The destination conflict in the linter and in the editor, with its fix ([NAV-R17](../flows/navigation-map.md#nav-r17)). dsl-kotlin, then zenwave-sdk and zenwave-lsp. Blocked by: nothing; same branch as NAV/8.
+- [ ] **NAV/11** zenwave-sdd: a skill by which an agent derives the ZDLs from the event models. It writes what they say, asks for what they do not (aggregates, states, rules, errors), and ends with the linter. Blocked by: NAV/10.
 - [ ] **NAV/5** Only after NAV/4: the paths clicked as seeds of the verification contract, in zenwave-sdd.
 
 ## Command outcomes, agreed 2026-12-11

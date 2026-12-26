@@ -82,7 +82,7 @@ Event Modeling knows nothing of ZDL. What a block refers to is a separate refere
 | automation | an event followed by a command | `pcr` in Mermaid | `automation` | `AUTOMATION` | `processor` |
 | external | none | `External.` in Mermaid | `system` | context `EXTERNAL` | external context |
 | flows | inferred from the order | inferred, or stated with `->>` | stated | stated | stated |
-| fields | of commands, by our convention | free data | typed | typed | typed |
+| fields | of commands and views, by our convention | free data | typed | typed | typed |
 | context | before the `/` | before the `.` | none; aggregates | `context` | `bounded_context` |
 
 It is the test of the design: a column that needed something new in the model would mean that the model is wrong. Mermaid and Emlang have a reader; the others are read from their documents, not tried. One gap is known: TEML names no context, so its blocks would have no module to refer to ([EM-R15](#em-r15)) and nothing would be checked. Its reader would need a convention for it; the model does not change.
@@ -110,8 +110,9 @@ A file with that name whose root has `slices`, `timelines` or `imports` is Emlan
 ### EM-R5 (proposed). We read what we use and ignore the rest that Emlang allows
 
 - All the spellings of a kind (`c`, `cmd`, `command`), slices as a list or with `steps`, several documents in a file.
-- `Module/Service.method` for commands and views, `Module/Event` for events. The module is the text before the first `/`. A name without its module or, in commands and views, without its service is an error, `em.name`.
-- `props` of a command are its input data. **This is our convention**: Emlang gives `props` no meaning. A value that is not text gives a datum without type.
+- `Module/Service.method` for commands and views, `Module/Event` for events. The module is the text before the first `/`. A name without its module is an error, `em.name`.
+- `props` of a command are its input data, and those of a view are what it shows ([EM-R19](#em-r19)). **This is our convention**: Emlang gives `props` no meaning. A value that is not text gives a datum without type.
+- A file where no command, view or event has a module is a sketch, as in [EM-R17](#em-r17). The service may be left out, `Bookings/bookSlot`, by the rule of [EM-R15](#em-r15).
 - Its flows are inferred from the order inside a slice: a trigger goes to the next command; a command to the events after it, up to the next command or trigger; the events before a command, back to the previous command or trigger, to that command, also with a view in between; the events before a view, up to the previous view, to that view; a view to the next trigger of the slice, and a view written between a trigger and its command to that trigger, because it is what the person has on the screen. An event between two commands gets both flows.
 - Ignored without a finding: `tests`, exceptions, `props` of other elements.
 - `imports` is an error, `em.imports-unsupported`, on its line: ignoring it would give false findings. The rest of the file is still read.
@@ -171,7 +172,7 @@ The host supplies the ZDLs it has; the library chooses. Case, `-`, `_`, `.` and 
 - When several files have the same `id` (copies in worktrees or examples), the one that shares the longest path with the event model wins; on a tie, it is ambiguous.
 - A ZDL without `id` is matched by its file name, without the ending `-domain-model` or `domain-model`.
 - A name that is the whole `id`, or the whole file name of a ZDL without `id`, wins over one that is only the end of another.
-- No match is `em.module-missing`. A ZDL with syntax errors is `em.zdl-invalid`. Either is reported once per module, and nothing else about that module is.
+- No match is `em.module-missing`. When the host has no ZDL at all it is an info, not an error: the model comes before its ZDLs. In the terminal, a `zdlFiles` that has none is a failure of the tool, so that a wrong path does not pass a gate. A ZDL with syntax errors is `em.zdl-invalid`. Either is reported once per module, and nothing else about that module is.
 
 Hosts do not offer ZDLs or ZFLs in folders that start with `.`, nor in `target`, `build` and `node_modules`, unless the event model is inside one of them or the user names the file.
 
@@ -230,6 +231,15 @@ An earlier view is one of an earlier slice of the timeline, or one that leads to
 *Example:* `bookSlot` requires `acceptedUsageRulesVersion`, and no view of the citizen shows the usage rules or their version.
 
 A view is not required to be a "query" as diagrams count them: `listMyBookings` has `@calls` and is still a view.
+
+<a id="em-r19"></a>
+### EM-R19 (proposed). A view may write what it shows
+
+The fields of a view are optional, in its `props` in Emlang and in its data in Mermaid, as `name: Type`. They let a model be read, and [drawn as screens](navigation-map.md#nav-r15), before its ZDL exists.
+
+- `Type[]` is an array. An array with its fields is `bookings: [{ startsAt: LocalDateTime, status: String }]`, one level deep.
+- When the ZDL has the view, a field that it does not return is the warning `em.output-unknown`, and one with another type, `em.output-type`. A view may leave fields out: there is no finding for the ones that it does not write.
+- The advice, in the guides and not a check: once the ZDL exists, take the fields out of the views, since the ZDL has them.
 
 <a id="em-r10"></a>
 ### EM-R10 (proposed). A chain of automatic steps has its detail in a ZFL
