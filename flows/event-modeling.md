@@ -237,6 +237,7 @@ A view is not required to be a "query" as diagrams count them: `listMyBookings` 
 
 The fields of a view are optional, in its `props` in Emlang and in its data in Mermaid, as `name: Type`. They let a model be read, and [drawn as screens](navigation-map.md#nav-r15), before its ZDL exists.
 
+- `name?: Type` is optional, in a view and in a command, in both formats. One without the `?` is required.
 - `Type[]` is an array. An array with its fields is `bookings: [{ startsAt: LocalDateTime, status: String }]`, one level deep.
 - When the ZDL has the view, a field that it does not return is the warning `em.output-unknown`, and one with another type, `em.output-type`. A view may leave fields out: there is no finding for the ones that it does not write.
 - The advice, in the guides and not a check: once the ZDL exists, take the fields out of the views, since the ZDL has them.
