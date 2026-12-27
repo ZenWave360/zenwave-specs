@@ -266,7 +266,7 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
 
 **Pending of the owner's decision, both what to do and when.** From two questions of the owner: how a project that is spread over repositories, such as Arcadia Editions, knows which event models, ZDLs and ZFLs it has; and whether the `systems` block of a ZFL can be only names and ZDLs. They are one subject: who says which ZDL a name is.
 
-- [ ] **SYS/1** Open the repository of an implementation (`…-service-…`) and have its whole spec, without a new manifest.
+- [ ] **SYS/1** Open the repository of an implementation (`…-service-…`) and have its whole spec, with as little new text as possible. [Brief](project-files-brief.md) to explore it in a session of its own.
   - **Today:** an event model finds its ZDLs among all the files in the folders open in the editor, by the end of their `id` ([EM-R6](../flows/event-modeling.md#em-r6)); the linter, among those in `zdlFiles`. A ZFL names each one with `@zdl`. `zenwave-architecture.yml` is not read for any of this. The map is of one folder ([NAV-R1](../flows/navigation-map.md#nav-r1)).
   - **What fails, seen in Arcadia:** open only the repository of the architecture and there are no ZDLs. Open the folder with all the repositories and each module is there two or three times with the same `id`: the one of the microservice, the one of the modulith and the one of an experiment. The nearest path wins, or it is ambiguous, and nobody sees which was taken.
   - **The manifest is global, not of an implementation** (owner, 2026-12-27): Arcadia's lists its 6 modules twice, microservices and modulith, and that is right. So it cannot say which ones are of the repository that is open, and the choice is not written in it.
