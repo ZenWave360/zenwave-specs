@@ -24,6 +24,15 @@ The packages are on npm (checked 2026-10-30): `@zenwave360/dsl` latest `1.10.0`,
 - [x] **008/1.1** Who owns the VS Code Marketplace publisher account, and the Open VSX namespace — the requirement cannot be met without both **Closed 2026-12-15:** the publisher is `ZenWave360` on both, created and owned by the owner (D1, [owner decisions 2026-11-12](owner-decisions-2026-11-12.md)).
 - [x] **008/1.2** Tokens held as repository secrets, with a note of who can rotate them **Closed 2026-12-15:** only the owner creates, rotates and uploads publisher tokens; trusted publishing replaces them where available (D2, D23).
 
+- [ ] <a id="pub-1"></a>**PUB/1** After dsl-kotlin 1.14.0 is published: use it everywhere and run every pipeline of Arcadia (owner, 2026-12-27). Blocked by: the release of dsl-kotlin 1.14.0, which the owner supervises.
+  - **Why:** the validation of `arcadia-editions-modulith-api` is red since the ZFL is there ([run](https://github.com/arcadia-editions/arcadia-editions-modulith-api/actions/runs/52146288978)). It uses the last release, 1.12.0, which does not know the syntax of the flow. *Tried on 2026-12-27* with the `DslTool` of the pipelines and the 14 ZDLs and ZFLs of the `main` branches: with 1.12.0 only the two ZFLs fail, those of the modulith and of `orders-domain`; with the local 1.14.0-SNAPSHOT all pass.
+  - [ ] Raise dsl-kotlin where it has a fixed version: zenwave-sdk (`dsl-jvm.version`, now `1.14.0-SNAPSHOT`, and release 2.12.0), zenwave-architecture, zenwave-lsp, zenwave-platform-vscode and the website.
+  - [ ] `api-product-workflows` needs no change: `DslTool.java` asks for `RELEASE`. Check that the run took 1.14.0 and not a cached 1.12.0.
+  - [ ] Run by hand *API-first artifact validation* on `main` in the seven `-api` repositories. Done when the seven are green.
+  - [ ] After zenwave-sdk 2.12.0, because it uses the published SDK: *update-catalog* of `arcadia-event-catalog`, and then its pages. Blocked by: the version of the ZFL. The manifest says `0.0.0` for the two flows and the tag `release/zfl/v0.0.0` does not exist, neither in `orders-domain` nor in `arcadia-editions-modulith-api`. The owner chooses: create it, or release the flows with a version.
+  - `orders-domain`, `catalog-domain` and `fulfillment-domain` have no pipelines, so nothing validates the flow of `orders-domain`. Proposed: the same validation as the `-api`.
+  - **Not included**, they publish or change servers: *artifact-release* and *provision-kafka*. Only with the owner's yes for each one.
+
 ## Decisions to confirm
 
 Agents took these to keep work moving. The code follows them; confirm or change them.
@@ -280,7 +289,7 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
     - **`zenwave-scripts.zw` stays with the package:** `pom.xml` needs the version anyway, so an address there would not remove it from any place.
     - [x] zenwave-sdd, what holds with either answer: the gate checks that the version is the same everywhere it is written, and its commands tag every repository with models and push the tags.
     - [ ] zenwave-sdd, after the decision: the gate prints the addresses to change.
-    - [ ] Arcadia: `orders-domain`, `catalog-domain` and `fulfillment-domain` have no remote branch and no tags (2026-12-27), so no address of theirs works yet. The owner says when they are pushed.
+    - [x] Arcadia: `orders-domain`, `catalog-domain` and `fulfillment-domain` are pushed (2026-12-27), and a file of each is read by its address at `main`. They have the tag `spec/2026-12`, not a `baseline/…`: with the decision, choose one name.
   - **Done in Arcadia, 2026-12-27:** the specs by domain ([PS-R1](../flows/project-spec.md#ps-r1)) in `orders-domain`, `catalog-domain`, `fulfillment-domain` and `arcadia-editions-modulith-api`, and the table of [PS-R8](../flows/project-spec.md#ps-r8) in the eight implementations.
   - **To decide in Arcadia before adapting the Kotlin code:** the flow of the modulith is the stable one, and the ZDLs of `feature/command-outcomes` follow the experimental one. With the ZDLs of `main` the linter gives the flow no errors and 43 warnings, some of them `stuck`; with those of the branch, 6 (2026-12-27).
 
