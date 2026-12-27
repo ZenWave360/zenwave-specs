@@ -240,7 +240,7 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 
 **Goes before the flow explorer** (owner, 2026-12-25): seeing the wireframes of Pista Aberta and moving through them, with zoom, is worth more now than any new work on the model checker. A throwaway prototype comes first, `zenwave-platform-vscode/tmp/grok-work-rescue/navigation-map-spike`, to decide on something seen. [Brief](navigation-map-brief.md): what exists, what of the original text does not apply, and the questions. Derived from the event models and the ZDLs, so it comes after [Event Modeling](#event-modeling-agreed-2026-12-25) reaches VS Code. No new syntax without the owner's approval.
 
-Rules: [navigation map](../flows/navigation-map.md) NAV-R1 to NAV-R17, proposed.
+Rules: [navigation map](../flows/navigation-map.md) NAV-R1 to NAV-R19, proposed.
 
 Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista Aberta, the first real user.
 
@@ -257,7 +257,40 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
 - [ ] **NAV/12** Template sets: two services with `@ui` for one aggregate. `springmvc`, and by its file names `springmvc-jte`, name the files by the aggregate, so the second service gets no controller, only a WARN. In Pista Aberta it is the staff desk (`StaffDeskService`, after `MyBookingsService`, both for `Booking`), so its `@ui` changes nothing in the generated code. Found 2026-12-26 while generating a corrected ZDL. To design: names by service when there are several.
 - [ ] **NAV/13** What the trial of the skill of NAV/11 missed in the linter, to choose from: an enum without values; an aggregate with states and no command that creates it; two ZDLs that need each other; a command with nobody who calls it; a query whose input no screen shows; what is in the ZDL and in no event model, also without `@ui`.
 - [x] **NAV/14** (done on `feature/navigation-map`, not merged: dsl-kotlin `0606524`, vistas `81ffb26`) An event model without events, in the lane of its aggregate (owner, 2026-12-27): [EM-R20](../flows/event-modeling.md#em-r20), [EM-R21](../flows/event-modeling.md#em-r21), [NAV-R18](../flows/navigation-map.md#nav-r18). dsl-kotlin, then the page in vistas; zenwave-lsp, zenwave-sdk and VS Code only take the new library.
+- [ ] **NAV/16** (owner, 2026-12-27) The page: cards of one size with a large title and the archetype of the screen ([NAV-R10](../flows/navigation-map.md#nav-r10)), and the wireframe in an overlay that is walked inside ([NAV-R19](../flows/navigation-map.md#nav-r19), [NAV-R12](../flows/navigation-map.md#nav-r12)). vistas, then the smokes of VS Code that look at the page. No change in dsl-kotlin or in the protocol.
 - [ ] **NAV/5** Only after NAV/4: the paths clicked as seeds of the verification contract, in zenwave-sdd.
+
+## Which files are of the system, idea of 2026-12-27
+
+<a id="system-files"></a>
+
+**Pending of the owner's decision, both what to do and when.** From two questions of the owner: how a project that is spread over repositories, such as Arcadia Editions, knows which event models, ZDLs and ZFLs it has; and whether the `systems` block of a ZFL can be only names and ZDLs. They are one subject: who says which ZDL a name is.
+
+- [ ] **SYS/1** The files of the system come from the manifest when there is one.
+  - **Today:** an event model finds its ZDLs among all the files in the folders open in the editor, by the end of their `id` ([EM-R6](../flows/event-modeling.md#em-r6)); the linter, among those in `zdlFiles`. A ZFL names each one with `@zdl`. `zenwave-architecture.yml` is not read for any of this. The map is of one folder ([NAV-R1](../flows/navigation-map.md#nav-r1)).
+  - **What fails, seen in Arcadia:** open only the repository of the architecture and there are no ZDLs. Open the folder with all the repositories and each module is there two or three times with the same `id`: the one of the microservice, the one of the modulith and the one of an experiment. The nearest path wins, or it is ambiguous, and nobody sees which was taken.
+  - **The manifest helps but is not enough.** It lists the 12 ZDLs of Arcadia with their repository and version, so it leaves out the experiment and it can bring what is not on disk. But they are 6 modules twice, microservices and modulith. Someone has to say which of the two is the system here and now.
+  - **Proposed order:** 1) what the file itself names (`@zdl`); 2) the artifacts of the manifest of the workspace; 3) without a manifest, the open folders, as today, which is enough for a project such as Pista Aberta. In all cases the editor and the linter show the list: which event models, ZDLs and ZFLs, from where, and which copies were left out.
+  - **To decide:** where the choice between microservices and modulith is written (in the manifest, or a setting of each person); whether event models are a new type of artifact of the manifest; whether a map can take the event models of several repositories; whether the linter takes the manifest as a parameter instead of folders.
+- [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:
+
+  ```zfl
+  systems {
+      @zdl("../modulith-api/orders-checkout-domain-model.zdl")
+      OrdersCheckout
+      @zdl("../modulith-api/catalog-inventory-domain-model.zdl")
+      CatalogInventory
+  }
+  ```
+
+  - **Why it can be done:** the lists repeat what is written elsewhere. Each policy says its owner, `service OrdersCheckout.OrdersCheckoutService`, and a qualified `call` too ([ZFL-X8](../dsl-kotlin/zfl-language.md#zfl-x8)). The semantic model reads from the block only the names of systems and services, not the commands. A flow without ZDLs is still drawn. *Tried on 2026-12-27:* the committed flow of Arcadia, with its five systems emptied to `{ }`, gives in the linter the same findings as the whole one, only on other lines.
+  - **What is gained:** less text; no list to synchronise nor to be out of date; *Add missing* and *Full* ([MA-R5](../zenwave-platform-vscode/model-actions.md#ma-r5)), `organizeZflServices` and its organiser are not needed for that any more, at most to add a system that is used and not declared; a command can be renamed, which the editor of diagrams refuses today when a list has it.
+  - **What is lost, or has to come from the ZDL:** the comments and the aggregates (`for (StockReservation)`) of a service in the block; a command that is listed and that no policy uses; Ctrl+click when the ZDL cannot be found, which today falls back to the list ([NAV-R7](../zenwave-lsp/navigation-spec.md#nav-r7)) and would go to the system.
+  - **What could be ambiguous:** nothing while the policy has its `service`. If one day it is left out as well, two ZDLs with a command of the same name need `System.command`. That would be another step, not this one.
+  - **A first step without touching the language:** the editor stops writing the lists, and a block with empty braces is the recommended one. Not tried yet: the diagrams, the pages of the documentation and Ctrl+click with empty braces.
+  - **Who changes:** dsl-kotlin (grammar, organiser, editor, formatter), the pages of the documentation that show the services of a system, zenwave-lsp (navigation, hierarchy, `organizeZflServices`), zenwave-architecture (the services of a system in the graph), VS Code (the two actions over the block), IntelliJ only if there is another release, and then the skills, the website and the flow of Arcadia.
+  - **The old form** is read for a time, with its lists ignored and a hint that offers to remove them, so no file breaks.
+  - **With SYS/1:** if the manifest gives each module a name, `@zdl` could be left out too, and the block would be needed only to choose or to rename. So SYS/1 is decided first.
 
 ## Command outcomes, agreed 2026-12-11
 

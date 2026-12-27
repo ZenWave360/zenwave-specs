@@ -147,14 +147,43 @@ The map follows the event model, but the pages are generated from the ZDL, so th
 ## The page
 
 <a id="nav-r10"></a>
-### NAV-R10 (proposed). All the screens at once, and one at a time
+### NAV-R10 (proposed). The map: all the screens at once, in cards of one size
 
-- One band for each actor. A screen is a card with its views, and beside it one card with the form of each action. What no journey uses goes apart, at the end.
-- The wheel zooms at the pointer, dragging moves, and *See all* returns to the whole. Clicking a card goes to it.
-- The buttons of a card walk through: an action to its form, a result to its screen, *Cancel* back. *Back* and the breadcrumbs go over what was walked. A result that leads nowhere is drawn disabled, and says so.
-- The arrows of errors are drawn on request, and always for the card in view.
-- **Where does this come from?** The card in view has small icon buttons, one for the ZDL and one for the event model, on its heading, on each view and on the form of an action. Each opens its line. With several places in the event models, it offers them. A button without a place is not drawn (owner, 2026-12-26).
+Redesigned by the owner on 2026-12-27: the map is to find one's way, and a screen is read apart ([NAV-R19](#nav-r19)).
+
+- One band for each actor. A screen is a card, and beside it one card for the form of each action. What no journey uses goes apart, at the end.
+- **Every card has the same width and height**, whatever is in it. It has, from top to bottom: a large title, readable with the whole map in view; the drawing of its archetype; and small buttons to where one can go from it. When the buttons do not fit, the last one says how many more there are and opens the card. A title that does not fit is cut after its last line, and is whole in the tooltip and for a screen reader.
+- **The archetype says what kind of screen it is, not what it has.** It is the same drawing for all the cards of a kind, without names of fields:
+
+| Archetype | When | Drawing |
+| --- | --- | --- |
+| list | one view, a list | a heading and rows |
+| detail | one view, not a list | labels with their values |
+| several | more than one view | one small block for each, list or detail, up to four |
+| form | an action | boxes to fill in and a button |
+| confirmation | an action that asks for nothing, or for one datum that was shown before | a short question and two buttons |
+| service | what no journey uses | a stack of operations |
+| not known | nothing says what it shows or asks for | an empty frame with a dashed border |
+
+- The archetype comes only from what the graph has (the views and their `kind`, the action and its input). It is a drawing and not a fact of the graph, so the page chooses it.
+- The word of the archetype is on the card too: a drawing alone is not read by everyone.
+- **Clicking a card opens it** in the overlay, and a button of a card opens the screen it leads to. The map does not move.
+- The wheel zooms at the pointer, dragging moves, and *See all* returns to the whole. Dragging from a card moves the map and opens nothing.
+- The arrows of errors are drawn on request, and always for the card that is marked.
 - Everything can be done with the keyboard, and the colours are those of the theme of the editor.
+
+<a id="nav-r19"></a>
+### NAV-R19 (proposed). A screen opens over the map, and is walked there
+
+Owner, 2026-12-27.
+
+- The overlay has the wireframe ([NAV-R11](#nav-r11)) of one card, at its normal size, with scroll when it is long. The map stays behind, dimmed, with its place and its zoom.
+- **Its buttons walk inside it:** an action to its form, a result to its screen, *Cancel* back. *Example:* *See my bookings* shows *My Bookings* in the same overlay. A result that leads nowhere is drawn disabled, and says so.
+- *Back* and the breadcrumbs, over the wireframe, go over what was walked since it was opened. *Back* on the first card closes it.
+- It closes with the X of its corner, with a click outside it and with Escape. A drag that starts inside and ends outside does not close it.
+- **On closing, the map is as it was**, with the last screen marked. Only when that card is out of sight the map moves to show it, with the same zoom. Opening it again starts another walk.
+- **Where does this come from?** The small icon buttons, one for the ZDL and one for the event model, are in the overlay: on its heading, on each view and on the form of an action. Each opens its line. With several places in the event models, it offers them. A button without a place is not drawn (owner, 2026-12-26).
+- It is a modal dialog for the keyboard and for a screen reader: the focus goes in, stays in, and returns to the marked card.
 
 <a id="nav-r11"></a>
 ### NAV-R11 (proposed). A wireframe says what is there, not how it looks
@@ -164,7 +193,7 @@ A list is a table with a few of its columns and grey bars; a detail is its field
 <a id="nav-r12"></a>
 ### NAV-R12 (proposed). The page asks and the host answers
 
-As the page of the dossier ([DOS-R25](dossier.md#dos-r25)), with the same envelope: protocol `zenwave.navigation.webview`, version 1. A new `state` keeps the place and the zoom when the card in view still exists; if it does not, the page goes to the previous one walked. `focus` acts when it changes, and `null` clears it, so the same card can be asked for again.
+As the page of the dossier ([DOS-R25](dossier.md#dos-r25)), with the same envelope: protocol `zenwave.navigation.webview`, version 1. A new `state` keeps the place and the zoom, and the overlay open when its card still exists; if it does not, the overlay goes to the previous one walked, and closes when none is left. `focus` marks a card and brings it into sight with the overlay closed, and shows it in the overlay when it is open. It acts when it changes, and `null` clears it, so the same card can be asked for again.
 
 | Direction | Messages |
 | --- | --- |
