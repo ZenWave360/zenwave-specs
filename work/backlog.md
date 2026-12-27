@@ -264,29 +264,18 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
 
 <a id="system-files"></a>
 
-**Pending of the owner's decision, both what to do and when.** From two questions of the owner: how a project that is spread over repositories, such as Arcadia Editions, knows which event models, ZDLs and ZFLs it has; and whether the `systems` block of a ZFL can be only names and ZDLs. They are one subject: who says which ZDL a name is.
+**SYS/1 is designed and waits for the owner's yes to its rules; SYS/2 is pending of the decision.** From two questions of the owner: how a project that is spread over repositories, such as Arcadia Editions, knows which event models, ZDLs and ZFLs it has; and whether the `systems` block of a ZFL can be only names and ZDLs. They are one subject: who says which ZDL a name is.
 
-- [ ] **SYS/1** Open the repository of an implementation (`…-service-…`) and have its whole spec, with as little new text as possible. [Brief](project-files-brief.md) to explore it in a session of its own.
-  - **Today:** an event model finds its ZDLs among all the files in the folders open in the editor, by the end of their `id` ([EM-R6](../flows/event-modeling.md#em-r6)); the linter, among those in `zdlFiles`. A ZFL names each one with `@zdl`. `zenwave-architecture.yml` is not read for any of this. The map is of one folder ([NAV-R1](../flows/navigation-map.md#nav-r1)).
-  - **What fails, seen in Arcadia:** open only the repository of the architecture and there are no ZDLs. Open the folder with all the repositories and each module is there two or three times with the same `id`: the one of the microservice, the one of the modulith and the one of an experiment. The nearest path wins, or it is ambiguous, and nobody sees which was taken.
-  - **The manifest is global, not of an implementation** (owner, 2026-12-27): Arcadia's lists its 6 modules twice, microservices and modulith, and that is right. So it cannot say which ones are of the repository that is open, and the choice is not written in it.
-  - **`zenwave-scripts.zw` is not enough:** it says the ZDLs that the code is generated from, and their version, but neither the ZFLs nor the event models (owner, 2026-12-27).
-  - **`docs/zenwave-sdd-overlay.md` already says all of it**, in its table *Where things are*. The eight services of Arcadia and Pista Aberta have one: flows, ZDLs, contracts and, in Pista Aberta, event models, with paths to the repositories next door. But it is a table for people and agents, with notes among the paths, and no tool reads it.
-  - **Proposed:** those paths, and only those, as YAML at the top of the same file, which the editor, the linter and the skills read. It is a small manifest of the project, and it does not repeat the global one: the global one says *what exists*, with domains, services and versions; this one says *what is used here*. The rows of the table that say the same are removed, so it is written once.
-
-    ```yaml
-    ---
-    models:
-      zdl: ../arcadia-editions-modulith-api/*-domain-model.zdl
-      zfl: ../arcadia-editions-architecture/business-flows/place-order-flow.zfl
-      eventModels: docs/eventmodeling/*.md
-    ---
-    ```
-
-  - The ZDLs of the other systems are not listed: they come from the `@zdl` of the flows, only to read. A path whose repository is not cloned is looked for in the global manifest, by repository and path, and read from git. Without this file, the open folders, as today.
-  - The editor and the linter show the list: which event models, ZDLs and ZFLs, and from where.
-  - **To decide:** the top of the overlay, or a file of its own that the overlay points to. In favour of the overlay: it exists in the nine repositories and there is one file less. Against: the editor would read a file named after the skills, which someone without them does not have.
-  - **To decide:** whether to warn when the ZDL next door is not the version that the code was generated from (the modulith imports 0.10.3 and the manifest says 0.11.0).
+- [ ] **SYS/1** Open the repository of an implementation and have its whole spec: [the spec of a project](../flows/project-spec.md), rules *proposed* from the owner's answers of 2026-12-27. The background is in the [brief](project-files-brief.md). In this order; each one is published before the next needs it:
+  - [ ] **SYS/1.1** dsl-kotlin: read the `spec` block of an overlay into entries and errors with their line ([PS-R2](../flows/project-spec.md#ps-r2), [PS-R3](../flows/project-spec.md#ps-r3)), with no access to files. Done when an overlay with a folder and an address, one without `from`, one with `*` and an address and one with an unknown key have tests, JVM and JS. Blocked by: the owner's yes to the rules.
+  - [ ] **SYS/1.2** dsl-kotlin: the files of the block go before those of the `@zdl` when both have the same `id` ([PS-R5](../flows/project-spec.md#ps-r5)). Done when a test with the microservice and the modulith copy of `orders:checkout` takes the one of the block. Blocked by: SYS/1.1.
+  - [ ] **SYS/1.3** zenwave-lsp: find each file by its places, disk or address, and use only them for event models, maps and flows ([PS-R3](../flows/project-spec.md#ps-r3) to [PS-R6](../flows/project-spec.md#ps-r6)); a request that gives the list with its places; a change of the overlay is taken up without a restart. Done when, with only the service open, an event model of the repository next door has no `em.module-missing`, and the same without that repository. Blocked by: SYS/1.2, PS-Q4 for private repositories.
+  - [ ] **SYS/1.4** zenwave-sdk: `Lint` takes the overlay, checks every file of the block and names in the report the ones it used ([PS-R7](../flows/project-spec.md#ps-r7)). `zdlFiles` and `zflFiles` stay, and win when they are given. Blocked by: SYS/1.2.
+  - [ ] **SYS/1.5** VS Code: the list of the files of the project by kind, with their place; the ones of an address open read-only ([PS-R7](../flows/project-spec.md#ps-r7)). With packaged smokes, desktop and web. Blocked by: SYS/1.3.
+  - [ ] **SYS/1.6** zenwave-sdd: the block in the template of the overlay, without the rows of the table that repeat it; `lint-zdl.sh` and the skills that read those rows use it; the table of [PS-R8](../flows/project-spec.md#ps-r8) in the README when a version is finished. Blocked by: SYS/1.4.
+  - [ ] **SYS/1.7** The block in the overlays of `arcadia-editions-modulith-service-kotlin`, the one implementation of Arcadia that is adapted to the new specs (owner, 2026-12-27), and of Pista Aberta. The other seven of Arcadia stay at their tag. Blocked by: SYS/1.6.
+  - **Done in Arcadia, 2026-12-27:** the specs by domain ([PS-R1](../flows/project-spec.md#ps-r1)) in `orders-domain`, `catalog-domain`, `fulfillment-domain` and `arcadia-editions-modulith-api`, and the table of [PS-R8](../flows/project-spec.md#ps-r8) in the eight implementations.
+  - **To decide in Arcadia before adapting the Kotlin code:** the flow of the modulith is the stable one, and the ZDLs of `feature/command-outcomes` follow the experimental one. With the ZDLs of `main` the linter gives the flow no errors and 43 warnings, some of them `stuck`; with those of the branch, 6 (2026-12-27).
 
 - [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:
 

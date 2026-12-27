@@ -2,6 +2,8 @@
 
 Written 2026-12-27 for a session that did not see the conversation behind it. It is to explore and design with the owner, not to implement. Task: [SYS/1](backlog.md#system-files).
 
+**Answered 2026-12-27:** the rules are in [the spec of a project](../flows/project-spec.md), and what is left of the questions at its end. Three things of this brief were not so: the event models of Arcadia are not in `arcadia-editions` but in `arcadia-monolith`; the `@zdl` of the flow were those of the modulith, also for the microservices; and in Arcadia the flow is no longer in the repository of the architecture.
+
 ## The question
 
 The owner opens the repository of an implementation, such as `arcadia-editions-modulith-service-java`, whose models are in other repositories. From there the editor, the linter and the agents should reach its whole spec: event models, ZDLs, ZFLs and API contracts. How do they know which ones?

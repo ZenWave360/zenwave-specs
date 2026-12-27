@@ -1,0 +1,99 @@
+# The spec of a project
+
+<a id="project-spec"></a>
+
+**Status:** rules *proposed*, from the owner's answers of 2026-12-27. Nothing is built. Work: [SYS/1](../work/backlog.md#system-files).
+
+## What it is
+
+Open the repository of an implementation, and the editor, the linter and the agents reach its whole spec: use cases, event models, ZDLs, ZFLs and API contracts, also when they are in other repositories.
+
+The global manifest, `zenwave-architecture.yml`, says what exists. It is not of one implementation, so it does not say what the open one uses. The project says it, in a block at the top of its overlay.
+
+## Who owns what
+
+| Repository | Owns |
+| --- | --- |
+| dsl-kotlin | reading the block and its errors; choosing among the files it gives |
+| zenwave-lsp | finding each file, on disk or by its address, and telling the client which ones it used |
+| zenwave-sdk | the same for the `Lint` plugin |
+| VS Code | showing the list, and opening what is remote |
+| zenwave-sdd | the template of the overlay, and the skills that read it |
+
+## Where each document lives
+
+<a id="ps-r1"></a>
+### PS-R1 (proposed). A use case, an event model or a ZFL belongs to the domain that runs its first command
+
+It is a convention for projects spread over repositories; no tool checks it. The queries that come before do not count. The domain has one repository for these files, made when there is something to keep, and the ZDLs and API contracts stay with their service. A repository of architecture keeps only what is of no domain: the manifest, the global decisions and the conventions.
+
+*Example:* a customer looks at the catalog and orders. The first command is `startOrderCheckout`, so the event model is in `orders-domain`.
+
+A system with all its domains in one repository, such as a modulith, keeps its own copy beside its ZDLs. Two systems with the same process have two ZFLs, each with the `@zdl` of its own.
+
+## The block
+
+<a id="ps-r2"></a>
+### PS-R2 (proposed). The overlay starts with what the project uses
+
+It is the front matter of `docs/zenwave-sdd-overlay.md`, under `spec`. Each entry is a place, `from`, and its files by kind: `useCases`, `eventModels`, `zdl`, `zfl`, `openapi`, `asyncapi`. A kind has one path or a list. An unknown key is an error at its line.
+
+```yaml
+---
+spec:
+  - from: ["../arcadia-editions-modulith-api", "https://raw.githubusercontent.com/arcadia-editions/arcadia-editions-modulith-api/main"]
+    zfl: business-flows/place-order-flow.zfl
+    eventModels: [eventmodeling/customer-order.md, eventmodeling/warehouse-shipment.md]
+    zdl: [orders-checkout-domain-model.zdl, catalog-inventory-domain-model.zdl]
+    openapi: orders-checkout-openapi.yml
+---
+```
+
+Without `from`, the paths are of the repository itself. *Example:* Pista Aberta, a project of its own with everything inside, has `zdl: docs/models/*.zdl`, `zfl: docs/business-flows/*.zfl` and `eventModels: docs/eventmodeling/*.md`.
+
+The table of the overlay keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
+
+<a id="ps-r3"></a>
+### PS-R3 (proposed). The places of `from` are tried in order, for each file, and the first that has it wins
+
+As the locations of `@zdl` are ([NAV-R9](../zenwave-lsp/navigation-spec.md#nav-r9)). A place is a folder, relative to the root of the repository, or an address. With the repository next door cloned, its files are used, with their uncommitted changes; without it, or on the web, the ones of the address. A file that no place has is an error on its line that names the places tried.
+
+An entry with an address takes no `*`, because an address does not list a folder: it is an error, so that the spec is the same in both places.
+
+<a id="ps-r4"></a>
+### PS-R4 (proposed). The address says the version: `main` for the current spec, a tag for one that stays
+
+The usual one is `main`. An implementation that stays at an old version lists only addresses with its tags, and no folder: the repository next door has the current spec, which is not its own. *Example:* `orders-checkout-service-java` uses `https://raw.githubusercontent.com/arcadia-editions/orders-checkout-api/release/service-all/v0.2.0`.
+
+<a id="ps-r5"></a>
+### PS-R5 (proposed). With the block, only its files count, and the ZDLs that its flows name
+
+An event model or a ZFL of the project is checked against the ZDLs of the block and those of the `@zdl` of its flows. Files of the open folders that are in neither are not offered, so the copies of a module in other repositories are never ambiguous ([EM-R6](event-modeling.md#em-r6)). The ZDLs that come only from a `@zdl` are of other systems. When a ZDL of the block and another have the same `id`, the one of the block wins.
+
+Without the block, the files are those of the open folders, as today.
+
+<a id="ps-r6"></a>
+### PS-R6 (proposed). An event model may be in any format with a reader, and one file is the one that counts
+
+The block does not say the format: the reader is chosen by the content ([EM-R2](event-modeling.md#em-r2)). Mermaid is the default, and Emlang stays only as a reference (owner, 2026-12-27). Copies in another format are not listed. A listed file that no reader recognises, such as evml or TEML, is an error on its line.
+
+<a id="ps-r7"></a>
+### PS-R7 (proposed). The tools say which files they used and from where
+
+The editor has a list of the files of the project by kind, each with its place, and the linter names them in its report. What comes from an address is only to read. Nothing warns that the spec and the code are of different versions: the spec goes ahead of the code on purpose.
+
+## Which code corresponds to which spec
+
+<a id="ps-r8"></a>
+### PS-R8 (proposed). The README of an implementation has a table of its tags and the tags of the specs it was built from
+
+One row for each version of the code: its tag, and those of its models and contracts, of the APIs it consumes, of its flow and of its event models. When the code is adapted to a newer spec, both are tagged and a row is added. It is a convention: no tool reads it.
+
+*Example:* `arcadia-editions-modulith-service-kotlin` at `website-docs/2026-12` was built from `arcadia-editions-modulith-api` at `release/service-all/v0.10.3` and the flow at `baseline/place-order-flow-5`, with no event models.
+
+## Open questions
+
+- **PS-Q1.** Are the use cases and event models types of artifact in the global manifest, and published in `service-all` as the ZDLs are? The model of the manifest takes any type; its schema was not checked.
+- **PS-Q2.** Are the contracts of the services that a project consumes listed in the block, or do they come from the `apis` of its ZDL?
+- **PS-Q3.** Can the files of a folder next door be edited from here? Nothing forbids it today, and they are other repositories, with their own commits.
+- **PS-Q4.** How does the server get a private address? For the manifest, the client hands over the credentials ([0008](../decisions/0008-credentials-are-handed-over-per-request.md)); not checked for these files.
