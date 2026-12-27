@@ -2,7 +2,7 @@
 
 Task [FV/7](backlog.md): run the walk ([FV-R4](../dsl-kotlin/state-machines.md#fv-r4), with timers per [FV-R5](../dsl-kotlin/state-machines.md#fv-r5)) on `place-order-flow.experimental.zfl` against the modulith ZDLs, and record what it finds without fixing the ZDLs.
 
-**Run:** dsl-kotlin `feature/fx7-acceptance` 7921fdd, merged into develop as 2d90aaf on 2026-11-28, with `rowChaining=steps` and FX-S5 `rowThenName`. The input was the flow rewritten on 2026-11-28 and today's modulith ZDLs. The run is in `ArcadiaAcceptanceTest`. The full triage, explorer included, is in `grok-work/dsl-fx7/build-reports/fx7-triage.md`.
+**Run:** dsl-kotlin `feature/fx7-acceptance` 7921fdd, merged into develop as 2d90aaf on 2026-11-28, with `rowChaining=steps` and FX-S5 `rowThenName`. The input was the flow rewritten on 2026-11-28 and today's modulith ZDLs. The run is in `ArcadiaAcceptanceTest`. The full triage, explorer included, is in `zenwave-platform-vscode/tmp/grok-work-rescue/fx7-build-reports/fx7-triage.md`.
 
 **Result:** 110 variants and 746 findings. The same finding repeats across variants, so the counts below are variants.
 
