@@ -286,7 +286,7 @@ Flow editor, has no such button. The owner asked for it on 2026-11-03, for ZDL p
 
 
 <a id="mp-r27"></a>
-**MP-R27 (proposed). The "to the side" entries name what they open.** In the ZenWave title-bar menu, the entry that opens the preview beside the text names the view: *Open Sequence Diagrams to the Side* for a `.zfl`, *Open Model Docs to the Side* for a `.zdl`, and *Open Scripts Docs to the Side* for a `.zw`. Each opens the same preview as its plain entry ([MP-R1](#mp-r1)), in the adjacent group. *Open Preview to the Side* stays in the palette and on `Ctrl+K V`. The owner asked for it on 2026-11-04.
+**MP-R27 (proposed). The "to the side" entries name what they open.** In the ZenWave title-bar menu, the entry that opens the preview beside the text names the view: *Open Sequence Diagrams to the Side* for a `.zfl`, *Open Model Docs to the Side* and *Open ZDL Diagrams to the Side* for a `.zdl` (the second since 2026-12-27, only when the server offers ZDL Diagrams), and *Open Scripts Docs to the Side* for a `.zw`. Each opens the same preview as its plain entry ([MP-R1](#mp-r1)), in the adjacent group. *Open Preview to the Side* stays in the palette and on `Ctrl+K V`. The owner asked for it on 2026-11-04.
 
 <a id="mp-r28"></a>
 **MP-R28 (proposed). Tables in a Markdown page use the full width.** In Model Docs and Scripts Docs every table is `width: 100%`, whatever its content, so the field tables of one page line up. The owner asked for it on 2026-11-04.
