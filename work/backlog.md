@@ -270,11 +270,24 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
   - **Today:** an event model finds its ZDLs among all the files in the folders open in the editor, by the end of their `id` ([EM-R6](../flows/event-modeling.md#em-r6)); the linter, among those in `zdlFiles`. A ZFL names each one with `@zdl`. `zenwave-architecture.yml` is not read for any of this. The map is of one folder ([NAV-R1](../flows/navigation-map.md#nav-r1)).
   - **What fails, seen in Arcadia:** open only the repository of the architecture and there are no ZDLs. Open the folder with all the repositories and each module is there two or three times with the same `id`: the one of the microservice, the one of the modulith and the one of an experiment. The nearest path wins, or it is ambiguous, and nobody sees which was taken.
   - **The manifest is global, not of an implementation** (owner, 2026-12-27): Arcadia's lists its 6 modules twice, microservices and modulith, and that is right. So it cannot say which ones are of the repository that is open, and the choice is not written in it.
-  - **The repository already says it, in `zenwave-scripts.zw`.** The eight services of Arcadia have one, with the published models that they use, `@import("com.arcadiaeditions.modulith.application.arcadia-editions-modulith:service-all:0.10.3")`, and each `zdlFile "classpath:/…/orders-checkout-domain-model.zdl"`: which ZDLs, whose and in which version. The code is generated from there, so it is not a second list to maintain.
-  - **Proposed:** 1) *which ones:* the `zdlFile` of the `zenwave-scripts.zw` of the repository; without that file, the ZDLs in the folder, as today, which is enough for Pista Aberta. 2) *where they are:* the global manifest, when the workspace has one, turns the service into a repository next to this one, or into its address in git; without it, the JAR in the local Maven repository. 3) *what is around:* from the manifest, the ZFLs with a `@zdl` to one of those ZDLs, and from there the ZDLs of the other systems, only to read. The event models, the ones beside the ZDLs.
-  - The editor and the linter show the list: which event models, ZDLs and ZFLs, in which version and from where.
-  - **To decide:** when the repository next door has a newer version than the one imported (the modulith imports 0.10.3 and the manifest says 0.11.0), which one is shown: proposed, the one next door, saying so. Whether the event models are published with the ZDLs, in `service-all`, and are a type of artifact of the manifest.
-  - **Not known yet:** whether the server on the web can do it, as it has no Maven repository; it would need the manifest.
+  - **`zenwave-scripts.zw` is not enough:** it says the ZDLs that the code is generated from, and their version, but neither the ZFLs nor the event models (owner, 2026-12-27).
+  - **`docs/zenwave-sdd-overlay.md` already says all of it**, in its table *Where things are*. The eight services of Arcadia and Pista Aberta have one: flows, ZDLs, contracts and, in Pista Aberta, event models, with paths to the repositories next door. But it is a table for people and agents, with notes among the paths, and no tool reads it.
+  - **Proposed:** those paths, and only those, as YAML at the top of the same file, which the editor, the linter and the skills read. It is a small manifest of the project, and it does not repeat the global one: the global one says *what exists*, with domains, services and versions; this one says *what is used here*. The rows of the table that say the same are removed, so it is written once.
+
+    ```yaml
+    ---
+    models:
+      zdl: ../arcadia-editions-modulith-api/*-domain-model.zdl
+      zfl: ../arcadia-editions-architecture/business-flows/place-order-flow.zfl
+      eventModels: docs/eventmodeling/*.md
+    ---
+    ```
+
+  - The ZDLs of the other systems are not listed: they come from the `@zdl` of the flows, only to read. A path whose repository is not cloned is looked for in the global manifest, by repository and path, and read from git. Without this file, the open folders, as today.
+  - The editor and the linter show the list: which event models, ZDLs and ZFLs, and from where.
+  - **To decide:** the top of the overlay, or a file of its own that the overlay points to. In favour of the overlay: it exists in the nine repositories and there is one file less. Against: the editor would read a file named after the skills, which someone without them does not have.
+  - **To decide:** whether to warn when the ZDL next door is not the version that the code was generated from (the modulith imports 0.10.3 and the manifest says 0.11.0).
+
 - [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:
 
   ```zfl
@@ -293,7 +306,7 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
   - **A first step without touching the language:** the editor stops writing the lists, and a block with empty braces is the recommended one. Not tried yet: the diagrams, the pages of the documentation and Ctrl+click with empty braces.
   - **Who changes:** dsl-kotlin (grammar, organiser, editor, formatter), the pages of the documentation that show the services of a system, zenwave-lsp (navigation, hierarchy, `organizeZflServices`), zenwave-architecture (the services of a system in the graph), VS Code (the two actions over the block), IntelliJ only if there is another release, and then the skills, the website and the flow of Arcadia.
   - **The old form** is read for a time, with its lists ignored and a hint that offers to remove them, so no file breaks.
-  - **With SYS/1:** independent. The flow is in the repository of the architecture, which is of no implementation, so its `@zdl` stays: it is what says which ZDL each name is.
+  - **With SYS/1:** independent. The flow is in the repository of the architecture, which is of no implementation, so its `@zdl` stays: it is what says which ZDL each name is, and what brings the ZDLs of the other systems.
 
 ## Command outcomes, agreed 2026-12-11
 
