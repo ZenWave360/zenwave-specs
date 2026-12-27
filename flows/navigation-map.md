@@ -51,7 +51,7 @@ A **journey** is the task of a heading in Markdown, and a timeline in the other 
 <a id="nav-r4"></a>
 ### NAV-R4 (proposed). Each result leads to a screen
 
-A result is an event of the command in the event model, or an error of its result union in the ZDL.
+A result is an event of the command in the event model, what comes back from it without an event ([NAV-R18](#nav-r18)), or an error of its result union in the ZDL.
 
 - **An event** leads to the screen that shows the views after it: one of the same journey first, then any of the same actor. The views after it are the ones it has a flow to, and the ones written in a row with them. So of two endings drawn one after the other, only those with an arrow to the view lead there. Several events of one command may lead to different screens, and one event leads to one: when two journeys disagree, the first in the order of [NAV-R9](#nav-r9). *Example:* `PaymentCaptured` to the order, `StockUnavailable` to the catalogue.
 - **An error** leads to the page of `@ui(onFailure)`, and without it stays on the form, which is the default of [UN-R4](../roadmap/ui-navigation.md#un-r4). The graph says which of the two it is.
@@ -97,6 +97,17 @@ This does not change `em.input-not-shown`, which lists both. A name is only a cl
 | `nav.not-in-a-journey` | info | commands and queries of a service with `@ui` that no event model uses; one per service, which names them. Not those that run by themselves, by a `@listener`, a `@timer` or a ZFL, nor the details of [NAV-R5](#nav-r5). Only of the modules that the event models use, or whose ZDL is in their folder: the host may offer other systems |
 
 Each has the screen, action or unused service it is about, and its place in a file: file, line, column and end column. The place is in the event model, except the last one, which is in the ZDL. They are shown on the map, not as diagnostics of the editor: they are about the whole folder. What is not known gives no finding, as in [EM-R8](event-modeling.md#em-r8). The findings of the event model itself are not repeated.
+
+<a id="nav-r18"></a>
+### NAV-R18 (proposed). The response of a command, a redirect, and the aggregate
+
+From [EM-R21](event-modeling.md#em-r21) (owner, 2026-12-27).
+
+- A view that comes back from a command is a result of the action, of kind `view`, and leads to a screen as an event does. With an event in between, the result is the event.
+- Each result with a view after it says its `arrival`: `response` when the view is a type that the command returns, `redirect` when it is a query. The button says it: *shows the answer* or *loads its data*. Without a ZDL it is known only for a view right after its command, by its name, and otherwise it is null. A generator can tell "stay and show the answer" from "go to a page that loads".
+- A response without a screen after it stays on the screen of the command. It is no `nav.view-without-screen`.
+- A response is a view of its screen, with the fields of its type, and a list when the command returns an array. When the screen has a query that returns the same type, that one already draws it, and the response is not drawn twice.
+- Each action says its `aggregate`, the one that its command changes, from the ZDL. The card shows it whatever the lane is, module or aggregate. It is null without a ZDL, and when the service has several and the ZDL does not say which.
 
 <a id="nav-r9"></a>
 ### NAV-R9 (proposed). The JSON is the contract, for the page and for agents

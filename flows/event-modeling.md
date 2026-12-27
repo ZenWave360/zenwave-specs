@@ -39,7 +39,7 @@ It holds the concepts of Event Modeling, not those of a format. Sources, read 20
 | event | a fact that happened | whether it comes from outside, when the format says so |
 | view | the information that someone, or an automation, reads | |
 
-Every block has the name as it was written. Commands, events and views have also a **context**, the autonomous part of the system they belong to (a swimlane of events in the original), and any block may have **fields**: name, type, whether it is a list, whether it is optional. Each of these is empty when the text does not say it, and a reader never makes one up.
+Every block has the name as it was written. Commands, events and views have also a **context**, the autonomous part of the system they belong to (a swimlane of events in the original), and any block may have **fields**: name, type, whether it is a list. Each of these is empty when the text does not say it, and a reader never makes one up.
 
 **Flows.** A flow goes from one block to another: that is what makes it an event model and not a list. These are the ones that exist:
 
@@ -48,6 +48,7 @@ flowchart LR
     t[trigger] --> c[command] --> e[event] --> v[view] --> t
     e -. "automation not drawn" .-> c
     e -.-> t
+    c -->|"what it returns, without an event"| v
 ```
 
 Each flow says whether the text **states** it or the reader **infers** it from the order. A stated flow has to be right. An inferred one is a reading of the order, and an event may have two readings ([EM-R8](#em-r8)).
@@ -61,7 +62,7 @@ Everything has its file, line and column in the original text.
 
 | Pattern | Flows |
 | --- | --- |
-| state change | trigger → command → events |
+| state change | trigger → command → events, or a view ([EM-R21](#em-r21)), or both |
 | state view | events → view |
 | automation | event, or a view, → automation → command → events |
 | translation | the same, starting from an event or a system from outside |
@@ -111,6 +112,7 @@ A file with that name whose root has `slices`, `timelines` or `imports` is Emlan
 
 - All the spellings of a kind (`c`, `cmd`, `command`), slices as a list or with `steps`, several documents in a file.
 - `Module/Service.method` for commands and views, `Module/Event` for events. The module is the text before the first `/`. A name without its module is an error, `em.name`.
+- A view right after a command is what comes back from it, as in Mermaid ([EM-R21](#em-r21)).
 - `props` of a command are its input data, and those of a view are what it shows ([EM-R19](#em-r19)). **This is our convention**: Emlang gives `props` no meaning. A value that is not text gives a datum without type.
 - A file where no command, view or event has a module is a sketch, as in [EM-R17](#em-r17). The service may be left out, `Bookings/bookSlot`, by the rule of [EM-R15](#em-r15).
 - Its flows are inferred from the order inside a slice: a trigger goes to the next command; a command to the events after it, up to the next command or trigger; the events before a command, back to the previous command or trigger, to that command, also with a view in between; the events before a view, up to the previous view, to that view; a view to the next trigger of the slice, and a view written between a trigger and its command to that trigger, because it is what the person has on the screen. An event between two commands gets both flows.
@@ -132,6 +134,7 @@ Tried on 2026-12-25 with a throwaway reader: same blocks and flows as the parser
 - **A diagram where no command, view or event has a module is a sketch**, or an example of Mermaid: it is read and not checked against any ZDL. As soon as one of them has its module, the ones without are `em.name`.
 - An event to which no command has an arrow is the warning `em.event-without-command`, because nobody can check who emits it. The usual cause is a second ending, or a second event of another module, without its `->>` to the command. Not for the first frame, nor for `rf`, which say that the event had already happened, nor for an event of `External` or one without its module.
 - A view drawn after a screen, `ui` then `rmo`, is what that screen shows: it goes to the screen, against the arrow. A command drawn from such a view is asked for by that screen.
+- **A view right after a command is what comes back from it**, without `->>` ([EM-R21](#em-r21)). It is the one flow that is read in another way than Mermaid draws it: with the command and the view in one lane, Mermaid draws the arrow from the screen. Writing `->>` makes the drawing right too.
 - The data of a command, inline or in its `data` block, are its input, as `name: Type`. A value that is not the name of a type gives a datum without type.
 - A slice starts at each `ui`, `pcr` and `rf`. The diagram has no slices of its own, and nothing depends on where they are cut but what is seen before ([EM-R9](#em-r9)).
 - `note`, `gwt`, `entity` and titles are read and ignored.
@@ -178,6 +181,43 @@ Hosts do not offer ZDLs or ZFLs in folders that start with `.`, nor in `target`,
 
 ## The checks
 
+<a id="em-r20"></a>
+### EM-R20 (proposed). The lane may be the aggregate
+
+In Event Modeling a lane is a stream or a system, and a stream is usually an aggregate. So what goes before the `.`, or the `/` in Emlang, is a module or an aggregate (owner, 2026-12-27). Each diagram chooses: modules for a process between modules, aggregates for the detail of one.
+
+- A module goes first, by [EM-R6](#em-r6). When no module has the name, it is the aggregate of a service, `service CustomerService for (Customer)`, in the ZDLs of the host. Case, `-`, `_` and spaces do not count.
+- A command or a query of an aggregate is one of a service of that aggregate; in another service of the module it is `em.command-missing` or `em.view-missing`. Its events are those of the module, since a ZDL does not say whose an event is.
+- When several ZDLs have the aggregate, the one that shares the longest path with the event model wins. On a tie it is `em.module-ambiguous`, which gives both, and the module goes before with a `_`: `Shop_Customer`. Mermaid has no lane inside another, and takes no `/`.
+- Without its ZDL, it is `em.module-missing`, as any name.
+
+*Example:* `Customer.changeEmail` and `Shop.changeEmail` are the same command, `changeEmail` of `CustomerService` in the ZDL of the shop.
+
+<a id="em-r21"></a>
+### EM-R21 (proposed). A command may go to a view without an event
+
+ZenWave does not do event sourcing: an event is written when someone cares about it, not because the state needs it (owner, 2026-12-27). A person, a command, what comes back and a screen are a whole model. Nothing asks for an event.
+
+```text
+tf 01 ui  Clerk.CustomerPage
+tf 02 cmd Customer.changeEmail { id: String, email: String }
+tf 03 rmo Customer.CustomerOutput
+tf 04 ui  Clerk.CustomerPage
+```
+
+What comes back is one of two, and its name says which:
+
+| View | What it is | In the page |
+| --- | --- | --- |
+| `Customer.CustomerOutput` | the **response**: a type, the one that the command returns | shows it, without another call |
+| `Customer.getCustomer` | a **redirect**: a query | goes there and loads |
+
+- With a ZDL, a view is a query when the module has a method with that name, and otherwise a type of the ZDL. Without one, a name that starts with a capital letter is a type.
+- A type has to be the one that the command returns, or one of its result union. When it is not, it is the error `em.response-type`, which says what the command returns, or that it returns nothing. Whether it is one or a list is in the ZDL.
+- It is the type of the command before it, also with the events of that command in between. A type that no command goes to is `em.response-type` too: what a screen loads by itself is a query.
+- The views written in a row after a command all come back from it. A view after an event is still what that event changes.
+- The fields that a view writes ([EM-R19](#em-r19)) are compared with the type.
+
 <a id="em-r7"></a>
 ### EM-R7 (proposed). Errors: what contradicts the ZDL
 
@@ -185,11 +225,12 @@ Hosts do not offer ZDLs or ZFLs in folders that start with `.`, nor in `target`,
 | --- | --- |
 | `em.service-missing` | the module has no such service |
 | `em.command-missing` | the service has no such command |
-| `em.view-missing` | the service has no such query |
+| `em.view-missing` | the service has no such query, nor the module such a type ([EM-R21](#em-r21)) |
 | `em.event-missing` | the module has no such event |
 | `em.event-not-emitted` | [EM-R8](#em-r8) |
 | `em.input-unknown` | the command does not take that datum |
 | `em.input-type` | the command takes it with another type |
+| `em.response-type` | [EM-R21](#em-r21) |
 | `em.input-required` | the command declares input data and leaves out a required one |
 
 The input of a command is `id`, when it takes it, and the fields of its input type, those brought by `@copy` included. A ZDL gives no type to `id`, so its type is not checked. A field that is a list is `Type[]`. A command without input data gives none of the last three.
