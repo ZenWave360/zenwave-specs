@@ -196,13 +196,23 @@ In Event Modeling a lane is a stream or a system, and a stream is usually an agg
 <a id="em-r21"></a>
 ### EM-R21 (proposed). A command may go to a view without an event
 
-ZenWave does not do event sourcing: an event is written when someone cares about it, not because the state needs it (owner, 2026-12-27). A person, a command, what comes back and a screen are a whole model. Nothing asks for an event.
+ZenWave does not do event sourcing: an event is written when it is public, that is, when the ZDL publishes it in `withEvents` and anyone may subscribe, even if nobody does today (owner, 2026-12-27). A person, a command, what comes back and a screen are a whole model. Nothing asks for an event.
 
 ```text
 tf 01 ui  Clerk.CustomerPage
 tf 02 cmd Customer.changeEmail { id: String, email: String }
 tf 03 rmo Customer.CustomerOutput
 tf 04 ui  Clerk.CustomerPage
+```
+
+**The order is that of time** (owner, 2026-12-27): `ui`, `cmd`, its `evt`s, `rmo`, `ui`. The events are a branch of the command and nothing comes out of them, so the events and the view both have `->>` to the command. An event of what the system does later, in a `@listener` or a ZFL behind the command, goes at the end. It is a convention and not an error: with the event after the last screen, or without `->>` in the view, it is still valid.
+
+```text
+tf 01 ui  Citizen.MyBookings
+tf 02 cmd Booking.cancelBooking { id: String }
+tf 03 evt Booking.BookingCancelled ->> 02
+tf 04 rmo Booking.listMyBookings ->> 02
+tf 05 ui  Citizen.MyBookings
 ```
 
 What comes back is one of two, and its name says which:

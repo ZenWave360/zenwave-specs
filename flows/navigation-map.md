@@ -103,7 +103,7 @@ Each has the screen, action or unused service it is about, and its place in a fi
 
 From [EM-R21](event-modeling.md#em-r21) (owner, 2026-12-27).
 
-- A view that comes back from a command is a result of the action, of kind `view`, and leads to a screen as an event does. With an event in between, the result is the event.
+- A view that comes back from a command is a result of the action, of kind `view`, and leads to a screen as an event does. When the view comes from an event, the result is the event. When it comes from the command, with its events in between or not ([the order](event-modeling.md#em-r21)), the result is the view, and an event with nothing after it is not a result: it would be a button that goes nowhere.
 - Each result with a view after it says its `arrival`: `response` when the view is a type that the command returns, `redirect` when it is a query. The button says it: *shows the answer* or *loads its data*. Without a ZDL it is known only for a view right after its command, by its name, and otherwise it is null. A generator can tell "stay and show the answer" from "go to a page that loads".
 - A response without a screen after it stays on the screen of the command. It is no `nav.view-without-screen`.
 - A response is a view of its screen, with the fields of its type, and a list when the command returns an array. When the screen has a query that returns the same type, that one already draws it, and the response is not drawn twice.
