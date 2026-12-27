@@ -266,12 +266,15 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
 
 **Pending of the owner's decision, both what to do and when.** From two questions of the owner: how a project that is spread over repositories, such as Arcadia Editions, knows which event models, ZDLs and ZFLs it has; and whether the `systems` block of a ZFL can be only names and ZDLs. They are one subject: who says which ZDL a name is.
 
-- [ ] **SYS/1** The files of the system come from the manifest when there is one.
+- [ ] **SYS/1** Open the repository of an implementation (`…-service-…`) and have its whole spec, without a new manifest.
   - **Today:** an event model finds its ZDLs among all the files in the folders open in the editor, by the end of their `id` ([EM-R6](../flows/event-modeling.md#em-r6)); the linter, among those in `zdlFiles`. A ZFL names each one with `@zdl`. `zenwave-architecture.yml` is not read for any of this. The map is of one folder ([NAV-R1](../flows/navigation-map.md#nav-r1)).
   - **What fails, seen in Arcadia:** open only the repository of the architecture and there are no ZDLs. Open the folder with all the repositories and each module is there two or three times with the same `id`: the one of the microservice, the one of the modulith and the one of an experiment. The nearest path wins, or it is ambiguous, and nobody sees which was taken.
-  - **The manifest helps but is not enough.** It lists the 12 ZDLs of Arcadia with their repository and version, so it leaves out the experiment and it can bring what is not on disk. But they are 6 modules twice, microservices and modulith. Someone has to say which of the two is the system here and now.
-  - **Proposed order:** 1) what the file itself names (`@zdl`); 2) the artifacts of the manifest of the workspace; 3) without a manifest, the open folders, as today, which is enough for a project such as Pista Aberta. In all cases the editor and the linter show the list: which event models, ZDLs and ZFLs, from where, and which copies were left out.
-  - **To decide:** where the choice between microservices and modulith is written (in the manifest, or a setting of each person); whether event models are a new type of artifact of the manifest; whether a map can take the event models of several repositories; whether the linter takes the manifest as a parameter instead of folders.
+  - **The manifest is global, not of an implementation** (owner, 2026-12-27): Arcadia's lists its 6 modules twice, microservices and modulith, and that is right. So it cannot say which ones are of the repository that is open, and the choice is not written in it.
+  - **The repository already says it, in `zenwave-scripts.zw`.** The eight services of Arcadia have one, with the published models that they use, `@import("com.arcadiaeditions.modulith.application.arcadia-editions-modulith:service-all:0.10.3")`, and each `zdlFile "classpath:/…/orders-checkout-domain-model.zdl"`: which ZDLs, whose and in which version. The code is generated from there, so it is not a second list to maintain.
+  - **Proposed:** 1) *which ones:* the `zdlFile` of the `zenwave-scripts.zw` of the repository; without that file, the ZDLs in the folder, as today, which is enough for Pista Aberta. 2) *where they are:* the global manifest, when the workspace has one, turns the service into a repository next to this one, or into its address in git; without it, the JAR in the local Maven repository. 3) *what is around:* from the manifest, the ZFLs with a `@zdl` to one of those ZDLs, and from there the ZDLs of the other systems, only to read. The event models, the ones beside the ZDLs.
+  - The editor and the linter show the list: which event models, ZDLs and ZFLs, in which version and from where.
+  - **To decide:** when the repository next door has a newer version than the one imported (the modulith imports 0.10.3 and the manifest says 0.11.0), which one is shown: proposed, the one next door, saying so. Whether the event models are published with the ZDLs, in `service-all`, and are a type of artifact of the manifest.
+  - **Not known yet:** whether the server on the web can do it, as it has no Maven repository; it would need the manifest.
 - [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:
 
   ```zfl
@@ -290,7 +293,7 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
   - **A first step without touching the language:** the editor stops writing the lists, and a block with empty braces is the recommended one. Not tried yet: the diagrams, the pages of the documentation and Ctrl+click with empty braces.
   - **Who changes:** dsl-kotlin (grammar, organiser, editor, formatter), the pages of the documentation that show the services of a system, zenwave-lsp (navigation, hierarchy, `organizeZflServices`), zenwave-architecture (the services of a system in the graph), VS Code (the two actions over the block), IntelliJ only if there is another release, and then the skills, the website and the flow of Arcadia.
   - **The old form** is read for a time, with its lists ignored and a hint that offers to remove them, so no file breaks.
-  - **With SYS/1:** if the manifest gives each module a name, `@zdl` could be left out too, and the block would be needed only to choose or to rename. So SYS/1 is decided first.
+  - **With SYS/1:** independent. The flow is in the repository of the architecture, which is of no implementation, so its `@zdl` stays: it is what says which ZDL each name is.
 
 ## Command outcomes, agreed 2026-12-11
 
