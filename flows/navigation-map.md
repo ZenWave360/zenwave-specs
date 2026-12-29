@@ -122,7 +122,13 @@ An event model alone gives a map (owner, 2026-12-26): people who come from Event
 - **The ZDL goes first.** When a command or a view is in a ZDL, its fields are those of the ZDL. When it is not, they are the ones that the event model writes ([EM-R19](event-modeling.md#em-r19)), those of all its appearances together. Each action and view says which: `fieldsFrom` is `zdl`, `model` or null.
 - **Fields are optional.** Without them the card is there, and says that its data are not written.
 - [NAV-R7](#nav-r7) works the same with them: a view with its fields shows those, and one without them may show anything. What is required is in the ZDL ([EM-R19](event-modeling.md#em-r19)): without it, every field counts.
-- What only a ZDL says is absent, and never guessed: errors, enum values, states, descriptions.
+- What only a ZDL says is absent, and never guessed: errors, enum values, states, descriptions, the diagrams and the buttons to the ZDL ([NAV-R20](#nav-r20)). The lanes are drawn all the same.
+
+**The design allows a map of its own, outside an editor and without our languages** (owner, 2026-12-29), for any format that has a reader. It is not work for now; it is what the pieces have to keep:
+
+- the graph comes from the [intermediate model](event-modeling.md#em-r1), never from a format, and its library reads no files and runs in a browser;
+- the page knows neither VS Code nor ZDL: it draws the graph, asks its host for the rest ([NAV-R12](#nav-r12)), and works with a host that opens no sources;
+- everything of a ZDL or a ZFL in the graph may be null or empty, and the page leaves that part out.
 
 <a id="nav-r16"></a>
 ### NAV-R16 (proposed). A list is what returns an array
@@ -257,7 +263,7 @@ Taken by an agent on 2026-12-25 so the work could start. Each can be changed.
 ## Not now
 
 - The paths clicked as seeds of the verification contract ([NAV/5](../work/backlog.md#navigation-map)).
-- An HTML file to send to someone, as the dossier has.
+- An HTML file to send to someone, as the dossier has, or a web page of its own where one pastes an event model ([NAV-R15](#nav-r15)).
 - The graph from a terminal, for agents without an editor: a thin plugin of zenwave-sdk, if it is wanted.
 - Making `em.input-not-shown` tell *typed* from *missing*, as [NAV-R7](#nav-r7) does.
 - What comes from the session, such as who the person is. Nothing in a ZDL says it.

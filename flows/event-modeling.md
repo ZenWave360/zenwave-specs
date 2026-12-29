@@ -90,6 +90,26 @@ It is the test of the design: a column that needed something new in the model wo
 
 **Left out until something uses it**, and each can be added without changing what there is: examples (given, when, then, and the errors of a command), chapters, and where each field comes from. The original asks that every field has an origin and a destination; [EM-R9](#em-r9) checks one part of it.
 
+<a id="em-json-schema"></a>
+**The JSON schema, field by field** (asked by the owner, 2026-12-29). [event-modeling-spec](https://github.com/dilgerma/event-modeling-spec) calls itself the official schema; it is the exchange format of eventmodelers.ai, and it changes: the version read is that of 2026-12-20. Compared on paper, with no reader written.
+
+*Reading it into our model fits*, without a new concept: `screens`, `processors`, `commands`, `events` and `readmodels` are our blocks; `dependencies` are stated flows, also between slices; `modelContext`, `aggregate` and `service` give the reference to a ZDL; `chapters` and `index` give the timelines. What our model has no place for:
+
+| In the schema | Today | It matters |
+| --- | --- | --- |
+| `optional` of a field | lost: only the ZDL says it | without a ZDL, to know what a form requires |
+| closed values of a field (`fieldTags`) | lost, as an enum of the ZDL | without a ZDL, the hints of a form |
+| `description` of an element | lost, as the javadoc of the ZDL | without a ZDL, the texts of the map |
+| `listElement` of a read model | lost: a list is known by its name ([NAV-R16](navigation-map.md#nav-r16)) | without a ZDL, list or detail |
+| `subfields` at any depth | one level, and only inside a list | nested data |
+| `specifications` (given, when, then, errors) | left out, as said above | without a ZDL, the errors of a command |
+| which actor uses a screen, when the slice has several | the actor is null | the band of the screen in the map |
+| `status`, `assignee`, `prototype`, `interactionModel`, prompts and comments | left out | only for the tool that wrote them |
+
+The first five are optional data of a block or a field, null when the text does not say them, as all the others. In each the ZDL goes first.
+
+*Writing it from our model* needs decisions, not only fields: it wants one pattern in each slice, so ours are cut by [EM-R14](#em-r14); a type from a closed list, with `Custom` for the rest; and an id for each element. That the flow is inferred, and what a file had that our model leaves out, do not survive. The schema admits a command that goes to a read model ([EM-R21](#em-r21)); whether their tools do is not known. Work: [EM/8 to EM/10](../work/backlog.md#em-json-schema).
+
 <a id="em-r2"></a>
 ### EM-R2 (proposed). A format is one reader, and nothing else knows it
 

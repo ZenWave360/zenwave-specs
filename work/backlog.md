@@ -242,6 +242,10 @@ Rules: [Event Modeling](../flows/event-modeling.md), [decision 0028](../decision
 - [x] **EM/5** (2026-12-26, `c2f31d9`, local) VS Code: the files reach the server; packaged smoke (EM-R12). On `feature/event-modeling`, over `feature/dossier`.
 - [x] **EM/6** zenwave-sdd: `lint-zdl.sh` and the skills (EM-R11).
 - [ ] **EM/7** Later, not scheduled: going from a step to the ZFL behind it and back; `imports`; other formats; diagrams, dossier, hover, completion and navigation.
+- <a id="em-json-schema"></a>**The JSON schema of eventmodelers.ai as one more format** ([what fits and what does not](../flows/event-modeling.md#em-json-schema), owner, 2026-12-29). Not scheduled.
+  - [ ] **EM/8** dsl-kotlin: the optional data that our model has no place for (required, closed values, description, list or detail, nested fields). Mermaid and Emlang leave them null. The map uses them when there is no ZDL. Done when the same process with and without them gives the same findings.
+  - [ ] **EM/9** dsl-kotlin: the reader. Done when a model exported by their tool gives the same map as the same process in Mermaid. Blocked by: EM/8, and a real exported file.
+  - [ ] **EM/10** dsl-kotlin: the writer. To decide first: whether we want it, and what to do with what does not survive.
 
 ## Navigation map, idea of 2026-12-25
 
@@ -270,7 +274,7 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
 - <a id="nav-model-lanes"></a>**The whole event model in the map (owner, 2026-12-29).** The releases of dsl-kotlin 1.14.0 and of the SDK wait for NAV/17 and NAV/18. js-interpreter-kmp 0.2.0 does not wait.
   - [x] **NAV/17** dsl-kotlin (`dsl-views`): the diagram of a command ([ZD-R1](../dsl-kotlin/zdl-diagrams.md#zd-r1)). It extends `ZdlCommandToMermaidClassDiagramTransformer`. Done when `bookSlot` gives the drawing of the owner, on JVM and JS. Local, `ef59825` and `ba8c68d` on `feature/command-event-diagrams`, not merged.
   - [x] **NAV/18** dsl-kotlin (`dsl-views`, `dsl-docs`): one diagram for each event ([ZD-R2](../dsl-kotlin/zdl-diagrams.md#zd-r2), [ZD-R3](../dsl-kotlin/zdl-diagrams.md#zd-r3)), in ZDL Diagrams and ZDL Docs. Same commit.
-  - [ ] **NAV/19** dsl-kotlin (`dsl-eventmodeling`): the navigation graph has the read models, the commands, the events, their diagrams, and the flows of each event ([NAV-R20](../flows/navigation-map.md#nav-r20)). Blocked by: NAV/17, NAV/18.
+  - [x] **NAV/19** dsl-kotlin (`dsl-eventmodeling`): the navigation graph has the read models, the commands, the events, their diagrams, and the flows of each event ([NAV-R20](../flows/navigation-map.md#nav-r20)). Done: dsl-kotlin `031223b` (local).
   - [ ] **NAV/20** vistas: the lanes, with the way to expand only one, and the three overlays. Blocked by: NAV/19.
   - [ ] **NAV/21** zenwave-lsp and VS Code: the new diagrams in both previews, the buttons to the ZDL and the ZFL, packaged smokes. Blocked by: NAV/20.
   - [x] **NAV/23** dsl-kotlin and VS Code, before 1.14.0: ZDL Docs as folded blocks, with the commands inside their service ([ZD-R3](../dsl-kotlin/zdl-diagrams.md#zd-r3)), and the character codes of Mermaid read well in the preview. Local, not merged: dsl-kotlin `c55ff51`, `49821fd` and `a940917`, VS Code `47a89f4`.
