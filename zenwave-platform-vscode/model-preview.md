@@ -236,9 +236,9 @@ Gestures on a preview page are the row of the gesture table in [NAV-R1](../zenwa
 rule is outside the first navigation wave, and a Mermaid diagram in the page does not navigate.
 
 <a id="mp-r21"></a>
-**MP-R21 (proposed). A page may have collapsible sections, and no other HTML.** The renderer keeps `html: false`. It accepts only `<details>`, `<details open>`,
+**MP-R21 (proposed). A page may have collapsible sections, and no other HTML.** The renderer keeps `html: false`. It accepts only `<details>`, `<details open>`, `<details id="anchor">`,
 `<summary>` with its text, and their closing tags, each exactly as `dsl-docs` writes them. Any other HTML stays text, and the sanitiser remains behind it. GitHub renders
-the same Markdown as collapsible sections too. For example, `<details onclick="x">` is shown as text.
+the same Markdown as collapsible sections too. For example, `<details onclick="x">` is shown as text. A link to a section that is folded, or to something inside it, opens it. After an edit, the sections with an `id` that were open stay open, and a diagram inside a closed section is drawn when it is opened: the 87 of the bookings model of Pista Aberta took 15 seconds at once, and the page now takes less than one ([ZD-R3](../dsl-kotlin/zdl-diagrams.md#zd-r3)).
 
 <a id="mp-r22"></a>
 **MP-R22 (proposed). Each plugin in Scripts Docs has three sections.** Under the plugin's name:

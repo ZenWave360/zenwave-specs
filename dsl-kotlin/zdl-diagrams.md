@@ -27,6 +27,19 @@ What the command does not have is not drawn. The signature of a called command c
 In ZDL Diagrams and in ZDL Docs an event is one `classDiagram`, with its fields and the types that it uses. There is no diagram with all the events together: with many of them the text cannot be read (owner, 2026-12-29).
 
 <a id="zd-r3"></a>
-### ZD-R3 (proposed). In ZDL Docs the diagrams of commands and events are folded
+### ZD-R3 (proposed). ZDL Docs is a page of folded blocks
 
-The *Commands* section keeps its table, and below it each command has a `<details>` with its name and its diagram ([ZD-R1](#zd-r1)). In *Domain events* each event has one too ([ZD-R2](#zd-r2)). All start closed (owner, 2026-12-29).
+From the owner, 2026-12-29. The page has these sections, each one only when it has something:
+
+| Section | One block for each |
+| --- | --- |
+| *Aggregates* | aggregate, with its diagram and its lifecycle; and one for the unused entities and enums |
+| *Inputs*, *Outputs* | input or output, with its diagram: its nested types and the entities and enums that it reaches |
+| *Rules* | rule |
+| *Domain events* | event ([ZD-R2](#zd-r2)) |
+| *Services* | service: its description, its EventStorming diagram and its commands |
+| *Glossary* | term, under the title of its kind |
+
+Inside a service, *Commands* is the table of its commands and then a block for each one with its diagram ([ZD-R1](#zd-r1)). There is no other section for commands. *Contents*, *APIs*, and what a module of an architecture has besides (*Architecture*, *Consumes*, *Calls* and the like) are not folded.
+
+Each block is a closed `<details id="…">` with its name as `<summary>`. The id is its anchor: the one its name would have as a heading, with `-1`, `-2` when a heading or another block of the page already has it. The contents list the sections, the aggregates, the rules and the services.
