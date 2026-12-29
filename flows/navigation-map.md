@@ -212,6 +212,15 @@ Decided by the owner, 2026-12-29:
 - **NAV-Q9.** The flows that start with the event, those that wait for it with `when`, and the `@listener` commands.
 - **NAV-Q10.** The order of `@calls` in the ZDL is the order of execution: first the calls, then the return or the errors, then the events.
 
+How it is drawn (agent, 2026-12-29; each can be changed):
+
+- Closed at first, and then the map is the one of [NAV-R10](#nav-r10). *Commands and events* beside the title of a lane opens that one and the camera goes to it, at a size that is read; in the header it opens or closes all.
+- In an open lane each form has its own column, with its command below, and then the events. What an event sets off by itself goes below it, further inside.
+- The arrow to a read model comes out of the command or out of the event, as the event model says, and goes to the screen where the form leads. If no screen has it, it is at the end of the column of its command. A result whose way is drawn so is not drawn twice.
+- An event from outside is below the read model that it updates. What is related to no screen is in a last lane, *By itself*.
+- The form has a link to its command and the view one to its read model, so they are reached with the lanes closed too.
+- What is in no ZDL has its fields and no diagram. A server from before this rule has no lanes to open.
+
 <a id="nav-r11"></a>
 ### NAV-R11 (proposed). A wireframe says what is there, not how it looks
 
