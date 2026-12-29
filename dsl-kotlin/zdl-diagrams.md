@@ -34,12 +34,11 @@ From the owner, 2026-12-29. The page has these sections, each one only when it h
 | Section | One block for each |
 | --- | --- |
 | *Aggregates* | aggregate, with its diagram and its lifecycle; and one for the unused entities and enums |
-| *Inputs*, *Outputs* | input or output, with its diagram: its nested types and the entities and enums that it reaches |
 | *Rules* | rule |
 | *Domain events* | event ([ZD-R2](#zd-r2)) |
 | *Services* | service: its description, its EventStorming diagram and its commands |
 | *Glossary* | term, under the title of its kind |
 
-Inside a service, *Commands* is the table of its commands and then a block for each one with its diagram ([ZD-R1](#zd-r1)). There is no other section for commands. *Contents*, *APIs*, and what a module of an architecture has besides (*Architecture*, *Consumes*, *Calls* and the like) are not folded.
+Inside a service, *Commands* is the table of its commands and then a block for each one with its diagram ([ZD-R1](#zd-r1)). There is no other section for commands, nor one for inputs and outputs (owner, 2026-12-29): they are in the diagram of their command, and their fields in the glossary. What a command answers when it fails is only a name in its diagram, so its fields are only in the glossary. *Contents*, *APIs*, and what a module of an architecture has besides (*Architecture*, *Consumes*, *Calls* and the like) are not folded.
 
 Each block is a closed `<details id="…">` with its name as `<summary>`. The id is its anchor: the one its name would have as a heading, with `-1`, `-2` when a heading or another block of the page already has it. The contents list the sections, the aggregates, the rules and the services.
