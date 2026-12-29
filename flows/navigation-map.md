@@ -188,23 +188,23 @@ Owner, 2026-12-27.
 <a id="nav-r20"></a>
 ### NAV-R20 (proposed). Below the screens, the commands, the read models and the events
 
-Idea of the owner, 2026-12-29: today the map has only the upper lane of an event model. Below each screen go the read models that it shows, in green, and below each form its command, in blue, and the events that it publishes, in orange. Where the arrow to the next read model starts is open: NAV-Q8.
+Idea of the owner, 2026-12-29: today the map has only the upper lane of an event model. Below each screen go the read models that it shows, in green, and below each form its command, in blue, and the events that it publishes, in orange. The arrows start where the model says; with our modeling rule the read model comes out of the command (owner, 2026-12-29).
 
 A click opens over the map ([NAV-R19](#nav-r19)):
 
 | Click on | Overlay | Button |
 | --- | --- | --- |
 | a screen | its wireframe, as today | to the event model |
-| a read model | the ZDL text of its query, its input and its output, highlighted | to the ZDL |
+| a read model | the diagram of its query, the same as the one of a command ([ZD-R1](../dsl-kotlin/zdl-diagrams.md#zd-r1)) | to the ZDL |
 | a command | its diagram ([ZD-R1](../dsl-kotlin/zdl-diagrams.md#zd-r1)) | to the ZDL |
-| an event | its diagram ([ZD-R2](../dsl-kotlin/zdl-diagrams.md#zd-r2)) | to the ZDL, and to each ZFL flow that starts with it |
+| an event | its diagram ([ZD-R2](../dsl-kotlin/zdl-diagrams.md#zd-r2)) | to the ZDL, to each ZFL flow that starts with it or waits for it with `when`, said apart, and to the `@listener` commands |
 
-**Open**, with the recommendation:
+Decided by the owner, 2026-12-29:
 
-- **NAV-Q7.** The lanes always, or on request? On request, *Screens* or *Full model*: with 40 screens the map is three times as high.
-- **NAV-Q8.** Does the read model come from the event, as in the drawing, or from the command? From the command: it is the modeling rule, `evt` and `rmo` with `->>` to the command, and there is no event sourcing.
-- **NAV-Q9.** Only the flows that start with the event, or also those that wait for it with `when`? Both, said apart, and also the `@listener` commands.
-- **NAV-Q10.** Does the order of `@calls` say the order of execution, for the numbers of the arrows? Yes, as a convention that the guide of ZDL says.
+- **NAV-Q7.** There is a way to expand only one lane (drill down), so the map does not grow for every screen at once.
+- **NAV-Q8.** The arrows come from where the model says. The drawing with the read model out of the event was only an example.
+- **NAV-Q9.** The flows that start with the event, those that wait for it with `when`, and the `@listener` commands.
+- **NAV-Q10.** The order of `@calls` in the ZDL is the order of execution: first the calls, then the return or the errors, then the events.
 
 <a id="nav-r11"></a>
 ### NAV-R11 (proposed). A wireframe says what is there, not how it looks

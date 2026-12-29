@@ -5,14 +5,17 @@ Status: *proposed*, from the owner's idea of 2026-12-29. Work: [NAV/17 to NAV/21
 <a id="zd-r1"></a>
 ### ZD-R1 (proposed). The diagram of a command says all that it takes, calls, returns and publishes
 
-A Mermaid `classDiagram`, left to right, with the service in the centre:
+A Mermaid `classDiagram`, left to right, with the service in the centre. A query, and so a read model, has the same diagram (owner, 2026-12-29):
 
 - `<<input>>`: the input with its fields and types. An `id` parameter is in the signature.
 - `<<service>>`: its service, only with this command and its signature.
-- One class for each service of its `@calls`, with the module as stereotype, or `<<service>>` when it is of the same ZDL, and the commands called. The arrow is dotted and says `1. calls`, `2. calls`, in the order in which they are written. Two calls to one service are one class, and its arrow has both numbers.
+- One class for each service of its `@calls`, with its module as stereotype and the commands called. The module is the last part of the `id` of `config`; without the ZDL, it comes from the name of the client: `CatalogInventoryZdl` is `catalog-inventory`. The arrow is dotted and says `1. calls`, `2. calls`, in the order in which they are written, which is the one of execution. Two calls to one service are one class, and its arrow has both numbers: `3, 4. calls`.
 - `<<output>>`: what it returns with its fields, `: returns`.
 - `<<errors>>`: the names of its errors in one class, `: or fails with`.
 - `<<event>>`: one class for each event of `withEvents`, with its fields, `: publishes`.
+- The enums, entities and nested types of those fields, with their stereotype: `<<enumeration>>`, `<<entity>>`, `<<aggregate>>`, `<<embedded>>`. The arrow has the name of the field, and `"*"` for a list. The root of another aggregate is drawn, but its own fields are not followed. A type used by the input and also by the output or an event is drawn on both sides, so that no line crosses the service.
+
+The arrows are written in the order of execution: the calls, then the return and the errors, then the events (owner, 2026-12-29). Mermaid decides the height of each class, so the numbers of the calls say the order, not their place.
 
 What the command does not have is not drawn. The signature of a called command comes from its ZDL when it was read; otherwise only the name. Two classes with the same name, such as an entity that is input and output, have different ids and the same label.
 
@@ -21,4 +24,9 @@ What the command does not have is not drawn. The signature of a called command c
 <a id="zd-r2"></a>
 ### ZD-R2 (proposed). Each event has a diagram of its own
 
-In ZDL Diagrams and in ZDL Docs an event is one `classDiagram`, with its fields and the types that it uses, under a heading with its name. There is no diagram with all the events together: with many of them the text cannot be read (owner, 2026-12-29).
+In ZDL Diagrams and in ZDL Docs an event is one `classDiagram`, with its fields and the types that it uses. There is no diagram with all the events together: with many of them the text cannot be read (owner, 2026-12-29).
+
+<a id="zd-r3"></a>
+### ZD-R3 (proposed). In ZDL Docs the diagrams of commands and events are folded
+
+The *Commands* section keeps its table, and below it each command has a `<details>` with its name and its diagram ([ZD-R1](#zd-r1)). In *Domain events* each event has one too ([ZD-R2](#zd-r2)). All start closed (owner, 2026-12-29).
