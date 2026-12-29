@@ -8,14 +8,14 @@ Status: *proposed*, from the owner's idea of 2026-12-29. Work: [NAV/17 to NAV/21
 A Mermaid `classDiagram`, left to right, with the service in the centre. A query, and so a read model, has the same diagram (owner, 2026-12-29):
 
 - `<<input>>`: the input with its fields and types. An `id` parameter is in the signature.
-- `<<service>>`: its service, only with this command and its signature.
+- `<<service>>`: its service, only with this command and its signature. Above the signature go the annotations of the command, one per line, as they are written (owner, 2026-12-29). `@calls` is not repeated there, because it is the arrows. An annotation longer than 80 characters is cut with `…`.
 - One class for each service of its `@calls`, with its module as stereotype and the commands called. The module is the last part of the `id` of `config`; without the ZDL, it comes from the name of the client: `CatalogInventoryZdl` is `catalog-inventory`. The arrow is dotted and says `1. calls`, `2. calls`, in the order in which they are written, which is the one of execution. Two calls to one service are one class, and its arrow has both numbers: `3, 4. calls`.
 - `<<output>>`: what it returns with its fields, `: returns`.
 - `<<errors>>`: the names of its errors in one class, `: or fails with`.
 - `<<event>>`: one class for each event of `withEvents`, with its fields, `: publishes`.
 - The enums, entities and nested types of those fields, with their stereotype: `<<enumeration>>`, `<<entity>>`, `<<aggregate>>`, `<<embedded>>`. The arrow has the name of the field, and `"*"` for a list. The root of another aggregate is drawn, but its own fields are not followed. A type used by the input and also by the output or an event is drawn on both sides, so that no line crosses the service.
 
-The arrows are written in the order of execution: the calls, then the return and the errors, then the events (owner, 2026-12-29). Mermaid decides the height of each class, so the numbers of the calls say the order, not their place.
+The arrows are written in the order of execution: the calls, then the return and the errors, then the events (owner, 2026-12-29). Mermaid places the classes from top to bottom in that order as long as no arrows cross, so the arrows to a type used by several classes are written last. In the 97 commands and queries of Pista Aberta all are in order (2026-12-29).
 
 What the command does not have is not drawn. The signature of a called command comes from its ZDL when it was read; otherwise only the name. Two classes with the same name, such as an entity that is input and output, have different ids and the same label.
 
