@@ -143,6 +143,12 @@ Typical constructs supported by the parser:
 - `events`
 - annotations/options such as `@aggregate`, `@rest`, `@asyncapi`, `@copy`, `@input`
 
+`@copy(X)` on an entity, input, output or event: the parsed model has the fields of X in its `fields`, before its own ones. An own field
+with the same name takes the place of the copied one. Each copied field has `copiedFrom`, the type that declares it, and no entry in
+`locations`. X may have copies of its own, whatever the order of the declarations; a cycle, an enum or a type that does not exist gives
+nothing. Relationships are not copied. Consumers of the model, the SDK too, do not copy fields themselves; the ones that show what is
+written in the file leave out the fields with `copiedFrom`.
+
 Representative example from the checked-in sample:
 
 ```zdl
