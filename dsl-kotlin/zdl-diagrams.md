@@ -35,8 +35,8 @@ From the owner, 2026-12-29. The page has these sections, each one only when it h
 | --- | --- |
 | *Aggregates* | aggregate, with its diagram, its lifecycle and its rules; and one for the unused entities and enums |
 | *Rules* | rule that is global, or whose aggregate is not in the page |
-| *Domain events* | event ([ZD-R2](#zd-r2)) |
 | *Services* | service: its description, its EventStorming diagram and its commands |
+| *Domain events* | event ([ZD-R2](#zd-r2)) |
 | *Glossary* | term, under the title of its kind |
 
 The rules of an aggregate go inside its block, after the class diagram and the lifecycle, with a folded block for each rule (owner, 2026-12-29).
