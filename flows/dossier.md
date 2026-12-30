@@ -103,7 +103,7 @@ The iteration and its guarantees are only in a dossier made from an iteration ([
 **DOS-R13 (partial: the document writes what the caller gives; reading git is DOSSIER/7). The document says exactly what it came from.** It lists the repository and commit of each source, because the models may live in several repositories. It is marked *Draft* when any source has uncommitted changes. The dossier creates no tags: approving is tagging each listed repository.
 
 <a id="dos-r20"></a>
-**DOS-R20 (partial: the HTML export is DOSSIER/7). The fields of an aggregate are a collapsed block.** The lifecycle is in view, and the table of fields opens with a click, as HTML `<details>` inside the Markdown. The summary gives the name and the number of fields, in plain text on one line, as the preview needs ([MP-R21](../zenwave-platform-vscode/model-preview.md#mp-r21)). The HTML export opens every block when it is printed, so the PDF loses nothing. *Example:* "Fields of Order (13)".
+**DOS-R20 (partial: the HTML export is DOSSIER/7). The fields of an aggregate are a collapsed block.** The class diagram goes first, then the lifecycle, both in view (owner, 2026-12-30), and the table of fields opens with a click, as HTML `<details>` inside the Markdown. The summary gives the name and the number of fields, in plain text on one line, as the preview needs ([MP-R21](../zenwave-platform-vscode/model-preview.md#mp-r21)). The HTML export opens every block when it is printed, so the PDF loses nothing. *Example:* "Fields of Order (13)".
 
 <a id="dos-r21"></a>
 **DOS-R21 (exists). Each event has its own entry.** In view: its description, the commands that emit it, channel, topic and key, and its class diagram. Its fields are a collapsed block, as in [DOS-R20](#dos-r20), with the types inside it. Channel, topic and key come from the `@asyncapi` of the event in the ZDL. What the ZDL does not say is left out, without a warning. *Example:* `@asyncapi({channel: "stock-unavailable", topic: "orders.stock-unavailable", key: orderId})` gives the three lines; without `key`, there is no Key line.
@@ -121,7 +121,7 @@ The iteration and its guarantees are only in a dossier made from an iteration ([
 **DOS-R28 (exists). Everything links to its source.** Each use case, event model, flow, context, aggregate, entity, command, event and ADR links to its file: at its line in a ZDL or a ZFL, at its heading in Markdown. A link of the model of a use case goes to its section of the document, and to the file when that section is not there. In VS Code the links open the file. When exporting, the user chooses where they go: GitHub at a tag or a branch, each file in its own repository; relative paths; or no links. *Example:* `models/bookings.zdl#L40` becomes `https://github.com/<owner>/<repository>/blob/v1.0.0/docs/models/bookings.zdl#L40`.
 
 <a id="dos-r29"></a>
-**DOS-R29 (exists). The diagrams of each preset are chosen in the tree.** There is no button for all of them. A class diagram with more than 40 types starts unchecked, because it cannot be read (*agent's detail*).
+**DOS-R29 (exists). The diagrams of each preset are chosen in the tree.** There is no button for all of them. A class diagram with more than 40 types starts unchecked, because it cannot be read (*agent's detail*). In the preview, *Copy Mermaid* on a diagram copies its source (owner, 2026-12-30).
 
 | Diagram | Stakeholders | Architects |
 | --- | --- | --- |
