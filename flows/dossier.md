@@ -4,7 +4,7 @@
 
 A document made from the specs of a system, for a person to read instead of navigating the models. It starts from the use cases and links down to the design that implements them.
 
-**Status:** partial, 2026-12-24: the document, the server and the page exist in the local develops of dsl-kotlin ([DOS-T1](#dos-t1)), zenwave-lsp and vistas, not published; VS Code (opening the file, the exports and the base of the comparison) is not. Agreed from the design session with the owner of that day. Every rule was agreed there, except the details marked *agent's detail*. The questions of the session and where each answer went are in the [brief](../work/dossier-brief.md).
+**Status:** partial. Redesigned with the owner 2026-12-29 after reading the dossier of a real project: outcomes, event models, links to the sources, order of the presets, and a dossier made from an iteration or a project. 2026-12-24: the document, the server and the page exist in the local develops of dsl-kotlin ([DOS-T1](#dos-t1)), zenwave-lsp and vistas, not published; VS Code (opening the file, the exports and the base of the comparison) is not. Agreed from the design session with the owner of that day. Every rule was agreed there, except the details marked *agent's detail*. The questions of the session and where each answer went are in the [brief](../work/dossier-brief.md).
 
 ## What it is for
 
@@ -46,14 +46,14 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R1 (proposed). A use case is something an actor wants to achieve with the system, and every way it can end.** The actor is a person, a role or another system, and could leave satisfied when it ends. An intermediate step, an internal reaction, a screen, an endpoint or a table is not a use case. A new field is a change to an existing use case. *Example:* "Book a slot" is one; "check availability" inside the booking is not, nor is `when PaymentAuthorized do confirmOrder`.
 
 <a id="dos-r2"></a>
-**DOS-R2 (exists). A use case is one Markdown file of the spec, with a fixed form.** It has a title, the actor, the goal and the list of ends in business words, and links to the models. It does not repeat the steps or the alternative paths, which come from the flow. It belongs to the spec and is approved with it, so it is never written in the dossier's own file. *Example* (the exact form is an agent's detail):
+**DOS-R2 (exists). A use case is one Markdown file of the spec, with a fixed form.** It has a title, the actor, the goal and the list of outcomes in business words, and links to the models. It does not repeat the steps or the alternative paths, which come from the flow or the event model. It belongs to the spec and is approved with it, so it is never written in the dossier's own file. *Example* (the exact form is an agent's detail):
 
 ```markdown
 # Book a slot
 
 - **Actor:** Citizen, or Staff on their behalf
 - **Goal:** have a place in a sports facility at a given time
-- **Ends:**
+- **Outcomes:**
   - the slot is booked
   - someone else took the slot first
   - the booking is rejected
@@ -61,7 +61,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 ```
 
 <a id="dos-r3"></a>
-**DOS-R3 (exists). A use case links to a flow, or straight to an element of a ZDL when it needs no flow.** The link is a normal Markdown link, with the short name of the element after `#`, never a line number: `#PlaceOrderFlow`, `#OrdersCheckoutService.confirmOrder`, `#Order`, `#Order.status`, `#OrderCreated`. The path of the file is relative, also when the model is in another repository cloned beside this one, as the first path of `@zdl` is; such a link does not open on GitHub, and one in the same repository opens the file without going to the element. A name that finds nothing, or more than one element, is a warning. *Example:* `[publishProduct](../../arcadia-editions-modulith-api/catalog-products-domain-model.zdl#ProductCatalogService.publishProduct)`.
+**DOS-R3 (exists). A use case links to a flow, to an event model ([DOS-R26](#dos-r26)), or straight to an element of a ZDL.** The link is a normal Markdown link, with the short name of the element after `#`, never a line number: `#PlaceOrderFlow`, `#OrdersCheckoutService.confirmOrder`, `#Order`, `#Order.status`, `#OrderCreated`. The path of the file is relative, also when the model is in another repository cloned beside this one, as the first path of `@zdl` is; such a link does not open on GitHub, and one in the same repository opens the file without going to the element. A name that finds nothing, or more than one element, is a warning. *Example:* `[publishProduct](../../arcadia-editions-modulith-api/catalog-products-domain-model.zdl#ProductCatalogService.publishProduct)`.
 
 <a id="dos-r4"></a>
 **DOS-R4 (partial: the server finds the files; adding one by hand from the screen is DOSSIER/7). Use cases are found by convention, and any file can be added by hand.** The convention is a `use-cases/` folder beside the folder of the flows. A **+** button adds files from anywhere in the workspace. The architecture manifest does not declare them for now. Without use cases, the dossier starts at the flows.
@@ -78,12 +78,14 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R7 (exists). Single elements are chosen, and a whole context can be.** Choosing a use case checks its flows and, in each context, only what they touch: commands, their aggregates, events and rules. The rest is listed unchecked. A command brings only the aggregates it touches, and all those of its service when the model does not say which (owner, 2026-12-24). *Example:* in `service S for (Order, Invoice)`, a command that returns `Order` brings only `Order`. *Full blueprint* checks the whole ZDL, and elements can then be unchecked. With the architects preset, each context says in one line what was left out.
 
 <a id="dos-r8"></a>
-**DOS-R8 (exists). A preset is an order and a first set of checks. It hides nothing.** Both presets come from the same commit.
+**DOS-R8 (partial: the new order is DOSSIER/17). A preset is an order and a first set of checks. It hides nothing.** Both presets come from the same commit.
 
 | Preset | Order |
 | --- | --- |
-| Stakeholders | use cases; glossary; flows, with steps, ends and rules checked, flowchart and sequence available; blueprints, unchecked |
-| Architects | use cases; flows, with their sequence, ends and rules; blueprints, with APIs, aggregates, commands, events and rules; ADRs; glossary |
+| Stakeholders | goal of the iteration and what is left out; use cases with their event models; guarantees, in brief; glossary; flows, with steps, ends and rules checked, flowchart and sequence available; lifecycles of the aggregates; blueprints, unchecked |
+| Architects | goal of the iteration and what is left out; use cases with their event models; guarantees; flows, with their sequence, ends and rules; blueprints, with APIs, aggregates, commands, events, rules and diagrams; ADRs; glossary |
+
+The iteration and its guarantees are only in a dossier made from an iteration ([DOS-R30](#dos-r30)).
 
 <a id="dos-r9"></a>
 **DOS-R9 (exists). The happy path can be shown as steps.** A numbered list with the actor, the commands in order and the end, without services or channels. A step has the description of the ZFL when there is one. The sequence diagram stays as another block.
@@ -95,7 +97,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R11 (exists). Names are exact, except where the document decides to humanize one.** The user does not configure it. The places are decided in one point of the code, easy to change, because they will be found by reading real dossiers. The selection screen never humanizes. *Example:* a section title may say "Place order flow", while a command is always `startOrderCheckout`. So the first stakeholders' dossiers will show code names such as `stockGone`.
 
 <a id="dos-r12"></a>
-**DOS-R12 (exists). There is one glossary for the dossier, sorted, with what was selected.** A term that is in two contexts appears twice, each with its context. The definitions of `GLOSSARY.md` go first when it exists. The fields and their types stay in the blueprint.
+**DOS-R12 (exists). There is one glossary for the dossier, sorted, with what was selected.** A term that is in two contexts appears twice, each with its context. The definitions of `GLOSSARY.md` go first when it exists. The fields and their types stay in the blueprint. An enum or another type goes with the elements that show it: checking one of them checks it (exists in `dsl-docs`). *Example:* `BookingChannel` is in the glossary when `Booking` is.
 
 <a id="dos-r13"></a>
 **DOS-R13 (partial: the document writes what the caller gives; reading git is DOSSIER/7). The document says exactly what it came from.** It lists the repository and commit of each source, because the models may live in several repositories. It is marked *Draft* when any source has uncommitted changes. The dossier creates no tags: approving is tagging each listed repository.
@@ -108,6 +110,38 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 
 <a id="dos-r22"></a>
 **DOS-R22 (exists). Each command has its own entry.** In view: its description, what triggers it (the method and URL, or the event it listens to), the commands it calls, and links to the events it emits. Its input and its output are collapsed blocks of fields. An output that is an aggregate of the document is a link to it instead, so its fields are not repeated ([DOS-R5](#dos-r5)), and an input without a type, such as `id`, is one line (both *agent's detail*). *Example:* `confirmOrder` is triggered by the event `PaymentAuthorized`, and links to `OrderConfirmed` and `OrderConfirmationRejected`.
+
+<a id="dos-r26"></a>
+**DOS-R26 (partial: in `dsl-docs`; the server, the page and VS Code are DOSSIER/15). The event model of a use case goes under it.** A use case links to an event model, a Markdown file with an `eventmodeling` diagram, or to one heading of it. Its diagram is drawn in the use case, in both presets. When two use cases link to the same one, it is drawn in the first and linked from the other. The commands, queries and events of the diagram count as reached by the use case, as if it linked to them. *Example:* `[citizen-booking: Book a slot](../eventmodeling/citizen-booking.md#book-a-slot)` draws that diagram and checks `bookSlot` and `BookingConfirmed`.
+
+<a id="dos-r27"></a>
+**DOS-R27 (exists in `dsl-docs`). A command of an API that no use case reaches is a warning.** One warning for each ZDL, with the names, and only when the dossier has use cases. *Example:* "no use case reaches `FacilityCatalogService.updateBookableUnit`".
+
+<a id="dos-r28"></a>
+**DOS-R28 (partial: the document has the links; opening and rewriting them is DOSSIER/16). Everything links to its source.** Each use case, event model, flow, context, aggregate, entity, command, event and ADR links to its file: at its line in a ZDL or a ZFL, at its heading in Markdown. A link of the model of a use case goes to its section of the document, and to the file when that section is not there. In VS Code the links open the file. When exporting, the user chooses where they go: GitHub at a tag or a branch, each file in its own repository; relative paths; or no links. *Example:* `models/bookings.zdl#L40` becomes `https://github.com/<owner>/<repository>/blob/v1.0.0/docs/models/bookings.zdl#L40`.
+
+<a id="dos-r29"></a>
+**DOS-R29 (proposed). The diagrams of each preset are chosen in the tree.** There is no button for all of them.
+
+| Diagram | Stakeholders | Architects |
+| --- | --- | --- |
+| Event model | yes | yes |
+| Lifecycle of an aggregate | yes, in a section of its own | yes, in its blueprint |
+| Class diagram of an aggregate | available | yes |
+| Class diagram of a command | available | yes, collapsed |
+
+<a id="dos-r30"></a>
+**DOS-R30 (proposed). A dossier can be made from one file, which sets its scope.** The dossier remembers the file, so what is added to it appears later.
+
+| File | Scope |
+| --- | --- |
+| `docs/project.md` | the whole spec: the files of its `spec:` block |
+| `iteration.md` | the goal of the iteration, its use cases in that order, what is left out, and the guarantees of its `verification-contract.md` |
+
+A use case that the iteration takes only in part says which outcomes. *Example:* `outcomes 3, 4` shows those two as the ones of this iteration. Only this dossier has the goal, what is left out and the guarantees: for stakeholders each guarantee and why it matters, for architects all of it.
+
+<a id="dos-r31"></a>
+**DOS-R31 (proposed). The user sees it as *Spec Dossier*, and one command opens it.** *Open Spec Dossier* opens the dossier made from that file, or creates it when there is none. It is in the ZenWave menu of the title bar for ZFL and ZDL, as an icon of the title bar for `project.md`, `iteration.md` and use cases, and in the menu of the tab, the explorer and the editor for all of them.
 
 ## Changes since a version
 
@@ -135,7 +169,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 ## How the parts talk
 
 <a id="dos-r23"></a>
-**DOS-R23 (exists; the owner approved the convention 2026-12-24, the details are an agent's). The server finds the files of a dossier.** Paths and ids are relative to the folder of the dossier file. In the workspace folder that holds it, the server takes every `.zfl`, the Markdown files of a `use-cases/` folder beside a folder with a `.zfl`, `GLOSSARY.md` and `docs/adr/*.md`. It adds the models that the flows name with `@zdl` and that the use cases link to, also in another repository, and the files added by hand. An API needs no file: it comes from the annotations of the ZDL. Text open in the editor goes before the one on disk. A file that is named and is not there is a warning. *Example:* with `use-cases/place-an-order.md` beside `business-flows/`, a new `arcadia.dossier.json` offers that use case without adding anything.
+**DOS-R23 (exists; the owner approved the convention 2026-12-24, the details are an agent's). The server finds the files of a dossier.** Paths and ids are relative to the folder of the dossier file. In the workspace folder that holds it, the server takes every `.zfl`, the Markdown files of a `use-cases/` folder beside a folder with a `.zfl`, `GLOSSARY.md` and `docs/adr/*.md`. It adds the models that the flows name with `@zdl` and that the use cases link to, also in another repository, and the files added by hand. It also takes the event models that the use cases link to, and the ZDLs that their diagrams name (DOSSIER/15). An API needs no file: it comes from the annotations of the ZDL. Text open in the editor goes before the one on disk. A file that is named and is not there is a warning. *Example:* with `use-cases/place-an-order.md` beside `business-flows/`, a new `arcadia.dossier.json` offers that use case without adding anything.
 
 <a id="dos-r24"></a>
 **DOS-R24 (exists; agent's detail). One request serves the screen, and the server keeps no state of it.** `zenwave/dossier`, announced in `capabilities.experimental.customRequests` ([decision 0002](../decisions/0002-server-advertises-its-requests.md)):
@@ -153,7 +187,7 @@ The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order i
 | Direction | Messages |
 | --- | --- |
 | host to page | `state { revision, title, selection, outline, document, sources, since?: { label }, canCompare?, busy? }`; `error { message }` |
-| page to host | `compare`, and the host asks with which version; `stopComparing`; `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items, ordered? }`; `addFiles`; `removeFile { path }`; `openSource { path }`; `openLink { href }`, for `http(s)` and `mailto`; `export { format: "markdown" or "html", content }` |
+| page to host | `compare`, and the host asks with which version; `stopComparing`; `ready`; `check { id, checked }`; `full { id, full }`; `preset { preset }`; `order { items, ordered? }`; `addFiles`; `removeFile { path }`; `openSource { path, fragment? }`, where the fragment is a line, `L12`, or a heading ([DOS-R28](#dos-r28)); `openLink { href }`, for `http(s)` and `mailto`; `export { format: "markdown" or "html", content }` |
 
 ## Open questions
 

@@ -2,13 +2,13 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules *proposed*, from the owner's answers of 2026-12-27. Nothing is built. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules *proposed*, from the owner's answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Nothing is built. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
 Open the repository of an implementation, and the editor, the linter and the agents reach its whole spec: use cases, event models, ZDLs, ZFLs and API contracts, also when they are in other repositories.
 
-The global manifest, `zenwave-architecture.yml`, says what exists. It is not of one implementation, so it does not say what the open one uses. The project says it, in a block at the top of its overlay.
+The global manifest, `zenwave-architecture.yml`, says what exists. It is not of one implementation, so it does not say what the open one uses. The project says it, in a block at the top of `docs/project.md`.
 
 ## Who owns what
 
@@ -18,7 +18,7 @@ The global manifest, `zenwave-architecture.yml`, says what exists. It is not of 
 | zenwave-lsp | finding each file, on disk or by its address, and telling the client which ones it used |
 | zenwave-sdk | the same for the `Lint` plugin |
 | VS Code | showing the list, and opening what is remote |
-| zenwave-sdd | the template of the overlay, and the skills that read it |
+| zenwave-sdd | the template of `project.md`, and the skills that read it |
 
 ## Where each document lives
 
@@ -34,9 +34,9 @@ A system with all its domains in one repository, such as a modulith, keeps its o
 ## The block
 
 <a id="ps-r2"></a>
-### PS-R2 (proposed). The overlay starts with what the project uses
+### PS-R2 (proposed). `project.md` starts with what the project uses
 
-It is the front matter of `docs/zenwave-sdd-overlay.md`, under `spec`. Each entry is a place, `from`, and its files by kind: `useCases`, `eventModels`, `zdl`, `zfl`, `openapi`, `asyncapi`. A kind has one path or a list. An unknown key is an error at its line.
+It is the front matter of `docs/project.md`, under `spec`. Each entry is a place, `from`, and its files by kind: `useCases`, `eventModels`, `zdl`, `zfl`, `openapi`, `asyncapi`. A kind has one path or a list. An unknown key is an error at its line.
 
 ```yaml
 ---
@@ -51,7 +51,7 @@ spec:
 
 Without `from`, the paths are of the repository itself. *Example:* Pista Aberta, a project of its own with everything inside, has `zdl: docs/models/*.zdl`, `zfl: docs/business-flows/*.zfl` and `eventModels: docs/eventmodeling/*.md`.
 
-The table of the overlay keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
+The table of `project.md` keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
 
 <a id="ps-r3"></a>
 ### PS-R3 (proposed). The places of `from` are tried in order, for each file, and the first that has it wins
