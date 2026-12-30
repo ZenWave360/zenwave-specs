@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories ([PS-Q4](#ps-q4)) and the linter of zenwave-sdk are left. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories are read with the credentials of the user ([PS-R10](#ps-r10)). The linter of zenwave-sdk is left. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
@@ -60,7 +60,7 @@ The table of `project.md` keeps what is not a file of the spec, such as the boar
 
 As the locations of `@zdl` are ([NAV-R9](../zenwave-lsp/navigation-spec.md#nav-r9)). A place is a folder, relative to the root of the repository, or an address. With the repository next door cloned, its files are used, with their uncommitted changes; without it, or on the web, the ones of the address. A file that no place has is an error on its line that names the places tried.
 
-In the editor it is `spec.file-missing`, on the path as it is written; a mistake of the block is `spec.invalid`, and an event model of no known format ([PS-R6](#ps-r6)) `spec.format-unknown`. Of an address the error says that it cannot be read and why that may be, because the server is not told: it is not there, it is private, or its domain is not in `zenwave.architecture.allowedDomains`. Where the folders cannot be listed, as on the web, no file is said to be missing.
+In the editor it is `spec.file-missing`, on the path as it is written; a mistake of the block is `spec.invalid`, and an event model of no known format ([PS-R6](#ps-r6)) `spec.format-unknown`. Of an address the error says that it cannot be read and why that may be, because the server is not told: it is not there, it is private and the editor has no credential for it, or its domain is not in `zenwave.architecture.allowedDomains`. Where the folders cannot be listed, as on the web, no file is said to be missing.
 
 An entry with an address takes no `*`, because an address does not list a folder: it is an error, so that the spec is the same in both places.
 
@@ -68,6 +68,20 @@ An entry with an address takes no `*`, because an address does not list a folder
 ### PS-R4 (proposed). The address says the version: `main` for the current spec, a tag for one that stays
 
 The usual one is `main`. An implementation that stays at an old version lists only addresses with its tags, and no folder: the repository next door has the current spec, which is not its own. *Example:* `orders-checkout-service-java` uses `https://raw.githubusercontent.com/arcadia-editions/orders-checkout-api/release/service-all/v0.2.0`.
+
+<a id="ps-r10"></a>
+### PS-R10 (approved by the owner, 2026-12-30). A private address of the block is read with the user's credentials, only on an origin they have authorised
+
+It works as for the manifest ([0008](../decisions/0008-credentials-are-handed-over-per-request.md), [AR-R7](architecture-resources.md#ar-r7)). The address is read without a credential first. When it is refused, the server asks the editor, which answers only for the origins in `zenwave.credentials.origins`, a setting of the user that no repository can change. `project.md` authorises nothing. The domain has to be in `zenwave.architecture.allowedDomains` too, or the address is not read at all.
+
+*Example:* with `raw.githubusercontent.com` in the allowed domains and a GitHub session in the editor, `from: https://raw.githubusercontent.com/acme/orders-private/main` is read. GitHub is in `zenwave.credentials.origins` by default; any other host is added by the user.
+
+*Agent's details:*
+
+- Only the addresses that a block names. A direct one of a `@zdl` that no block names is still read without a credential ([NAV-Q9](../zenwave-lsp/navigation-spec.md#nav-q9)).
+- A 404 of a known Git host is a refusal, because it is how GitHub answers for what is private. With the credential, it means that the file is not there.
+- A credential that is refused is not asked for a second time, unlike with the manifest: these files are read without anyone asking, and each could open a sign-in dialog.
+- After signing in or recording a credential, a file that failed is read again when any file changes.
 
 <a id="ps-r5"></a>
 ### PS-R5 (partial: the editor does it, the linter of zenwave-sdk does not). With the block, only its files count, and the ZDLs that its flows name
@@ -122,4 +136,4 @@ One row for each version of the code: its tag, and those of its models and contr
 - **PS-Q1.** Are the use cases and event models types of artifact in the global manifest, and published in `service-all` as the ZDLs are? The model of the manifest takes any type; its schema was not checked.
 - **PS-Q2.** Are the contracts of the services that a project consumes listed in the block, or do they come from the `apis` of its ZDL?
 - **PS-Q3.** Can the files of a folder next door be edited from here? Nothing forbids it today, and they are other repositories, with their own commits.
-- <a id="ps-q4"></a>**PS-Q4.** How does the server get a private address? For the manifest, the client hands over the credentials ([0008](../decisions/0008-credentials-are-handed-over-per-request.md)); not checked for these files. *Checked 2026-12-30:* an address of the block is read without credentials, by the same reader as a direct one of a `@zdl` ([NAV-Q9](../zenwave-lsp/navigation-spec.md#nav-q9)), so a private one fails. *Proposed by an agent:* the same as for the manifest. It is tried without a credential; when it is refused, the client is asked, which gives one only for the origins that the user authorised. `project.md` cannot authorise any. To decide by the owner, because a file of a repository would then make the editor send a token.
+- <a id="ps-q4"></a>**PS-Q4.** How does the server get a private address? **Decided by the owner, 2026-12-30:** with the credentials of the user, only for the origins that they have already authorised. It is [PS-R10](#ps-r10).
