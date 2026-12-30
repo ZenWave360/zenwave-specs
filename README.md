@@ -52,6 +52,7 @@ A capability followed end to end. Breaking one of these breaks another repositor
 - [Dossier](flows/dossier.md): proposed document of a system, from its use cases to the blueprint of each context, for stakeholders and architects.
 - [Bidirectional ZFL visual editing](flows/zfl-visual-editing.md): proposed text-authoritative canvas editing, source preservation and host boundaries.
 - [Navigation map](flows/navigation-map.md): the screens of a system and where each result leads, from its event models and ZDLs.
+- [Spec walkthrough](flows/spec-walkthrough.md): proposed presentation, slide by slide, by which a person understands and validates a spec, over the navigation map.
 - [Webview protocol](flows/eventflow-webview-protocol.md): how a host drives the page.
 - [Visualization requests](flows/lsp-visualization-requests.md): the `zenwave/*` requests, and their [wire reference](flows/lsp-visualization-requests.md#wire-reference).
 - [DSL parser output](flows/dsl-parser-output.md): what a consumer can rely on.

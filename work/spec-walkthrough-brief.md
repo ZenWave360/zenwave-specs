@@ -2,6 +2,8 @@
 
 Written 2026-12-30 for a session that did not see the conversation behind it. It is to explore and design with the owner, by grilling, not to implement. Nothing here is decided unless it says so.
 
+**Answered 2026-12-30:** the rules are in [spec walkthrough](../flows/spec-walkthrough.md), with what is still open at its end. The tasks are in the [backlog](backlog.md#walk-tasks). The use case has not been tried by hand yet.
+
 ## The question
 
 A person has to review and validate a whole spec that someone else, or an agent, wrote. The owner is doing it now for the first time, with Pista Aberta and Arcadia Editions, and took part in the interviews of both. There is an explorer of files (the welcome page), one of screens (the navigation map) and a document (the dossier). None of them tells a story: where to begin, what matters and what can be left for later.

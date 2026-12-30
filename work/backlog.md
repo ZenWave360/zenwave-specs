@@ -320,7 +320,21 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
   - **Done in Arcadia, 2026-12-27:** the specs by domain ([PS-R1](../flows/project-spec.md#ps-r1)) in `orders-domain`, `catalog-domain`, `fulfillment-domain` and `arcadia-editions-modulith-api`, and the table of [PS-R8](../flows/project-spec.md#ps-r8) in the eight implementations.
   - **To decide in Arcadia before adapting the Kotlin code:** the flow of the modulith is the stable one, and the ZDLs of `feature/command-outcomes` follow the experimental one. With the ZDLs of `main` the linter gives the flow no errors and 43 warnings, some of them `stuck`; with those of the branch, 6 (2026-12-27).
 
-- [ ] <a id="walk-1"></a>**WALK/1** Slides that walk a person through a spec, use case by use case, over the navigation map (idea of the owner, 2026-12-30). To explore with the owner in another session, from its [brief](spec-walkthrough-brief.md). Done when its rules are proposed and one use case was tried by hand.
+<a id="walk-tasks"></a>
+Spec walkthrough. Rules: [WALK-R1 to WALK-R12](../flows/spec-walkthrough.md#walk-r1). In this order; nothing is built before the owner has judged WALK/2.
+
+- [x] <a id="walk-1"></a>**WALK/1** Design conversation with the owner, from the [brief](spec-walkthrough-brief.md): slides that walk a person through a spec, use case by use case, over the navigation map. **Done 2026-12-30:** the rules are proposed. The trial by hand, which was part of this task, is WALK/2.
+- [ ] **WALK/2** Pista Aberta: the script of *Book a slot* written by hand in Markdown, in both modes, of 8 to 12 slides each, with the element, the text, the note and the signals ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R6](../flows/spec-walkthrough.md#walk-r6)). In a new session, by an agent with a clean context. It stays in Pista Aberta. The owner reads it with the map open beside it and asks their agent. Done when the owner has judged it with these criteria, and the result is written here:
+  - they found a real doubt that they had not seen, or know what they looked at to say that there is none;
+  - the signals are few, and almost all deserve the pause;
+  - at the end they could explain the use case without opening the dossier.
+- [ ] **WALK/3** A throwaway player for the same script: it moves the camera of the map and speaks. It answers [WALK-Q1](../flows/spec-walkthrough.md#walk-q1). Then someone who was not in the interviews sees it, because the owner alone cannot judge whether it explains well. Blocked by: WALK/2, and only if it convinced the owner.
+- [ ] **WALK/4** With what WALK/2 and WALK/3 taught: correct the rules, decide the format of the script ([WALK-Q4](../flows/spec-walkthrough.md#walk-q4)) and answer [WALK-Q3](../flows/spec-walkthrough.md#walk-q3) and [WALK-Q5](../flows/spec-walkthrough.md#walk-q5). With the owner. Blocked by: WALK/3.
+- [ ] **WALK/5** dsl-kotlin and zenwave-lsp: read the script and check its elements against the spec ([WALK-R10](../flows/spec-walkthrough.md#walk-r10)). Blocked by: WALK/4.
+- [ ] **WALK/6** vistas: the player, with the map and the text of the use case ([WALK-R4](../flows/spec-walkthrough.md#walk-r4), [WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R7](../flows/spec-walkthrough.md#walk-r7)). Blocked by: WALK/4.
+- [ ] **WALK/7** VS Code: open a walkthrough, also from the [welcome page](../flows/project-spec.md#ps-r9), the links to the sources, and the current slide where the agent can read it ([WALK-R3](../flows/spec-walkthrough.md#walk-r3), [WALK-R12](../flows/spec-walkthrough.md#walk-r12)). With packaged smokes on desktop and web. Blocked by: WALK/5, WALK/6.
+- [ ] **WALK/8** zenwave-sdd: the skill that writes the script, and the one that answers the reviewer, writes the review file and makes the zip ([WALK-R3](../flows/spec-walkthrough.md#walk-r3), [WALK-R6](../flows/spec-walkthrough.md#walk-r6), [WALK-R9](../flows/spec-walkthrough.md#walk-r9)). Blocked by: WALK/4.
+- [ ] **WALK/9** Only what changes since a version ([WALK-R8](../flows/spec-walkthrough.md#walk-r8)). Blocked by: WALK/7, DOSSIER/8.
 
 - [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:
 
