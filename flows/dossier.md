@@ -131,17 +131,17 @@ The iteration and its guarantees are only in a dossier made from an iteration ([
 | Class diagram of a command | available | yes, collapsed |
 
 <a id="dos-r30"></a>
-**DOS-R30 (partial: from `iteration.md`; `docs/project.md` is DOSSIER/20). A dossier can be made from one file, which sets its scope.** The dossier remembers the file, in `from`, so what is added to it later is in the dossier, already checked; what someone unchecked stays unchecked.
+**DOS-R30 (exists). A dossier can be made from one file, which sets its scope.** The dossier remembers the file, in `from`, so what is added to it later is in the dossier, already checked; what someone unchecked stays unchecked.
 
 | File | Scope |
 | --- | --- |
-| `docs/project.md` | the whole spec: the files of its `spec:` block |
+| `docs/project.md` | the whole spec: the files of its [`spec:` block](project-spec.md#ps-r2), with the glossary and the ADRs of its repository. Without the block, the ones found by convention |
 | `iteration.md` | the goal of the iteration, its use cases in that order, what is left out, and the guarantees of its `verification-contract.md` |
 
-A use case that the iteration takes only in part says which outcomes. *Example:* with `outcomes 3, 4` the outcomes are numbered, and a line says "In this iteration: outcomes 3, 4". Only this dossier has the goal, what is left out and the guarantees: for stakeholders each guarantee and why it matters, for architects all of it.
+A use case that the iteration takes only in part says which outcomes. *Example:* with `outcomes 3, 4` the outcomes are numbered, and a line says "In this iteration: outcomes 3, 4". An event model of the project that no use case links to is a warning, because the document does not have it (*agent's detail*). Only the dossier of an iteration has the goal, what is left out and the guarantees: for stakeholders each guarantee and why it matters, for architects all of it.
 
 <a id="dos-r31"></a>
-**DOS-R31 (partial: `project.md` is DOSSIER/20). The user sees it as *Spec Dossier*, and one command opens it.** *Open Spec Dossier* opens the dossier made from that file, or creates it when there is none. It is in the ZenWave menu of the title bar for ZFL and ZDL, as an icon of the title bar for `project.md`, `iteration.md` and use cases, and in the menu of the tab, the explorer and the editor for all of them. When several dossiers were made from the file, it asks which one. From the palette, without such a file in view, it lists the dossiers of the workspace (*agent's detail*).
+**DOS-R31 (exists). The user sees it as *Spec Dossier*, and one command opens it.** *Open Spec Dossier* opens the dossier made from that file, or creates it when there is none. It is in the ZenWave menu of the title bar for ZFL and ZDL, as the ZenWave icon of the title bar for `project.md`, `iteration.md` and use cases, and in the menu of the tab, the explorer and the editor for all of them, also in the preview of Markdown. When several dossiers were made from the file, it asks which one. From the palette, without such a file in view, it lists the dossiers of the workspace (*agent's detail*).
 
 ## Changes since a version
 

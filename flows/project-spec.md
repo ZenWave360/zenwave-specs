@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules *proposed*, from the owner's answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Nothing is built. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built: the block is read, and [a dossier](dossier.md#dos-r30) uses it. The linter, the diagnostics and the navigation do not yet. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
@@ -34,7 +34,7 @@ A system with all its domains in one repository, such as a modulith, keeps its o
 ## The block
 
 <a id="ps-r2"></a>
-### PS-R2 (proposed). `project.md` starts with what the project uses
+### PS-R2 (partial: only the dossier uses it). `project.md` starts with what the project uses
 
 It is the front matter of `docs/project.md`, under `spec`. Each entry is a place, `from`, and its files by kind: `useCases`, `eventModels`, `zdl`, `zfl`, `openapi`, `asyncapi`. A kind has one path or a list. An unknown key is an error at its line.
 
@@ -51,10 +51,12 @@ spec:
 
 Without `from`, the paths are of the repository itself. *Example:* Pista Aberta, a project of its own with everything inside, has `zdl: docs/models/*.zdl`, `zfl: docs/business-flows/*.zfl` and `eventModels: docs/eventmodeling/*.md`.
 
+A path stays inside its place, with no `..`, and a `*` is any text of one name: `docs/use-cases/*-*.md` leaves the `README.md` out (*agent's detail*). What is wrong is a problem at its line, and the rest of the block still counts.
+
 The table of `project.md` keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
 
 <a id="ps-r3"></a>
-### PS-R3 (proposed). The places of `from` are tried in order, for each file, and the first that has it wins
+### PS-R3 (partial: only the dossier uses it). The places of `from` are tried in order, for each file, and the first that has it wins
 
 As the locations of `@zdl` are ([NAV-R9](../zenwave-lsp/navigation-spec.md#nav-r9)). A place is a folder, relative to the root of the repository, or an address. With the repository next door cloned, its files are used, with their uncommitted changes; without it, or on the web, the ones of the address. A file that no place has is an error on its line that names the places tried.
 
@@ -66,14 +68,14 @@ An entry with an address takes no `*`, because an address does not list a folder
 The usual one is `main`. An implementation that stays at an old version lists only addresses with its tags, and no folder: the repository next door has the current spec, which is not its own. *Example:* `orders-checkout-service-java` uses `https://raw.githubusercontent.com/arcadia-editions/orders-checkout-api/release/service-all/v0.2.0`.
 
 <a id="ps-r5"></a>
-### PS-R5 (proposed). With the block, only its files count, and the ZDLs that its flows name
+### PS-R5 (partial: only the dossier uses it, and two ZDLs with the same `id` are SYS/1.2). With the block, only its files count, and the ZDLs that its flows name
 
 An event model or a ZFL of the project is checked against the ZDLs of the block and those of the `@zdl` of its flows. Files of the open folders that are in neither are not offered, so the copies of a module in other repositories are never ambiguous ([EM-R6](event-modeling.md#em-r6)). The ZDLs that come only from a `@zdl` are of other systems. When a ZDL of the block and another have the same `id`, the one of the block wins.
 
 Without the block, the files are those of the open folders, as today.
 
 <a id="ps-r6"></a>
-### PS-R6 (proposed). An event model may be in any format with a reader, and one file is the one that counts
+### PS-R6 (partial: only the dossier uses it, and it reads event models in Markdown). An event model may be in any format with a reader, and one file is the one that counts
 
 The block does not say the format: the reader is chosen by the content ([EM-R2](event-modeling.md#em-r2)). Mermaid is the default, and Emlang stays only as a reference (owner, 2026-12-27). Copies in another format are not listed. A listed file that no reader recognises, such as evml or TEML, is an error on its line.
 
