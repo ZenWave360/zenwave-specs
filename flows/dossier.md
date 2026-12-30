@@ -78,7 +78,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 **DOS-R7 (exists). Single elements are chosen, and a whole context can be.** Choosing a use case checks its flows and, in each context, only what they touch: commands, their aggregates, events and rules. The rest is listed unchecked. A command brings only the aggregates it touches, and all those of its service when the model does not say which (owner, 2026-12-24). *Example:* in `service S for (Order, Invoice)`, a command that returns `Order` brings only `Order`. *Full blueprint* checks the whole ZDL, and elements can then be unchecked. With the architects preset, each context says in one line what was left out.
 
 <a id="dos-r8"></a>
-**DOS-R8 (partial: the new order is DOSSIER/17). A preset is an order and a first set of checks. It hides nothing.** Both presets come from the same commit.
+**DOS-R8 (exists). A preset is an order and a first set of checks. It hides nothing.** Both presets come from the same commit.
 
 | Preset | Order |
 | --- | --- |
@@ -112,16 +112,16 @@ The iteration and its guarantees are only in a dossier made from an iteration ([
 **DOS-R22 (exists). Each command has its own entry.** In view: its description, what triggers it (the method and URL, or the event it listens to), the commands it calls, and links to the events it emits. Its input and its output are collapsed blocks of fields. An output that is an aggregate of the document is a link to it instead, so its fields are not repeated ([DOS-R5](#dos-r5)), and an input without a type, such as `id`, is one line (both *agent's detail*). *Example:* `confirmOrder` is triggered by the event `PaymentAuthorized`, and links to `OrderConfirmed` and `OrderConfirmationRejected`.
 
 <a id="dos-r26"></a>
-**DOS-R26 (partial: in `dsl-docs`; the server, the page and VS Code are DOSSIER/15). The event model of a use case goes under it.** A use case links to an event model, a Markdown file with an `eventmodeling` diagram, or to one heading of it. Its diagram is drawn in the use case, in both presets. When two use cases link to the same one, it is drawn in the first and linked from the other. The commands, queries and events of the diagram count as reached by the use case, as if it linked to them. *Example:* `[citizen-booking: Book a slot](../eventmodeling/citizen-booking.md#book-a-slot)` draws that diagram and checks `bookSlot` and `BookingConfirmed`.
+**DOS-R26 (exists). The event model of a use case goes under it.** A use case links to an event model, a Markdown file with an `eventmodeling` diagram, or to one heading of it. Its diagram is drawn in the use case, in both presets. When two use cases link to the same one, it is drawn in the first and linked from the other. The commands, queries and events of the diagram count as reached by the use case, as if it linked to them. *Example:* `[citizen-booking: Book a slot](../eventmodeling/citizen-booking.md#book-a-slot)` draws that diagram and checks `bookSlot` and `BookingConfirmed`.
 
 <a id="dos-r27"></a>
-**DOS-R27 (exists in `dsl-docs`). A command of an API that no use case reaches is a warning.** One warning for each ZDL, with the names, and only when the dossier has use cases. *Example:* "no use case reaches `FacilityCatalogService.updateBookableUnit`".
+**DOS-R27 (exists). A command of an API that no use case reaches is a warning.** One warning for each ZDL, with the names, and only when the dossier has use cases and is not of an iteration, which does not have to reach everything. *Example:* "no use case reaches `FacilityCatalogService.updateBookableUnit`".
 
 <a id="dos-r28"></a>
-**DOS-R28 (partial: the document has the links; opening and rewriting them is DOSSIER/16). Everything links to its source.** Each use case, event model, flow, context, aggregate, entity, command, event and ADR links to its file: at its line in a ZDL or a ZFL, at its heading in Markdown. A link of the model of a use case goes to its section of the document, and to the file when that section is not there. In VS Code the links open the file. When exporting, the user chooses where they go: GitHub at a tag or a branch, each file in its own repository; relative paths; or no links. *Example:* `models/bookings.zdl#L40` becomes `https://github.com/<owner>/<repository>/blob/v1.0.0/docs/models/bookings.zdl#L40`.
+**DOS-R28 (exists). Everything links to its source.** Each use case, event model, flow, context, aggregate, entity, command, event and ADR links to its file: at its line in a ZDL or a ZFL, at its heading in Markdown. A link of the model of a use case goes to its section of the document, and to the file when that section is not there. In VS Code the links open the file. When exporting, the user chooses where they go: GitHub at a tag or a branch, each file in its own repository; relative paths; or no links. *Example:* `models/bookings.zdl#L40` becomes `https://github.com/<owner>/<repository>/blob/v1.0.0/docs/models/bookings.zdl#L40`.
 
 <a id="dos-r29"></a>
-**DOS-R29 (proposed). The diagrams of each preset are chosen in the tree.** There is no button for all of them.
+**DOS-R29 (exists). The diagrams of each preset are chosen in the tree.** There is no button for all of them. A class diagram with more than 40 types starts unchecked, because it cannot be read (*agent's detail*).
 
 | Diagram | Stakeholders | Architects |
 | --- | --- | --- |
@@ -131,17 +131,17 @@ The iteration and its guarantees are only in a dossier made from an iteration ([
 | Class diagram of a command | available | yes, collapsed |
 
 <a id="dos-r30"></a>
-**DOS-R30 (proposed). A dossier can be made from one file, which sets its scope.** The dossier remembers the file, so what is added to it appears later.
+**DOS-R30 (partial: from `iteration.md`; `docs/project.md` is DOSSIER/20). A dossier can be made from one file, which sets its scope.** The dossier remembers the file, in `from`, so what is added to it later is in the dossier, already checked; what someone unchecked stays unchecked.
 
 | File | Scope |
 | --- | --- |
 | `docs/project.md` | the whole spec: the files of its `spec:` block |
 | `iteration.md` | the goal of the iteration, its use cases in that order, what is left out, and the guarantees of its `verification-contract.md` |
 
-A use case that the iteration takes only in part says which outcomes. *Example:* `outcomes 3, 4` shows those two as the ones of this iteration. Only this dossier has the goal, what is left out and the guarantees: for stakeholders each guarantee and why it matters, for architects all of it.
+A use case that the iteration takes only in part says which outcomes. *Example:* with `outcomes 3, 4` the outcomes are numbered, and a line says "In this iteration: outcomes 3, 4". Only this dossier has the goal, what is left out and the guarantees: for stakeholders each guarantee and why it matters, for architects all of it.
 
 <a id="dos-r31"></a>
-**DOS-R31 (proposed). The user sees it as *Spec Dossier*, and one command opens it.** *Open Spec Dossier* opens the dossier made from that file, or creates it when there is none. It is in the ZenWave menu of the title bar for ZFL and ZDL, as an icon of the title bar for `project.md`, `iteration.md` and use cases, and in the menu of the tab, the explorer and the editor for all of them.
+**DOS-R31 (partial: `project.md` is DOSSIER/20). The user sees it as *Spec Dossier*, and one command opens it.** *Open Spec Dossier* opens the dossier made from that file, or creates it when there is none. It is in the ZenWave menu of the title bar for ZFL and ZDL, as an icon of the title bar for `project.md`, `iteration.md` and use cases, and in the menu of the tab, the explorer and the editor for all of them. When several dossiers were made from the file, it asks which one. From the palette, without such a file in view, it lists the dossiers of the workspace (*agent's detail*).
 
 ## Changes since a version
 
