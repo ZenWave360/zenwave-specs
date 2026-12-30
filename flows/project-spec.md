@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built: the block is read, and [a dossier](dossier.md#dos-r30) and [the navigation map](navigation-map.md#nav-r22) use it. The linter, the diagnostics and the definitions do not yet. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built: the block is read, and [a dossier](dossier.md#dos-r30) and [the navigation map](navigation-map.md#nav-r22) use it, and so do the map and the findings of each event model ([PS-R5](#ps-r5)). The linter of zenwave-sdk does not yet. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
@@ -68,9 +68,13 @@ An entry with an address takes no `*`, because an address does not list a folder
 The usual one is `main`. An implementation that stays at an old version lists only addresses with its tags, and no folder: the repository next door has the current spec, which is not its own. *Example:* `orders-checkout-service-java` uses `https://raw.githubusercontent.com/arcadia-editions/orders-checkout-api/release/service-all/v0.2.0`.
 
 <a id="ps-r5"></a>
-### PS-R5 (partial: only the dossier uses it, and two ZDLs with the same `id` are SYS/1.2). With the block, only its files count, and the ZDLs that its flows name
+### PS-R5 (partial: the editor does it, the linter of zenwave-sdk does not). With the block, only its files count, and the ZDLs that its flows name
 
 An event model or a ZFL of the project is checked against the ZDLs of the block and those of the `@zdl` of its flows. Files of the open folders that are in neither are not offered, so the copies of a module in other repositories are never ambiguous ([EM-R6](event-modeling.md#em-r6)). The ZDLs that come only from a `@zdl` are of other systems. When a ZDL of the block and another have the same `id`, the one of the block wins.
+
+The project of an event model is the nearest `docs/project.md` above it, in its repository, that has a block. When that repository is not open in the editor, an open project that lists the event model goes first (*agent's detail*). *Example:* with only `arcadia-editions-modulith-service-kotlin` open, `../orders-domain/eventmodeling/customer-order.md` is checked against the ZDLs of the service.
+
+When a ZDL of the block is not found, the map says so, with the line of the block, and the event model does not get `em.module-missing` for it ([EM-R8](event-modeling.md#em-r8)).
 
 Without the block, the files are those of the open folders, as today.
 
