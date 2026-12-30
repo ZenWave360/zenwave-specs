@@ -80,23 +80,23 @@ Without the block, the files are those of the open folders, as today.
 The block does not say the format: the reader is chosen by the content ([EM-R2](event-modeling.md#em-r2)). Mermaid is the default, and Emlang stays only as a reference (owner, 2026-12-27). Copies in another format are not listed. A listed file that no reader recognises, such as evml or TEML, is an error on its line.
 
 <a id="ps-r7"></a>
-### PS-R7 (proposed). The tools say which files they used and from where
+### PS-R7 (proposed; the request of the editor is done). The tools say which files they used and from where
 
 The editor has a list of the files of the project by kind, each with its place, and the linter names them in its report. What comes from an address is only to read. Nothing warns that the spec and the code are of different versions: the spec goes ahead of the code on purpose.
 
 ## The welcome page
 
 <a id="ps-r9"></a>
-### PS-R9 (proposed). Opening a repository with a `spec` block opens a page that shows how to find one's way in the project
+### PS-R9 (approved by the owner, 2026-12-30). Opening a repository with a `spec` block opens a page that shows how to find one's way in the project
 
-Idea of the owner, 2026-12-30. The first thing someone sees is where everything is, without knowing the folders or the ZenWave commands.
+Idea of the owner. The first thing someone sees is where everything is, without knowing the folders or the ZenWave commands.
 
 - It is a tab, *Welcome to `<project>`*, each time a workspace folder with a `spec` block in its `docs/project.md` is opened. Without the block nothing opens.
-- At the top, the title and the first paragraph of `project.md`, and two buttons: *Navigation Map* and *Spec Dossier*.
-- Below, one section for each kind of the block, in the order in which they are read: use cases, event models, flows, models and APIs. Each says in one sentence what it is for, and lists its files by their title, with the place of those from another repository ([PS-R7](#ps-r7)). A click opens the file, and its small icons open its views, such as the map of an event model or the diagrams of a ZDL.
+- At the top, the title and the first paragraph of `project.md`, and two buttons: *Navigation Map* and *Spec Dossier*. Then how many files of each kind there are; a click goes to their section.
+- Below, one section for each kind of the block, in the order in which they are read: use cases, event models, flows, models and APIs. Each says in one sentence what it is for and the folder of its files, and lists them by their title, with the place of those from another repository ([PS-R7](#ps-r7)). A click opens the file, and its small icons open its views, such as the map of an event model or the diagrams of a ZDL.
 - A file that no place has is in its section, with the places that were tried. A kind that the block does not have is left out.
 
-Details of an agent, to confirm: a check *Show when this repository opens* turns it off for that repository, and the command *Open Project Welcome* opens it at any time; with files already open, the tab does not take the focus; it is the list of SYS/1.5, not one more. With two repositories in the workspace, each has its page and only the first opens.
+Details: a check *Show when this repository opens* turns it off for that repository, and the command *Open Project Welcome* opens it at any time; with files already open, the tab is behind them; a file at an address opens in the browser; what is wrong in the block is at the end, with its line; it is the list of SYS/1.5, not one more. With two repositories in the workspace, each has its page and only the first opens.
 
 ## Which code corresponds to which spec
 

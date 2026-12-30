@@ -271,6 +271,29 @@ Owner, 2026-12-30, so that the map of a whole project does not have every lane a
 - Going to a card of a closed lane opens that lane.
 - With only one lane there is no row.
 
+<a id="nav-r25"></a>
+### NAV-R25 (proposed). An event of a command that did not end well is told apart
+
+Asked by the owner on 2026-12-30: event modeling is linear, and `OrderCreated` and `StockUnavailable` look as if both happened.
+
+- **The ZDL says which one it is**: an event in a `@failure(events: …)` of the command, and in none of its `@success`. Nothing is written in the event model, and Mermaid has no colour for one frame, only for each type.
+- Behind the screens ([NAV-R20](#nav-r20)) its note is red, with a dashed border and the word *Event · failure*, so it is not only a colour. An event that several commands publish is red only when it is a failure of all of them.
+- As a result it is like an error ([NAV-R4](#nav-r4)): ✕, a dashed arrow, after the ones that end well. It leads to the screen that the event model draws after it and, without one, the person stays on the form. It does so also when the command returns something: then nothing came back.
+- A screen drawn after it is an ending of its own: nobody goes on to it from the one before ([NAV-R4](#nav-r4), `next`).
+- Without a ZDL, or without the annotation, both events look the same: nobody said it.
+
+```
+tf 01 ui Customer.Checkout
+tf 02 cmd OrdersCheckout.startOrderCheckout
+tf 03 evt OrdersCheckout.OrderCreated ->> 02
+tf 04 rmo OrdersCheckout.Order ->> 02
+tf 05 ui Customer.OrderStatus
+tf 06 evt OrdersCheckout.StockUnavailable ->> 02
+tf 07 ui Customer.SoldOut ->> 06
+```
+
+The last two frames are only for a failure that has a screen of its own.
+
 <a id="nav-r11"></a>
 ### NAV-R11 (proposed). A wireframe says what is there, not how it looks
 
