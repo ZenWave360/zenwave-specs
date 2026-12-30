@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built: the block is read, and [a dossier](dossier.md#dos-r30) uses it. The linter, the diagnostics and the navigation do not yet. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built: the block is read, and [a dossier](dossier.md#dos-r30) and [the navigation map](navigation-map.md#nav-r22) use it. The linter, the diagnostics and the definitions do not yet. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
@@ -83,6 +83,20 @@ The block does not say the format: the reader is chosen by the content ([EM-R2](
 ### PS-R7 (proposed). The tools say which files they used and from where
 
 The editor has a list of the files of the project by kind, each with its place, and the linter names them in its report. What comes from an address is only to read. Nothing warns that the spec and the code are of different versions: the spec goes ahead of the code on purpose.
+
+## The welcome page
+
+<a id="ps-r9"></a>
+### PS-R9 (proposed). Opening a repository with a `spec` block opens a page that shows how to find one's way in the project
+
+Idea of the owner, 2026-12-30. The first thing someone sees is where everything is, without knowing the folders or the ZenWave commands.
+
+- It is a tab, *Welcome to `<project>`*, each time a workspace folder with a `spec` block in its `docs/project.md` is opened. Without the block nothing opens.
+- At the top, the title and the first paragraph of `project.md`, and two buttons: *Navigation Map* and *Spec Dossier*.
+- Below, one section for each kind of the block, in the order in which they are read: use cases, event models, flows, models and APIs. Each says in one sentence what it is for, and lists its files by their title, with the place of those from another repository ([PS-R7](#ps-r7)). A click opens the file, and its small icons open its views, such as the map of an event model or the diagrams of a ZDL.
+- A file that no place has is in its section, with the places that were tried. A kind that the block does not have is left out.
+
+Details of an agent, to confirm: a check *Show when this repository opens* turns it off for that repository, and the command *Open Project Welcome* opens it at any time; with files already open, the tab does not take the focus; it is the list of SYS/1.5, not one more. With two repositories in the workspace, each has its page and only the first opens.
 
 ## Which code corresponds to which spec
 

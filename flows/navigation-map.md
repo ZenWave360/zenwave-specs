@@ -24,7 +24,7 @@ As with the event models, a screen, a transition, a finding or a message decided
 ## The graph
 
 <a id="nav-r1"></a>
-### NAV-R1 (proposed). One map is the event models of one folder
+### NAV-R1 (proposed). One map is the event models of one folder, of one file or of a project
 
 The map joins the event models directly in a folder, not in its subfolders, because the same process may be there in another format. *Example:* Pista Aberta has six in `docs/eventmodeling/`, and copies in `emlang/`, `evml/` and `teml/`. It works from the [intermediate model](event-modeling.md#em-r1), so any format gives a map, and two formats of the same process give the same one. Sketches ([EM-R17](event-modeling.md#em-r17)) take part only when the folder has nothing else, so that a first model without modules has its map, and an example beside real ones does not get into theirs. A file that cannot be read is named in the result, and the others still give a map.
 
@@ -112,7 +112,7 @@ From [EM-R21](event-modeling.md#em-r21) (owner, 2026-12-27).
 <a id="nav-r9"></a>
 ### NAV-R9 (proposed). The JSON is the contract, for the page and for agents
 
-One object: `screens`, `actions`, `views`, `edges`, `unused`, `findings` and `files`, with stable ids and in a stable order, the one of the files by path and of what is inside them. The fields that the page draws (name, type, enum values, required, description) are in the graph, so no reader needs the ZDLs. There is also a Mermaid flowchart of screens and actions, for a document.
+One object: `screens`, `sequences` ([NAV-R21](#nav-r21)), `actions`, `views`, `edges`, `unused`, `findings` and `files`, with stable ids and in a stable order, the one of the files by path and of what is inside them. Actions and views have a `label`, the name as the event model writes it: `Booking.bookSlot`. The fields that the page draws (name, type, enum values, required, description) are in the graph, so no reader needs the ZDLs. There is also a Mermaid flowchart of screens and actions, for a document.
 
 <a id="nav-r15"></a>
 ### NAV-R15 (proposed). A map without ZDLs
@@ -157,7 +157,7 @@ The map follows the event model, but the pages are generated from the ZDL, so th
 
 Redesigned by the owner on 2026-12-27: the map is to find one's way, and a screen is read apart ([NAV-R19](#nav-r19)).
 
-- One band for each actor. A screen is a card, and beside it one card for the form of each action. What no journey uses goes apart, at the end.
+- One band for each actor, with its sequences ([NAV-R21](#nav-r21)). A screen is a card, and after it one card for the form of each action. What no journey uses goes apart, at the end.
 - **Every card has the same width and height**, whatever is in it. It has, from top to bottom: a large title, readable with the whole map in view; the drawing of its archetype; and small buttons to where one can go from it. When the buttons do not fit, the last one says how many more there are and opens the card. A title that does not fit is cut after its last line, and is whole in the tooltip and for a screen reader.
 - **The archetype says what kind of screen it is, not what it has.** It is the same drawing for all the cards of a kind, without names of fields:
 
@@ -184,7 +184,8 @@ Redesigned by the owner on 2026-12-27: the map is to find one's way, and a scree
 Owner, 2026-12-27.
 
 - The overlay has the wireframe ([NAV-R11](#nav-r11)) of one card, at its normal size, with scroll when it is long. The map stays behind, dimmed, with its place and its zoom.
-- **Its buttons walk inside it:** an action to its form, a result to its screen, *Cancel* back. *Example:* *See my bookings* shows *My Bookings* in the same overlay. A result that leads nowhere is drawn disabled, and says so.
+- **Its buttons walk inside it:** an action to its form, a result to its screen, *Cancel* back.
+- **A form ends with the button of its command and, beside it, *Cancel*.** The button has the name that the event model writes, `Booking.bookSlot`, and so does the card, so that the source is easy to find (owner, 2026-12-30). Below, *What it returns* has one button for each result, first the successes and then the errors. The button of the command goes to the screen of the success when there is only one, and to the results when there are several (*agent's detail*). *Example:* *See my bookings* shows *My Bookings* in the same overlay. A result that leads nowhere is drawn disabled, and says so.
 - *Back* and the breadcrumbs, over the wireframe, go over what was walked since it was opened. *Back* on the first card closes it.
 - It closes with the X of its corner, with a click outside it and with Escape. A drag that starts inside and ends outside does not close it.
 - **On closing, the map is as it was**, with the last screen marked. Only when that card is out of sight the map moves to show it, with the same zoom. Opening it again starts another walk.
@@ -221,6 +222,55 @@ How it is drawn (agent, 2026-12-29; each can be changed):
 - The form has a link to its command and the view one to its read model, so they are reached with the lanes closed too.
 - What is in no ZDL has its fields and no diagram. A server from before this rule has no lanes to open.
 
+<a id="nav-r21"></a>
+### NAV-R21 (proposed). Each sequence is a row that starts at the left, with its title
+
+Owner, 2026-12-30: with all the screens in one line, nobody sees where each task starts.
+
+- A sequence is one journey of one actor: the steps of a fence, in order. Its title is that of the journey, the heading above the fence.
+- Its first screen is at the left, and its arrows stay in the row. A screen that is in several sequences has a card in each, as in a storyboard; opening any of them opens the same screen (*agent's detail*).
+- A sequence is never cut into two rows.
+- Below them, in the band of the actor, are its screens that are in no sequence, such as the detail that a ZDL adds ([NAV-R5](#nav-r5)).
+
+<a id="nav-r22"></a>
+### NAV-R22 (proposed). A file has its map, and `docs/project.md` has the one of the project
+
+Owner, 2026-12-30.
+
+| From | The button of the title bar | Also in the menu of the tab and the palette |
+| --- | --- | --- |
+| an event model | the map of that file alone | the map of its folder |
+| `docs/project.md` | the map of the event models of its [`spec` block](project-spec.md#ps-r2), beside the button of the dossier | the same |
+
+The map of one file is worked out with the whole folder and then cut: its actions lead to the screens of other files, which are drawn with no actions, and its findings are the same as in the whole map. Only what is of no file, such as the commands that nobody uses, is left out.
+
+<a id="nav-r23"></a>
+### NAV-R23 (proposed). A person who chooses something between two queries has two screens
+
+`ui`, `rmo`, `ui`, with no command, because nothing changes in the system (owner, 2026-12-30):
+
+```
+tf 01 rmo Facility.listOfferedFacilities
+tf 02 ui Citizen.OfferedFacilities
+tf 03 rmo SlotOccupancy.getSlotAvailability
+tf 04 ui Citizen.FreeSlots
+```
+
+The query in the middle is shown only on the second screen ([EM-R17](event-modeling.md#em-r17)). The first has a button to go on, with the name of that query and, when a ZDL says it, what it asks for: *SlotOccupancy.getSlotAvailability, with facilityId, date → Free slots*.
+
+Two read models that go to the same `ui` are one screen with two views, such as a list with its detail beside it. No finding asks which was meant: both are right.
+
+<a id="nav-r24"></a>
+### NAV-R24 (proposed). A row of actors above the map chooses whose sequences are drawn
+
+Owner, 2026-12-30, so that the map of a whole project does not have every lane at once.
+
+- Each actor is a small figure with its name below and how many sequences it has. A click opens its lane below, or closes it.
+- Several may be open at once, in the order of the row, and at the start only the first one is (*agent's detail*; the owner left the choice open).
+- What is in no journey and what is *By itself* ([NAV-R20](#nav-r20)) are in the row too, closed at the start.
+- Going to a card of a closed lane opens that lane.
+- With only one lane there is no row.
+
 <a id="nav-r11"></a>
 ### NAV-R11 (proposed). A wireframe says what is there, not how it looks
 
@@ -245,7 +295,7 @@ Announced in `capabilities.experimental.customRequests` ([decision 0002](../deci
 
 | | Fields |
 | --- | --- |
-| params | `textDocument: { uri }`, any event model of the folder; `candidates?`, the URIs of the files the client found, where the server cannot list them, as on the web |
+| params | `textDocument: { uri }`, any event model of the folder, or `docs/project.md` ([NAV-R22](#nav-r22)); `only?`, for the map of that file alone; `candidates?`, the URIs of the files the client found, where the server cannot list them, as on the web |
 | result | `graph` ([NAV-R9](#nav-r9)), with its files as URIs; `mermaid`; `problems: [{ file, message }]`, what could not be read, whole or in part: event models, ZDLs with syntax errors, ZFLs, or the folder |
 
 The ZDLs are chosen as for the diagnostics ([EM-R6](event-modeling.md#em-r6), [EM-R12](event-modeling.md#em-r12)). Text open in the editor goes before the one on disk. The map is of the folder: when the document asked for no longer exists, or is no longer an event model, the others still give the map. It is an error of the request, `documentNotFound` or `unsupportedDocument`, only when no event model is left. Columns count characters, as in [EM-R3](event-modeling.md#em-r3), and the client turns them into its own.
@@ -253,7 +303,7 @@ The ZDLs are chosen as for the diagnostics ([EM-R6](event-modeling.md#em-r6), [E
 <a id="nav-r14"></a>
 ### NAV-R14 (proposed). VS Code: *Open Navigation Map*
 
-On an event model, from its title, the explorer and the command palette. It opens beside the file, one for each folder, on the screen of the cursor when there is one. It follows the changes of the event models and the ZDLs while it is open. `openSource` goes to the line. With a server that does not announce the request, the command is not offered. A folder with event models and no ZDL is enough for the extension to start: by its `*.em.yaml`, `*.em.yml`, `*.mmd` or `*.mermaid`, or by the command itself for Markdown. It works on the web too.
+From the title bar of the file, the menu of its tab and the command palette, and not from the explorer or the text (owner, 2026-12-30): which map each one opens is [NAV-R22](#nav-r22). It opens beside the file, one for each map, on the screen of the cursor when there is one. It follows the changes of the event models and the ZDLs while it is open. `openSource` goes to the line. With a server that does not announce the request, the command is not offered. A folder with event models and no ZDL is enough for the extension to start: by its `*.em.yaml`, `*.em.yml`, `*.mmd` or `*.mermaid`, or by the command itself for Markdown. It works on the web too.
 
 <a id="decisions"></a>
 ## Decisions to confirm
