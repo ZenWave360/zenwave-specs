@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built: the block is read, and [a dossier](dossier.md#dos-r30) and [the navigation map](navigation-map.md#nav-r22) use it, and so do the map and the findings of each event model ([PS-R5](#ps-r5)). The linter of zenwave-sdk does not yet. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories ([PS-Q4](#ps-q4)) and the linter of zenwave-sdk are left. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
@@ -34,7 +34,7 @@ A system with all its domains in one repository, such as a modulith, keeps its o
 ## The block
 
 <a id="ps-r2"></a>
-### PS-R2 (partial: only the dossier uses it). `project.md` starts with what the project uses
+### PS-R2 (partial: the editor uses it, the linter of zenwave-sdk does not). `project.md` starts with what the project uses
 
 It is the front matter of `docs/project.md`, under `spec`. Each entry is a place, `from`, and its files by kind: `useCases`, `eventModels`, `zdl`, `zfl`, `openapi`, `asyncapi`. A kind has one path or a list. An unknown key is an error at its line.
 
@@ -56,9 +56,11 @@ A path stays inside its place, with no `..`, and a `*` is any text of one name: 
 The table of `project.md` keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
 
 <a id="ps-r3"></a>
-### PS-R3 (partial: only the dossier uses it). The places of `from` are tried in order, for each file, and the first that has it wins
+### PS-R3 (partial: the editor does it, the linter of zenwave-sdk does not). The places of `from` are tried in order, for each file, and the first that has it wins
 
 As the locations of `@zdl` are ([NAV-R9](../zenwave-lsp/navigation-spec.md#nav-r9)). A place is a folder, relative to the root of the repository, or an address. With the repository next door cloned, its files are used, with their uncommitted changes; without it, or on the web, the ones of the address. A file that no place has is an error on its line that names the places tried.
+
+In the editor it is `spec.file-missing`, on the path as it is written; a mistake of the block is `spec.invalid`, and an event model of no known format ([PS-R6](#ps-r6)) `spec.format-unknown`. Of an address the error says that it cannot be read and why that may be, because the server is not told: it is not there, it is private, or its domain is not in `zenwave.architecture.allowedDomains`. Where the folders cannot be listed, as on the web, no file is said to be missing.
 
 An entry with an address takes no `*`, because an address does not list a folder: it is an error, so that the spec is the same in both places.
 
@@ -74,12 +76,16 @@ An event model or a ZFL of the project is checked against the ZDLs of the block 
 
 The project of an event model is the nearest `docs/project.md` above it, in its repository, that has a block. When that repository is not open in the editor, an open project that lists the event model goes first (*agent's detail*). *Example:* with only `arcadia-editions-modulith-service-kotlin` open, `../orders-domain/eventmodeling/customer-order.md` is checked against the ZDLs of the service.
 
+A flow of the project works the same way (*agent's detail*). Its systems take the ZDL of the block instead of another copy with the same `id` that their `@zdl` finds first: going to the definition of a command, the findings of the flow and its views. A click on the text of the `@zdl` still opens the file written there.
+
+An open ZDL of the block gets the [destination conflicts](navigation-map.md#nav-r17) of the event models of the block, also of those in a repository that is not open.
+
 When a ZDL of the block is not found, the map says so, with the line of the block, and the event model does not get `em.module-missing` for it ([EM-R8](event-modeling.md#em-r8)).
 
 Without the block, the files are those of the open folders, as today.
 
 <a id="ps-r6"></a>
-### PS-R6 (partial: only the dossier uses it, and it reads event models in Markdown). An event model may be in any format with a reader, and one file is the one that counts
+### PS-R6 (partial: the editor does it, and a dossier only reads event models in Markdown). An event model may be in any format with a reader, and one file is the one that counts
 
 The block does not say the format: the reader is chosen by the content ([EM-R2](event-modeling.md#em-r2)). Mermaid is the default, and Emlang stays only as a reference (owner, 2026-12-27). Copies in another format are not listed. A listed file that no reader recognises, such as evml or TEML, is an error on its line.
 
@@ -116,4 +122,4 @@ One row for each version of the code: its tag, and those of its models and contr
 - **PS-Q1.** Are the use cases and event models types of artifact in the global manifest, and published in `service-all` as the ZDLs are? The model of the manifest takes any type; its schema was not checked.
 - **PS-Q2.** Are the contracts of the services that a project consumes listed in the block, or do they come from the `apis` of its ZDL?
 - **PS-Q3.** Can the files of a folder next door be edited from here? Nothing forbids it today, and they are other repositories, with their own commits.
-- **PS-Q4.** How does the server get a private address? For the manifest, the client hands over the credentials ([0008](../decisions/0008-credentials-are-handed-over-per-request.md)); not checked for these files.
+- <a id="ps-q4"></a>**PS-Q4.** How does the server get a private address? For the manifest, the client hands over the credentials ([0008](../decisions/0008-credentials-are-handed-over-per-request.md)); not checked for these files. *Checked 2026-12-30:* an address of the block is read without credentials, by the same reader as a direct one of a `@zdl` ([NAV-Q9](../zenwave-lsp/navigation-spec.md#nav-q9)), so a private one fails. *Proposed by an agent:* the same as for the manifest. It is tried without a credential; when it is refused, the client is asked, which gives one only for the origins that the user authorised. `project.md` cannot authorise any. To decide by the owner, because a file of a repository would then make the editor send a token.
