@@ -54,7 +54,7 @@ The cover tells in a few slides what the system is for, who uses it and the prop
 
 A slide is a step of the script: the view, the element to go to, what to highlight, the text, the note for the voice and the signals of [WALK-R6](#walk-r6). The agent does not draw. So what is seen always comes from the models, and a mistake of the agent can only be in what it says or chooses. Paused, the map is the one of always, with its links to the sources.
 
-The first two views are the navigation map and the text of the use case. The states of an aggregate, the class diagram of a command and the flow of the system come later, without changing the form of the script.
+The player is a mode of the page of the map: the slides are in the place of the details, and whoever touches the map pauses the tour (*agent's detail*). The views are the navigation map with its wireframes, the text of the use case, the lines of a source and the class diagram of a command. The states of an aggregate and the flow of the system come later, without changing the form of the script.
 
 <a id="walk-r6"></a>
 ### WALK-R6 (proposed). A discreet signal says what has no support
@@ -134,9 +134,9 @@ To make a tour has to take much less than to implement the use case.
 
 ```markdown
 ---
-useCase: use-cases/01-book-a-slot.md
 language: es
 author: Sonnet 5.6
+context: 3f9a0c21b7de
 ---
 # Reservar una pista
 
@@ -149,6 +149,8 @@ Una persona quiere jugar y busca una hora libre.
 
 > Lo que se lee en voz alta, en una línea.
 ```
+
+The three keys above are optional. `context` is the version of the context that the author was given, which code writes; another one now means that the spec changed since, and the player says so. The use case is the one of the name of the file.
 
 | Key | In a slide |
 | --- | --- |
@@ -175,7 +177,7 @@ What is wrong is a problem with its file and its line, and the rest of the tour 
 <a id="walk-r15"></a>
 ### WALK-R15 (proposed). A doubt is shown on its slide, and all of them at the end
 
-It goes to the slide that names its same element; if there is none, to the one that cites its same lines, and then to one on the same screen. A slide has two at most. The one that no slide has is only in the last slide, *What is left to decide*, which code adds with all of them and a way to go to each slide.
+It goes to the slide with which it has most in common: naming its same element counts most, then being on the same screen, and citing its same lines adds to both. A slide has two at most. The one that no slide has is only in the last slide, *What is left to decide*, which code adds with all of them and a way to go to each slide.
 
 *Known weakness:* a doubt can be put on a slide where it is not so clear, as "after a refusal" on the confirmation.
 
