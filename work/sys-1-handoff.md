@@ -22,7 +22,7 @@ Arcadia was also reorganised by domain, and pushed to `main` on 2026-12-27: the 
 `orders-domain`, `catalog-domain` and `fulfillment-domain`, and the modulith keeps its own copy in `arcadia-editions-modulith-api`.
 
 **Checked.** zenwave-sdk: the 677 tests of `zenwave-sdk-cli` passed on `50aec17a`; after `a99f4485`, only the 53 of the lint, all
-passing. The other modules of the SDK were not run. `lint-zdl.sh` was tried with the local 2.13.0 on Pista Aberta (0 errors, 1
+passing. The other modules of the SDK were not run. `lint-zdl.sh` was tried with the local 2.13.0-SNAPSHOT on Pista Aberta (0 errors, 1
 warning), on the ZDLs and the flow of the modulith (0 errors, 6 warnings), on a missing file, on a ZDL warning with and without
 `--strict`, and on a clean installation. Nobody has reviewed either change, and no skill was run with an agent.
 
@@ -56,7 +56,7 @@ Pista Aberta, 124 paths.
 ## What comes next
 
 1. **Review** `feature/lint-project` of zenwave-sdk and `3cfa163` of zenwave-sdd.
-2. **Release zenwave-sdk 2.13.0, and then push zenwave-sdd.** In that order: `lint-zdl.sh` without files needs 2.13.0. With an older
+2. **Release zenwave-sdk 2.12.1, and then push zenwave-sdd.** In that order: `lint-zdl.sh` without files needs 2.12.1. With an older
    SDK it fails and says so, because the SDK itself ignores `projectFile` and answers that all is well.
 3. **SYS/1.7 and the rest of SYS/3.** Kotlin: rename `docs/zenwave-sdd-overlay.md` to `docs/project.md`, add the block, update its
    skills. Pista Aberta has the file and the block; its table still repeats the rows of the block, and its lint command names folders.
