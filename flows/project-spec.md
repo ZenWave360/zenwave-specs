@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories are read with the credentials of the user ([PS-R10](#ps-r10)). The linter of zenwave-sdk does it too, with `projectFile`, from 2.13.0. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories are read with the credentials of the user ([PS-R10](#ps-r10)). The linter of zenwave-sdk does it too, with `projectFile`, from 2.13.0, and the template, the skills and `lint-zdl.sh` of zenwave-sdd use the block. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
