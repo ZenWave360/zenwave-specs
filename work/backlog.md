@@ -321,20 +321,33 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
   - **To decide in Arcadia before adapting the Kotlin code:** the flow of the modulith is the stable one, and the ZDLs of `feature/command-outcomes` follow the experimental one. With the ZDLs of `main` the linter gives the flow no errors and 43 warnings, some of them `stuck`; with those of the branch, 6 (2026-12-27).
 
 <a id="walk-tasks"></a>
-Spec walkthrough. Rules: [WALK-R1 to WALK-R12](../flows/spec-walkthrough.md#walk-r1). In this order; nothing is built before the owner has judged WALK/2.
+Spec Tour, before *spec walkthrough*. Rules: [WALK-R1 to WALK-R15](../flows/spec-walkthrough.md#walk-r1). In this order. **2026-12-31:** the owner asked for the real implementation; all local.
 
 - [x] <a id="walk-1"></a>**WALK/1** Design conversation with the owner, from the [brief](spec-walkthrough-brief.md): slides that walk a person through a spec, use case by use case, over the navigation map. **Done 2026-12-30:** the rules are proposed. The trial by hand, which was part of this task, is WALK/2.
-- [ ] **WALK/2** Pista Aberta: the script of *Book a slot* written by hand in Markdown, in both modes, of 8 to 12 slides each, with the element, the text, the note and the signals ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R6](../flows/spec-walkthrough.md#walk-r6)). In a new session, by an agent with a clean context. It stays in Pista Aberta. The owner reads it with the map open beside it and asks their agent. Done when the owner has judged it with these criteria, and the result is written here:
+- [x] **WALK/2** (done 2026-12-31, with five sets of authors: [the trial](../flows/spec-walkthrough.md#walk-trial)) Pista Aberta: the script of *Book a slot* written by hand in Markdown, in both modes, of 8 to 12 slides each, with the element, the text, the note and the signals ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R6](../flows/spec-walkthrough.md#walk-r6)). In a new session, by an agent with a clean context. It stays in Pista Aberta. The owner reads it with the map open beside it and asks their agent. Done when the owner has judged it with these criteria, and the result is written here:
   - they found a real doubt that they had not seen, or know what they looked at to say that there is none;
   - the signals are few, and almost all deserve the pause;
   - at the end they could explain the use case without opening the dossier.
-- [ ] **WALK/3** A throwaway player for the same script: it moves the camera of the map and speaks. It answers [WALK-Q1](../flows/spec-walkthrough.md#walk-q1). Then someone who was not in the interviews sees it, because the owner alone cannot judge whether it explains well. Blocked by: WALK/2, and only if it convinced the owner.
-- [ ] **WALK/4** With what WALK/2 and WALK/3 taught: correct the rules, decide the format of the script ([WALK-Q4](../flows/spec-walkthrough.md#walk-q4)) and answer [WALK-Q3](../flows/spec-walkthrough.md#walk-q3) and [WALK-Q5](../flows/spec-walkthrough.md#walk-q5). With the owner. Blocked by: WALK/3.
-- [ ] **WALK/5** dsl-kotlin and zenwave-lsp: read the script and check its elements against the spec ([WALK-R10](../flows/spec-walkthrough.md#walk-r10)). Blocked by: WALK/4.
+- [x] **WALK/3** (done 2026-12-31, except the person who was not in the interviews) A throwaway player for the same script: it moves the camera of the map and speaks. It answers [WALK-Q1](../flows/spec-walkthrough.md#walk-q1). Then someone who was not in the interviews sees it, because the owner alone cannot judge whether it explains well. Blocked by: WALK/2, and only if it convinced the owner.
+- [x] **WALK/4** (done 2026-12-31: WALK-R13 to R15; WALK-Q3 and Q5 are still open) With what WALK/2 and WALK/3 taught: correct the rules, decide the format of the script ([WALK-Q4](../flows/spec-walkthrough.md#walk-q4)) and answer [WALK-Q3](../flows/spec-walkthrough.md#walk-q3) and [WALK-Q5](../flows/spec-walkthrough.md#walk-q5). With the owner. Blocked by: WALK/3.
+- [ ] **WALK/5** The deterministic part ([WALK-R13](../flows/spec-walkthrough.md#walk-r13) to [WALK-R15](../flows/spec-walkthrough.md#walk-r15)):
+  - [ ] **WALK/5.1** dsl-kotlin, `dsl-docs`: the context, reading, checking and joining.
+  - [ ] **WALK/5.2** zenwave-lsp: `zenwave/specTour`, with the files of the project.
+  - [ ] **WALK/5.3** zenwave-sdk: a plugin that gives the context to an agent and checks what it wrote, with `projectFile`. After SYS/1.4, which finds those files, and a release of dsl-kotlin.
 - [ ] **WALK/6** vistas: the player, with the map and the text of the use case ([WALK-R4](../flows/spec-walkthrough.md#walk-r4), [WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R7](../flows/spec-walkthrough.md#walk-r7)). Blocked by: WALK/4.
 - [ ] **WALK/7** VS Code: open a walkthrough, also from the [welcome page](../flows/project-spec.md#ps-r9), the links to the sources, and the current slide where the agent can read it ([WALK-R3](../flows/spec-walkthrough.md#walk-r3), [WALK-R12](../flows/spec-walkthrough.md#walk-r12)). With packaged smokes on desktop and web. Blocked by: WALK/5, WALK/6.
 - [ ] **WALK/8** zenwave-sdd: the skill that writes the script, and the one that answers the reviewer, writes the review file and makes the zip ([WALK-R3](../flows/spec-walkthrough.md#walk-r3), [WALK-R6](../flows/spec-walkthrough.md#walk-r6), [WALK-R9](../flows/spec-walkthrough.md#walk-r9)). Blocked by: WALK/4.
 - [ ] **WALK/9** Only what changes since a version ([WALK-R8](../flows/spec-walkthrough.md#walk-r8)). Blocked by: WALK/7, DOSSIER/8.
+
+<a id="unenforced-rules"></a>
+Rules that are not enforced yet, on the screen. Asked for by the owner on 2026-12-31: full-stack applications made very fast to throw away, so that product can validate them. A rule can only be programmed by an agent, so whoever validates has to see which ones there are and that they do not hold yet.
+
+- [x] **RUI/1** Can an input or an output have rules? **Yes, and nothing changes in the language.** Checked 2026-12-31 with dsl-kotlin 1.14.0: `rules (BookSlotInput) { @pre guestsFit "..." }` is read without a problem, and `@rules(guestsFit)` on an input or on one of its fields too, as any annotation.
+- [ ] **RUI/2** dsl-kotlin: `rules (Nope)`, with a name that is nothing in the file, gives a warning; today it gives none. The page of the module says *Input* or *Output* and links to it, where today it says *Aggregate: BookSlotInput*; the wireframe of the form in the navigation map shows its rules.
+- [ ] **RUI/3** (proposed, waits for the owner) `showRules` in the template sets with pages, first `springmvc-jte`. Each form has a block *Rules not enforced yet*, with those of its input and those that its command names in `@rules`; a page with an output has those of the output. After a submit it says again which ones were not checked. Off by default.
+  - Each rule is one line of the generated page. The agent that programs a rule deletes its line, so the block is always what is missing, and it disappears by itself.
+  - Validations of the fields, `required` or `min`, are generated, so they are not in it.
+- [ ] **RUI/4** Website and skills: `rules (Input)` with an example, and when to use it instead of the aggregate: what can be decided with only what the person writes or sees. After RUI/2.
 
 - [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:
 

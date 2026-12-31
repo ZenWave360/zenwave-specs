@@ -1,22 +1,23 @@
-# Spec walkthrough
+# Spec Tour
 
 <a id="spec-walkthrough"></a>
 
-**Status:** proposed, nothing built. The rules come from the owner's answers of 2026-12-30 to the [brief](../work/spec-walkthrough-brief.md); what an agent added says *agent's detail*. One use case is tried by hand before anything is built, and the rules may change with it. Work: [WALK](../work/backlog.md#walk-tasks).
+**Status:** proposed; being built, local only. The rules come from the owner's answers of 2026-12-30 to the [brief](../work/spec-walkthrough-brief.md) and from the [trial](#walk-trial) of *Book a slot* of 2026-12-31; what an agent added says *agent's detail*. Work: [WALK](../work/backlog.md#walk-tasks). It was called *spec walkthrough* before, and the ids keep it.
 
 ## What it is
 
 An interactive presentation of a spec, slide by slide, with or without a voice. A person sees first what matters most, pauses, asks their own agent about what they see, and goes on when convinced. When not, the agent writes down a doubt or a proposal.
 
-It is to understand a spec and to validate it. The [dossier](dossier.md) and the [navigation map](navigation-map.md) already have all the content; what neither says is where to begin and what can be left for later. That is what the walkthrough adds.
+It is to understand a spec and to validate it. The [dossier](dossier.md) and the [navigation map](navigation-map.md) already have all the content; what neither says is where to begin and what can be left for later. That is what the tour adds.
 
 ## Who owns what
 
 | Repository | Owns |
 | --- | --- |
-| zenwave-sdd | the skill that writes the script, and the one that answers the reviewer and records their doubts |
-| zenwave-architectural-vistas | the player, over the page of the navigation map |
-| dsl-kotlin, zenwave-lsp | reading the script and checking it against the spec |
+| zenwave-sdd | the skill that writes the story and the doubts, and the one that answers the reviewer and records theirs |
+| dsl-kotlin | without any LLM: the context for the authors, reading the files, checking them against the spec and joining the doubts to the story ([WALK-R13](#walk-r13)) |
+| zenwave-lsp, zenwave-sdk | finding the files and giving that result: to the editors, and to an agent on the command line |
+| zenwave-architectural-vistas | the player, a mode of the page of the navigation map |
 | VS Code | opening a walkthrough, and the links to the sources |
 
 ## The person
@@ -90,9 +91,9 @@ Ideally the person has the repository cloned and may commit. If not, the skill m
 <a id="walk-r10"></a>
 ### WALK-R10 (proposed). The script is kept in the repository, as derived material
 
-It is in the folder of the iteration: the cover and one file for each chapter and mode (*agent's detail*). The spec always wins over it, and deleting it loses no decision. It keeps the version of the spec it was made from.
+It is in the folder `tour` of the iteration, or in `docs/tour` when it is of no iteration (*agent's detail*). The spec always wins over it, and deleting it loses no decision. It keeps the version of the spec it was made from.
 
-It names elements by their id, so a check says which steps point to something that no longer exists, and the player warns when the source of a chapter changed since. Neither can tell whether the narration is still true, so the agent writes that chapter again (*agent's detail*).
+The files and their format are those of [WALK-R14](#walk-r14). It names elements by their id, so a check says which steps point to something that no longer exists, and the player warns when the source of a chapter changed since. Neither can tell whether the narration is still true, so the agent writes that chapter again (*agent's detail*).
 
 <a id="walk-r11"></a>
 ### WALK-R11 (proposed). Doubts lead to a revision of the spec, and what is approved is the spec
@@ -107,11 +108,97 @@ It names elements by their id, so a check says which steps point to something th
 
 VS Code on the web is for whoever has nothing installed. Recording doubts is not promised there: it needs the agent of the person ([WALK-Q2](#walk-q2)). There is no HTML file to send for now. The player does not depend on VS Code to show the slides, as the page of the map does not (*agent's detail*).
 
+## How it is made
+
+<a id="walk-r13"></a>
+### WALK-R13 (proposed). What can be deterministic is, and the LLM only tells the story and looks for doubts
+
+To make a tour has to take much less than to implement the use case.
+
+| Step | Who | Time in the trial |
+| --- | --- | --- |
+| 1. The context: the ids that can be pointed to, and only the sources of this use case with their line numbers | code | 0.1 s |
+| 2. The story, for each mode | an agent | about 1 min, both at the same time |
+| 3. The doubts, by another agent that does not see the story | an agent | |
+| 4. To check ids, files and lines, and to put each doubt on its slide | code | 0.1 s |
+| 5. To draw it | code | |
+
+- The context has the use case, the steps of its event models, the parts of the ZDLs that its commands reach, and the brief, the scope, the ADRs and the guarantees of the project. An author reads nothing else, so it is fast, and it can only cite what it was given.
+- The story and the doubts are separate because one agent that did both found fewer doubts or none ([trial](#walk-trial)).
+- Any agent can be the author, and several tours of one use case can be compared. *Recommended:* one writes the story and two look for doubts, and a doubt that both found says so.
+
+<a id="walk-r14"></a>
+### WALK-R14 (proposed). A tour of a use case is three Markdown files
+
+`01-book-a-slot.stakeholder.md`, `01-book-a-slot.architect.md` and `01-book-a-slot.doubts.md`, with the name of the file of the use case. A mode without its file is not offered. They can be read and corrected by hand.
+
+```markdown
+---
+useCase: use-cases/01-book-a-slot.md
+language: es
+author: Sonnet 5.6
+---
+# Reservar una pista
+
+## 1. Qué quiere la persona
+- view: use-case
+- highlight: 3-4
+- source: brief.md#12-14
+
+Una persona quiere jugar y busca una hora libre.
+
+> Lo que se lee en voz alta, en una línea.
+```
+
+| Key | In a slide |
+| --- | --- |
+| `at` | the id of a screen, an action, `command:`, `view:` or `event:` of the [map](navigation-map.md#nav-r9): the map goes there |
+| `open: yes` | opens the wireframe of that screen or form |
+| `view` | `map`, the default; `use-case`, its text with the lines of `highlight` marked; `source`, the lines of `source` |
+| `diagram: yes` | the class diagram of the command, view or event of `at` |
+| `source` | what supports the slide, `file#from-to` or `file`, separated by commas. The paths are from the folder of `project.md` |
+
+A line with `! ` is a signal of [WALK-R6](#walk-r6) that the author of the story writes, and one with `> ` is the note.
+
+A doubt has its title, its text and these keys:
+
+| Key | In a doubt |
+| --- | --- |
+| `kind` | `no-origin`, a rule or a number that nothing asks for; `contradiction`, two sources that differ; `unsaid`, something that will happen and that nothing resolves |
+| `for` | `stakeholder`, `architect` or `both` |
+| `at`, `source` | as in a slide: where it is noticed, and the lines that show it |
+| `looked` | where the answer was searched for |
+| `foundBy` | who found it, when there is more than one author |
+
+What is wrong is a problem with its file and its line, and the rest of the tour is shown: an unknown key or id, a file or lines that do not exist, a slide without a source.
+
+<a id="walk-r15"></a>
+### WALK-R15 (proposed). A doubt is shown on its slide, and all of them at the end
+
+It goes to the slide that names its same element; if there is none, to the one that cites its same lines, and then to one on the same screen. A slide has two at most. The one that no slide has is only in the last slide, *What is left to decide*, which code adds with all of them and a way to go to each slide.
+
+*Known weakness:* a doubt can be put on a slide where it is not so clear, as "after a refusal" on the confirmation.
+
+<a id="walk-trial"></a>
+## The trial, 2026-12-31
+
+*Book a slot* of Pista Aberta, in both modes, with a throwaway player over the page of the map. Its material stays out of these repositories.
+
+| Authors | Time | Doubts |
+| --- | --- | --- |
+| Sonnet, all in one | 40 s | 3 |
+| GPT-6 Luna, all in one | 88 s | 0 |
+| GPT-6.2 Sol, all in one, in Spanish | 136 s | 0 |
+| Sonnet, story and doubts at the same time | 41 s | 6 |
+| GPT-6.2 Sol, story and doubts at the same time | 62 s | 6 |
+
+No reference was broken in any of them. Four doubts were found by both authors, and they are real: two bookings asked for at once can pass the limit of active ones; the same person can book the same slot twice; nothing says the limit of a guest without an account, nor whether the booking of a club uses the quota of the person.
+
 ## Open questions
 
-- <a id="walk-q1"></a>**WALK-Q1.** Does `speechSynthesis` work inside a webview of VS Code, on the desktop and on the web, and with which voices in Spanish? Some voices of a browser send the text to a server; those should not be used.
+- <a id="walk-q1"></a>**WALK-Q1.** *Partly answered:* in the browser of the owner the voice is heard; in the automated one it fails, so the player says when it does. Not tried in a webview of VS Code. Does `speechSynthesis` work inside a webview of VS Code, on the desktop and on the web, and with which voices in Spanish? Some voices of a browser send the text to a server; those should not be used.
 - <a id="walk-q2"></a>**WALK-Q2.** Which agents, if any, can be used in VS Code on the web, and can they write the review file?
 - <a id="walk-q3"></a>**WALK-Q3.** Do the ids of the map stay the same when a screen or a command is renamed? If not, the check of [WALK-R10](#walk-r10) has to say it.
-- <a id="walk-q4"></a>**WALK-Q4.** What is the format of the script, and where exactly are its files? To decide after the trial by hand.
+- <a id="walk-q4"></a>**WALK-Q4.** *Answered by the trial:* [WALK-R14](#walk-r14).
 - <a id="walk-q5"></a>**WALK-Q5.** Can [WALK-R8](#walk-r8) use the comparison of the dossier ([DOS-R14](dossier.md#dos-r14), partial)? It is by element of the models, and the map has screens too.
 - <a id="walk-q6"></a>**WALK-Q6.** The list of use cases of a project may already be ordered by importance, as in Pista Aberta. Does the agent start from that order, and say on the cover where it departs from it?
