@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories are read with the credentials of the user ([PS-R10](#ps-r10)). The linter of zenwave-sdk is left. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories are read with the credentials of the user ([PS-R10](#ps-r10)). The linter of zenwave-sdk does it too, with `projectFile`, from 2.13.0. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
@@ -34,7 +34,7 @@ A system with all its domains in one repository, such as a modulith, keeps its o
 ## The block
 
 <a id="ps-r2"></a>
-### PS-R2 (partial: the editor uses it, the linter of zenwave-sdk does not). `project.md` starts with what the project uses
+### PS-R2 (approved by the owner, 2026-12-30). `project.md` starts with what the project uses
 
 It is the front matter of `docs/project.md`, under `spec`. Each entry is a place, `from`, and its files by kind: `useCases`, `eventModels`, `zdl`, `zfl`, `openapi`, `asyncapi`. A kind has one path or a list. An unknown key is an error at its line.
 
@@ -56,7 +56,7 @@ A path stays inside its place, with no `..`, and a `*` is any text of one name: 
 The table of `project.md` keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
 
 <a id="ps-r3"></a>
-### PS-R3 (partial: the editor does it, the linter of zenwave-sdk does not). The places of `from` are tried in order, for each file, and the first that has it wins
+### PS-R3 (approved by the owner, 2026-12-30). The places of `from` are tried in order, for each file, and the first that has it wins
 
 As the locations of `@zdl` are ([NAV-R9](../zenwave-lsp/navigation-spec.md#nav-r9)). A place is a folder, relative to the root of the repository, or an address. With the repository next door cloned, its files are used, with their uncommitted changes; without it, or on the web, the ones of the address. A file that no place has is an error on its line that names the places tried.
 
@@ -65,7 +65,7 @@ In the editor it is `spec.file-missing`, on the path as it is written; a mistake
 An entry with an address takes no `*`, because an address does not list a folder: it is an error, so that the spec is the same in both places.
 
 <a id="ps-r4"></a>
-### PS-R4 (proposed). The address says the version: `main` for the current spec, a tag for one that stays
+### PS-R4 (approved by the owner, 2026-12-30; `main` confirmed on 2026-12-31). The address says the version: `main` for the current spec, a tag for one that stays
 
 The usual one is `main`. An implementation that stays at an old version lists only addresses with its tags, and no folder: the repository next door has the current spec, which is not its own. *Example:* `orders-checkout-service-java` uses `https://raw.githubusercontent.com/arcadia-editions/orders-checkout-api/release/service-all/v0.2.0`.
 
@@ -84,7 +84,7 @@ It works as for the manifest ([0008](../decisions/0008-credentials-are-handed-ov
 - After signing in or recording a credential, a file that failed is read again when any file changes.
 
 <a id="ps-r5"></a>
-### PS-R5 (partial: the editor does it, the linter of zenwave-sdk does not). With the block, only its files count, and the ZDLs that its flows name
+### PS-R5 (approved by the owner, 2026-12-30). With the block, only its files count, and the ZDLs that its flows name
 
 An event model or a ZFL of the project is checked against the ZDLs of the block and those of the `@zdl` of its flows. Files of the open folders that are in neither are not offered, so the copies of a module in other repositories are never ambiguous ([EM-R6](event-modeling.md#em-r6)). The ZDLs that come only from a `@zdl` are of other systems. When a ZDL of the block and another have the same `id`, the one of the block wins.
 
@@ -104,9 +104,9 @@ Without the block, the files are those of the open folders, as today.
 The block does not say the format: the reader is chosen by the content ([EM-R2](event-modeling.md#em-r2)). Mermaid is the default, and Emlang stays only as a reference (owner, 2026-12-27). Copies in another format are not listed. A listed file that no reader recognises, such as evml or TEML, is an error on its line.
 
 <a id="ps-r7"></a>
-### PS-R7 (proposed; the request of the editor is done). The tools say which files they used and from where
+### PS-R7 (approved by the owner, 2026-12-30; the linter and the request of the editor do it). The tools say which files they used and from where
 
-The editor has a list of the files of the project by kind, each with its place, and the linter names them in its report. What comes from an address is only to read. Nothing warns that the spec and the code are of different versions: the spec goes ahead of the code on purpose.
+The editor has a list of the files of the project by kind, each with its place, and the linter names them in its report: at the end of the text, in `project` in JSON and in `artifacts` in SARIF (*agent's detail*). In the linter, `zdlFiles` and `zflFiles` go instead of those of the project for the event models, and a `project.md` without a block is a tool failure (*agent's detail*). What comes from an address is only to read. Nothing warns that the spec and the code are of different versions: the spec goes ahead of the code on purpose.
 
 ## The welcome page
 
