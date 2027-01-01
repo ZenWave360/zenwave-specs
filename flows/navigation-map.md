@@ -370,7 +370,7 @@ Announced in `capabilities.experimental.customRequests` ([decision 0002](../deci
 | | Fields |
 | --- | --- |
 | params | `textDocument: { uri }`, any event model of the folder, or `docs/project.md` ([NAV-R22](#nav-r22)); `only?`, for the map of that file alone; `candidates?`, the URIs of the files the client found, where the server cannot list them, as on the web |
-| result | `graph` ([NAV-R9](#nav-r9)), with its files as URIs; `mermaid`; `problems: [{ file, message }]`, what could not be read, whole or in part: event models, ZDLs with syntax errors, ZFLs, or the folder |
+| result | `graph` ([NAV-R9](#nav-r9)), with its files as URIs; `mermaid`; `problems: [{ file, message }]`, what could not be read, whole or in part: event models, ZDLs with syntax errors, ZFLs that name a command or an event of the map, or the folder |
 
 The ZDLs are chosen as for the diagnostics ([EM-R6](event-modeling.md#em-r6), [EM-R12](event-modeling.md#em-r12)). Text open in the editor goes before the one on disk. The map is of the folder: when the document asked for no longer exists, or is no longer an event model, the others still give the map. It is an error of the request, `documentNotFound` or `unsupportedDocument`, only when no event model is left. Columns count characters, as in [EM-R3](event-modeling.md#em-r3), and the client turns them into its own.
 
