@@ -2,7 +2,7 @@
 
 Where a server-rendered UI goes after a command: the `@ui(onSuccess, onFailure)` annotation on a
 method of a `@ui` service, read by the UI template sets of `zenwave-sdk-template-examples`
-(`springmvc-jte`, `node-ssr-htmx`, `blood-fullstack`, `exact-spa`). It answers the "Errors in UIs" item of
+(`springmvc-jte`, `node-ssr-htmx` (deprecated), `blood-fullstack`, `exact-spa`). It answers the "Errors in UIs" item of
 [command outcomes](../dsl-kotlin/command-outcomes.md#not-now) and relies on
 [CO-D8](../work/backlog.md#co-d8): outcomes have no `name:`, UIs navigate by result type.
 

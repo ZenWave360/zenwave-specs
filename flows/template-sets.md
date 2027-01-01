@@ -4,7 +4,7 @@ What the author of a template set (`zenwave-templates.yml`, Handlebars templates
 zenwave-sdk to generate the screens of a service, and the convention that every set with a UI follows. Breaking it
 breaks the sets of `zenwave-sdk-template-examples` and those of other people.
 
-Status 2027-01-01: it all exists, local: the SDK part, TS-R1 to TS-R13 and TS-R17, in zenwave-sdk `feature/ui-sets`; `helpers/framework.js` in `springmvc-jte`, `node-ssr-htmx`, `blood-fullstack` and `exact-spa`, in zenwave-sdk-template-examples `feature/ui-sets` (backlog: [template sets with a UI](../work/backlog.md#ui-sets)). What already
+Status 2027-01-01: it all exists, local: the SDK part, TS-R1 to TS-R13 and TS-R17, in zenwave-sdk `feature/ui-sets`; `helpers/framework.js` in `springmvc-jte`, `node-ssr-htmx` (deprecated), `blood-fullstack` and `exact-spa`, in zenwave-sdk-template-examples `feature/ui-sets` (backlog: [template sets with a UI](../work/backlog.md#ui-sets)). What already
 exists, such as slots, `include` and the way to override a helper, is documented with the SDK, in `TEMPLATE-SETS.md` and
 `ZDL-PROJECT.md`.
 
