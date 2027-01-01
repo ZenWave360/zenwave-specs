@@ -210,11 +210,15 @@ no sense in a set is not there.
 | `uiPlan(service, zdl)` | All about a service: its pages, its commands and its texts. It only puts the others together | |
 | `uiPages(kind, zdl)` | The pages of that kind of all the services, for `forEach`. Each has at least `kind`, `file` and `service` | |
 | `uiMethodRole(method, service, zdl)` | What a method is | `zdl.methodRole`, and `other` for a method that only the system calls: with `@listener`, and without `@ui` or an HTTP annotation |
-| `uiRoute(method, service, zdl)` | Its path, without the one of `@ui` | the key and `zdl.actionName` |
-| `uiLabel(method, service, zdl)` | The text of its button | the name without the aggregate, `Pause` |
+| `uiRoute(method, service, zdl)` | Its path, without the one of `@ui`, also for the list and the detail page. The variables of the key go together | the key and `zdl.actionName`; nothing for the list |
+| `uiLabel(method, service, zdl)` | The text of its button | the name without the aggregate, `Pause`; `New subscription` for a `create...`, `Save` for the update |
+| `uiSubmit(method, service, zdl)` | The text of the button that sends its form | `Save` to create, else `uiLabel` |
+| `uiTitle(method, service, zdl)` | The title of its page | `Subscriptions`, `Subscription`, `Edit subscription`, `Pause subscription` |
 | `uiConfirm(method, service, zdl)` | The question before doing it, or nothing | `Pause this subscription?` |
+| `uiDone(method, service, zdl)` | The message after it | `Subscription created`, `Pause subscription: done` |
 | `uiNavigation(method, service, zdl)` | Where it goes afterwards | `ui.navigation`, with the pages that `uiMethodRole` gives |
-| `uiControlKind(field)` | The control of a field | `ui.controlKind` |
+| `uiControlKind(field)` | The control of a field in a form | `ui.controlKind` |
+| `uiColumns(method, service, zdl)` | The fields in the table of a list | the texts of the aggregate; all the simple fields of an output |
 
 <a id="ts-r15"></a>
 **TS-R15 (proposed). One function is redefined in a file that is loaded later.** The rest of the set uses the new one, also inside
