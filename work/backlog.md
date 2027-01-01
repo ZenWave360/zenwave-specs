@@ -343,6 +343,22 @@ Spec Tour, before *spec walkthrough*. Rules: [WALK-R1 to WALK-R15](../flows/spec
 - [ ] **WALK/10** The cover, with the order of the use cases of each mode ([WALK-R4](../flows/spec-walkthrough.md#walk-r4)). First [WALK-Q6](../flows/spec-walkthrough.md#walk-q6), which is of the owner.
 - [ ] **WALK/9** Only what changes since a version ([WALK-R8](../flows/spec-walkthrough.md#walk-r8)). Blocked by: WALK/7, DOSSIER/8.
 
+<a id="trial-35"></a>
+## From the trial of VSIX 35 on Pista Aberta, 2027-01-01
+
+Agreed with the owner. Local until they say so. First the Spec Tour. Three subjects are not here: the owner discusses them in sessions of their own (what the dossier of an architect is, how a project describes its iterations, and the buttons and diagrams of a screen of the map).
+
+- [ ] **WALK/11** VS Code: *Create Spec Tour*, and *Open Spec Tour* from a project and an iteration ([WALK-R16](../flows/spec-walkthrough.md#walk-r16)). Done when Pista Aberta, without the skill, gets the tour of a use case from the button and it plays. With packaged smokes.
+- [ ] **SYS/1.12** VS Code, the welcome page: everything opens to the right, no dossier in a use case, the state graph in the flows, and one button in `project.md` ([PS-R9](../flows/project-spec.md#ps-r9)). With WALK/11.
+- [ ] **SYS/1.10** dsl-kotlin, zenwave-lsp, VS Code on the web and the linter of zenwave-sdk: `**` in a path of the block ([PS-R2](../flows/project-spec.md#ps-r2)). Nested use cases have the same buttons as the others.
+- [ ] **SYS/1.11** zenwave-lsp, VS Code and zenwave-sdd: the name of `project.md` is a setting ([PS-R11](../flows/project-spec.md#ps-r11)). Today four places of the server, the `when` clauses and the activation of the extension have it fixed.
+- [ ] **DOSSIER/22** dsl-kotlin: everything checked in the dossier of a project, and no section of lifecycles for architects ([DOS-R33](../flows/dossier.md#dos-r33)).
+- [ ] **DOSSIER/23** vistas and VS Code: *Export* as a menu of the page ([DOS-R33](../flows/dossier.md#dos-r33)).
+- [ ] **DOSSIER/24** VS Code: the suggested names of the exports ([DOS-R33](../flows/dossier.md#dos-r33)). With DOSSIER/23.
+- [ ] **DOSSIER/25** The speed of the dossier of an architect. Waits for the session about it. *Measured on 2027-01-01 with Pista Aberta whole:* 7,928 lines and 107 diagrams, which Mermaid draws in 31 s one after another; the 82 class diagrams take 29 s. The dossier of its iteration for stakeholders has 24 diagrams. Not measured: what the server takes at each check.
+- [ ] **NAV/26** vistas: on the map, one actor or all ([NAV-R24](../flows/navigation-map.md#nav-r24)).
+- [ ] **NAV/27** vistas: the state of a command out of the text of its button ([NAV-R18](../flows/navigation-map.md#nav-r18)). The final design comes from the session about the screen.
+
 <a id="unenforced-rules"></a>
 Rules that are not enforced yet, on the screen. Asked for by the owner on 2026-12-31: full-stack applications made very fast to throw away, so that product can validate them. A rule can only be programmed by an agent, so whoever validates has to see which ones there are and that they do not hold yet.
 

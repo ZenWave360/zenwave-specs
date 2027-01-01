@@ -181,6 +181,17 @@ It goes to the slide with which it has most in common: naming its same element c
 
 *Known weakness:* a doubt can be put on a slide where it is not so clear, as "after a refusal" on the confirmation.
 
+<a id="walk-r16"></a>
+### WALK-R16 (proposed). *Create Spec Tour* gives the work to the agent of the person
+
+Asked by the owner, 2027-01-01: who opens a project has to be able to make a tour without knowing the skill. ZenWave has no LLM of its own.
+
+- **From where:** the [welcome page](project-spec.md#ps-r9), for the project or one use case, and the title bar of a use case or of an `iteration.md`, where it is the same button as *Open Spec Tour*. With a tour it opens it; without one it offers to create it. From a project or an iteration, the person chooses among its use cases. The tour of a whole project, with its cover, is [WALK-R4](#walk-r4), later.
+- **What it does:** the code makes the context of each use case ([WALK-R13](#walk-r13)) and writes it with the instructions for the agent in `.zenwave/spec-tour/` of the repository, a folder that git ignores. Then the person chooses an agent, and a terminal opens with it and with the work asked for. So any repository can have a tour, also without the skills of zenwave-sdd.
+- **The agents** are in the setting `zenwave.specTour.agents`, a name and a command for each, Claude Code and Codex by default. Only the user can change it, never a repository, because it runs a command. *Copy the prompt* serves any other agent.
+- The files of the tour go where [WALK-R10](#walk-r10) says; from an iteration, to its own folder. When they are there, the editor says so and offers to open it.
+- Only on the desktop ([WALK-R12](#walk-r12)): on the web there is no agent to give it to. A tour that exists opens there all the same.
+
 <a id="walk-trial"></a>
 ## The trial, 2026-12-31
 

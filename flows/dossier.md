@@ -141,10 +141,21 @@ The iteration and its guarantees are only in a dossier made from an iteration ([
 A use case that the iteration takes only in part says which outcomes. *Example:* with `outcomes 3, 4` the outcomes are numbered, and a line says "In this iteration: outcomes 3, 4". An event model of the project that no use case links to is a warning, because the document does not have it (*agent's detail*). Only the dossier of an iteration has the goal, what is left out and the guarantees: for stakeholders each guarantee and why it matters, for architects all of it.
 
 <a id="dos-r31"></a>
-**DOS-R31 (exists). The user sees it as *Spec Dossier*, and one command opens it.** *Open Spec Dossier* opens the dossier made from that file, or creates it when there is none, beside the file and without asking for a name (owner, 2026-12-30). It is in the ZenWave menu of the title bar for ZFL and ZDL, as the ZenWave icon of the title bar for `project.md`, `iteration.md` and use cases, and in the menu of the tab for all of them. It is not in the menus of the explorer, the text or the preview of Markdown (owner, 2026-12-30). When several dossiers were made from the file, it asks which one. From the palette, without such a file in view, it lists the dossiers of the workspace (*agent's detail*).
+**DOS-R31 (exists). The user sees it as *Spec Dossier*, and one command opens it.** *Open Spec Dossier* opens the dossier made from that file, or creates it when there is none, beside the file and without asking for a name (owner, 2026-12-30). It is in the ZenWave menu of the title bar for ZFL and ZDL, as the ZenWave icon of the title bar for `iteration.md`, and in the menu of the tab for all of them. A use case has none, and `project.md` has it in its [welcome page](project-spec.md#ps-r9) and in the menu of its tab (owner, 2027-01-01). It is not in the menus of the explorer, the text or the preview of Markdown (owner, 2026-12-30). When several dossiers were made from the file, it asks which one. From the palette, without such a file in view, it lists the dossiers of the workspace (*agent's detail*).
 
 <a id="dos-r32"></a>
 **DOS-R32 (exists). A source is named by its whole path from the root of its repository** (owner, 2026-12-30). *Example:* `Source: docs/usecases/04-offer-a-facility.md`, and not `04-offer-a-facility.md`. The root is the nearest folder with `.git`; without one, the repository of `project.md` or the folder of the workspace. A file of another repository is named from there too: `../arcadia-editions-modulith-api/orders.zdl` (*agent's detail*). The link stays relative to the document.
+
+<a id="dos-r33"></a>
+**DOS-R33 (decided by the owner, 2027-01-01, after trying it; not built). What changes in the dossier.** Work: [DOSSIER/22 to DOSSIER/25](../work/backlog.md#trial-35).
+
+- The dossier of a project starts with everything checked, because it is the whole spec. The one of an iteration, only with what belongs to its context, as [DOS-R7](#dos-r7) says. It changes [DOS-R30](#dos-r30).
+- The section of lifecycles is only for stakeholders. For architects they are with their aggregate. It changes [DOS-R8](#dos-r8).
+- Exporting does not ask with the native list of the editor. *Export* is a menu of the page itself, where one chooses the format and where the links go; then only the dialog to save opens. It changes [DOS-R28](#dos-r28).
+- The suggested name says whose it is: `01-first-version-dossier-stakeholders.md` for an iteration, `dossier-stakeholders.md` for a project.
+- There is no dossier of one use case ([DOS-R30](#dos-r30)).
+
+*Still open:* whether architects have a live preview at all. The owner sees the sense of exporting theirs, to take it offline, and not of reading it live while it can be navigated.
 
 ## Changes since a version
 

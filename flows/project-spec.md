@@ -55,6 +55,13 @@ A path stays inside its place, with no `..`, and a `*` is any text of one name: 
 
 The table of `project.md` keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
 
+*Decided by the owner on 2027-01-01, not built ([SYS/1.10](../work/backlog.md#trial-35)):* `**` is any number of folders, none included, so that use cases can be nested: `docs/use-cases/**/*-*.md`. A `*` can already be the name of a folder: `docs/use-cases/*/*-*.md`.
+
+<a id="ps-r11"></a>
+### PS-R11 (approved by the owner, 2027-01-01; not built). The name of the file is a setting
+
+`docs/project.md` is the default. The name can be another one in the settings of the workspace. The skills and the agents do not read those settings, so a project that changes it says it in its `AGENTS.md`: it is the price of the flexibility. Work: [SYS/1.11](../work/backlog.md#trial-35).
+
 <a id="ps-r3"></a>
 ### PS-R3 (approved by the owner, 2026-12-30). The places of `from` are tried in order, for each file, and the first that has it wins
 
@@ -116,8 +123,10 @@ The editor has a list of the files of the project by kind, each with its place, 
 Idea of the owner. The first thing someone sees is where everything is, without knowing the folders or the ZenWave commands.
 
 - It is a tab, *Welcome to `<project>`*, each time a workspace folder with a `spec` block in its `docs/project.md` is opened. Without the block nothing opens.
-- At the top, the title and the first paragraph of `project.md`, and two buttons: *Navigation Map* and *Spec Dossier*. Then how many files of each kind there are; a click goes to their section.
-- Below, one section for each kind of the block, in the order in which they are read: use cases, event models, flows, models and APIs. Each says in one sentence what it is for and the folder of its files, and lists them by their title, with the place of those from another repository ([PS-R7](#ps-r7)). A click opens the file, and its small icons open its views, such as the map of an event model or the diagrams of a ZDL.
+- At the top, the title and the first paragraph of `project.md`, and its buttons: *Navigation Map*, *Spec Tour* ([WALK-R16](spec-walkthrough.md#walk-r16)) and *Spec Dossier*. Then how many files of each kind there are; a click goes to their section.
+- Below, one section for each kind of the block, in the order in which they are read: use cases, event models, flows, models and APIs. Each says in one sentence what it is for and the folder of its files, and lists them by their title, with the place of those from another repository ([PS-R7](#ps-r7)). A click opens the file, and its small icons open its views, such as the map of an event model, the diagrams of a ZDL or the state graph of a flow. A use case has its tour, or the button to create it, and no dossier, which is of a project or an iteration ([DOS-R30](dossier.md#dos-r30)) (owner, 2027-01-01).
+- **Everything opens to the right** of the page, which stays in view (owner, 2027-01-01).
+- In the title bar of `project.md` there is only the button that opens this page, with the icon of ZenWave (owner, 2027-01-01).
 - A file that no place has is in its section, with the places that were tried. A kind that the block does not have is left out.
 
 Details: a check *Show when this repository opens* turns it off for that repository, and the command *Open Project Welcome* opens it at any time; with files already open, the tab is behind them; a file at an address opens in the browser; what is wrong in the block is at the end, with its line; it is the list of SYS/1.5, not one more. With two repositories in the workspace, each has its page and only the first opens.
