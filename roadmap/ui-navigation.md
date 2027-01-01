@@ -2,13 +2,15 @@
 
 Where a server-rendered UI goes after a command: the `@ui(onSuccess, onFailure)` annotation on a
 method of a `@ui` service, read by the UI template sets of `zenwave-sdk-template-examples`
-(`springmvc`, `springmvc-jte`, `node-ssr-htmx`). It answers the "Errors in UIs" item of
+(`springmvc-jte`, `node-ssr-htmx`, `blood-fullstack`, `exact-spa`). It answers the "Errors in UIs" item of
 [command outcomes](../dsl-kotlin/command-outcomes.md#not-now) and relies on
 [CO-D8](../work/backlog.md#co-d8): outcomes have no `name:`, UIs navigate by result type.
 
 How a set reads it from the SDK, as data: `ui.navigation`, [TS-R11](../flows/template-sets.md#ts-r11).
 
 Status 2026-12-16: UN-R1 to UN-R5 exist in the Spring sets, UN-R6 in the Spring and Node sets, UN-R7 in the Node sets.
+Since 2027-01-01 every set reads it with `ui.navigation`, and the Thymeleaf set (`springmvc`) is gone. `exact-spa` follows `onSuccess`
+and only checks `onFailure`: the error stays in the screen that sent the command.
 Work: [backlog](../work/backlog.md#ui-navigation).
 
 ```zdl
@@ -75,11 +77,11 @@ not prefixed with the `@ui` base, so a command can land on another service's pag
 An unknown parameter fails the generation. Values are URL-encoded as path segments. A path is
 only valid with `redirect:` (no handler to forward to).
 
-*Built* 2026-12-16 (examples `0c35b19`): the plan helper of the Spring sets (`springmvc/helpers/ui.js`, shared by jte)
+*Built* 2026-12-16 (examples `0c35b19`): the plan helper of the Spring sets (now `helpers/java.js` of `springmvc-jte`)
 parses the path into a Java string expression (`segment(...)`, `UriUtils.encodePathSegment`), each
 navigate partial has one more branch, and a handler whose path reads the returned aggregate keeps it
-in a variable; `node-ssr-htmx` builds the URL (`encodeURIComponent`) in `_pathUrl`. Test model
-`models/ui-redirect-paths` (examples repo), in `springmvc`, `springmvc-jte` and `node-ssr-htmx`.
+in a variable; `node-ssr-htmx` builds the URL (`encodeURIComponent`). Test model
+`models/ui-redirect-paths` (examples repo), in `springmvc-jte` and `node-ssr-htmx`.
 Per UN-Q1's proposal, `onFailure` paths take only the method key.
 
 <a id="un-r7"></a>

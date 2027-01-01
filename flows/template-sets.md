@@ -4,7 +4,7 @@ What the author of a template set (`zenwave-templates.yml`, Handlebars templates
 zenwave-sdk to generate the screens of a service, and the convention that every set with a UI follows. Breaking it
 breaks the sets of `zenwave-sdk-template-examples` and those of other people.
 
-Status 2027-01-01: the SDK part, TS-R1 to TS-R13, is in zenwave-sdk `feature/ui-sets`, local; `helpers/framework.js` is being built in the sets (backlog: [template sets with a UI](../work/backlog.md#ui-sets)). What already
+Status 2027-01-01: it all exists, local: the SDK part, TS-R1 to TS-R13 and TS-R17, in zenwave-sdk `feature/ui-sets`; `helpers/framework.js` in `springmvc-jte`, `node-ssr-htmx`, `blood-fullstack` and `exact-spa`, in zenwave-sdk-template-examples `feature/ui-sets` (backlog: [template sets with a UI](../work/backlog.md#ui-sets)). What already
 exists, such as slots, `include` and the way to override a helper, is documented with the SDK, in `TEMPLATE-SETS.md` and
 `ZDL-PROJECT.md`.
 
@@ -215,7 +215,7 @@ It fails for a type that is not in the model, a type that contains itself, and a
 ## helpers/framework.js
 
 <a id="ts-r14"></a>
-**TS-R14 (proposed). Each set with a UI has `helpers/framework.js`: which screens it makes of a service with `@ui`, and how they are called.** It is the first file
+**TS-R14 (exists). Each set with a UI has `helpers/framework.js`: which screens it makes of a service with `@ui`, and how they are called.** It is the first file
 to read and the one to customise. Templates only draw what it returns. Its public functions have the same name and parameters in every set; one that makes
 no sense in a set is not there.
 
@@ -235,7 +235,7 @@ no sense in a set is not there.
 | `uiColumns(method, service, zdl)` | The fields in the table of a list | the texts of the aggregate; all the simple fields of an output |
 
 <a id="ts-r15"></a>
-**TS-R15 (proposed). One function is redefined in a file that is loaded later.** The rest of the set uses the new one, also inside
+**TS-R15 (exists). One function is redefined in a file that is loaded later.** The rest of the set uses the new one, also inside
 `framework.js`, because the files share one scope.
 
 ```yaml
@@ -252,7 +252,7 @@ function uiLabel(method, service, zdl) {
 The new function takes the place of the old one and cannot call it: what it needs is in the SDK libraries. `TemplateSetCheck` lists what is redefined. To change a library function for everything, `helpers.ui.controlKind = function (field) {...}` also works.
 
 <a id="ts-r16"></a>
-**TS-R16 (proposed). What starts with `_` belongs to its file.** What can be customised has no `_`, and a file does not use the `_` functions of another.
+**TS-R16 (exists). What starts with `_` belongs to its file.** What can be customised has no `_`, and a file does not use the `_` functions of another.
 What two sets need goes to the SDK, and a set does not include another only for its helpers.
 
 ## Open questions
