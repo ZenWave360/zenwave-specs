@@ -65,8 +65,8 @@ defines the term properly.
 | --- | --- | --- |
 | **Use case** | Something an actor wants to achieve with the system, and every way it can end. A Markdown file of the spec | [dossier](../flows/dossier.md#dos-r1) |
 | **Dossier** | A disposable document generated from one version of the spec, for a person to read | [dossier](../flows/dossier.md) |
-| **Blueprint** | The part of a dossier with the design of one bounded context, from its ZDL | [dossier](../flows/dossier.md#dos-r5) |
-| **Preset (dossier)** | An order and a first set of checks for one kind of reader | [dossier](../flows/dossier.md#dos-r8) |
+| **Blueprint** | The part of a dossier with the design of one bounded context, from its ZDL. It goes out with [DOS-R34](../flows/dossier.md#dos-r34) | [dossier](../flows/dossier.md#dos-r5) |
+| **Preset (dossier)** | An order and a first set of checks for one kind of reader. It goes out with [DOS-R34](../flows/dossier.md#dos-r34) | [dossier](../flows/dossier.md#dos-r8) |
 
 ## Clients
 

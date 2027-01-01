@@ -178,7 +178,7 @@ It is the unit of the AFK loop, ours or another, and it limits what there is to 
 - The Spec Tours of an iteration are in the folder `tour` beside it, wherever it is.
 - `iterations` works with `from`. `board` is **a path from the root of the repository of `project.md`**, also then, or an address. The documentation has to say that it is not as the other two. No tool of the editor reads it, so there are no credentials and no API. Without the file there is no button and no error. Archived boards are not shown.
 
-The dossier takes the guarantees from the contract, whatever its name. That part is not built: it waits for the session about the [dossier](dossier.md).
+The dossier takes the guarantees from the contract, whatever its name. That part is not built: it is [DOS-R41](dossier.md#dos-r41).
 
 <a id="ps-r15"></a>
 ### PS-R15 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). The state of an iteration is facts, never phases
@@ -205,7 +205,7 @@ No phase is computed, and there is no `status:` written by hand.
 
 The defaults are `GLOSSARY.md` and `docs/adr/*.md`. With the key, only what it says counts. It works with `from`, so both can be in the repository of the models. A default file that does not exist is not an error; one written in the block is ([PS-R3](#ps-r3)).
 
-That the dossier takes them from the block waits for its session.
+That the dossier takes them from the block is not built: it is [DOS-R41](dossier.md#dos-r41).
 
 ## The skills
 
@@ -235,7 +235,7 @@ Idea of the owner. The first thing someone sees is where everything is, without 
 **Approved by the owner, 2027-01-01:**
 
 - **Use cases.** Subfolders, if any, are groups that fold, so the author chooses the criterion. Each row shows its `Actor:` as it is written, and a box filters by title and actor: in Pista Aberta "staff" finds 6, also the 3 where it is the second actor. `Actor:` is free text that no tool splits, so a flat project has no groups by actor.
-- **Iterations,** a section of their own, the first one (*agent's detail: its place was not discussed*). Each row has its state ([PS-R15](#ps-r15)) and, in a fixed and prominent place, its contract and its report, which open in the Markdown preview. Its Spec Tour opens from there too. The other Markdown files of its folder, such as `evc.md`, are listed below by title, without repeating the ones that belong to a key of the block.
+- **Iterations,** a section of their own, the first one (*agent's detail: its place was not discussed*). Each row has its state ([PS-R15](#ps-r15)) and, in a fixed and prominent place, its contract and its report, which open in the Markdown preview. Its Spec Tour opens from there too, and its dossier, not built ([DOS-R39](dossier.md#dos-r39)). The other Markdown files of its folder, such as `evc.md`, are listed below by title, without repeating the ones that belong to a key of the block.
 - **Order of the iterations:** by name, the last one first, with numbers compared as numbers. Folders group them as the use cases. Those with a date in `released:` go to a folded group at the end; `released: no`, or no report, stays above. No file is moved.
 - **Board:** one button in the header of the iterations. A file opens in the Markdown preview, an address in the browser. With two entries that name different boards, one button for each (*agent's detail*).
 - **Glossary and ADRs** are the last sections.

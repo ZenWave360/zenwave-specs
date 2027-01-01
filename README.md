@@ -49,7 +49,7 @@ A capability followed end to end. Breaking one of these breaks another repositor
 - [EventFlow](flows/eventflow.md): from a ZFL file to an interactive diagram and back to the code.
 - [Event Modeling](flows/event-modeling.md): processes driven by a person, read from Mermaid or Emlang through our own model and checked against the ZDLs.
 - [The spec of a project](flows/project-spec.md): approved and started; which use cases, event models, models and contracts an implementation uses, and from where.
-- [Dossier](flows/dossier.md): proposed document of a system, from its use cases to the blueprint of each context, for stakeholders and architects.
+- [Dossier](flows/dossier.md): one short document to read and approve the spec of an iteration or a project, with links to the design.
 - [Bidirectional ZFL visual editing](flows/zfl-visual-editing.md): proposed text-authoritative canvas editing, source preservation and host boundaries.
 - [Navigation map](flows/navigation-map.md): the screens of a system and where each result leads, from its event models and ZDLs.
 - [Spec walkthrough](flows/spec-walkthrough.md): proposed presentation, slide by slide, by which a person understands and validates a spec, over the navigation map.
