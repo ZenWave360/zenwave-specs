@@ -2,7 +2,7 @@
 
 <a id="navigation-map"></a>
 
-**Status:** built 2026-12-26 in local branches `feature/navigation-map` of dsl-kotlin, vistas, zenwave-lsp and VS Code, not merged or published. The rules are *proposed*. The answers to NAV-Q1 to NAV-Q6 are an agent's, for the owner to confirm: [Decisions](#decisions). Work: [NAV/1 to NAV/5](../work/backlog.md#navigation-map). Origin: the [brief](../work/navigation-map-brief.md) and a throwaway prototype tried on Pista Aberta.
+**Status:** built 2026-12-26 in local branches `feature/navigation-map` of dsl-kotlin, vistas, zenwave-lsp and VS Code, not merged or published. The rules are *proposed*. The answers to NAV-Q1 to NAV-Q6 are an agent's, for the owner to confirm: [Decisions](#decisions). On 2027-01-01 the owner decided how a screen looks, its links, buttons and diagrams: [NAV-R10](#nav-r10), [R11](#nav-r11), [R12](#nav-r12), [R15](#nav-r15), [R18](#nav-r18), [R19](#nav-r19), [R20](#nav-r20), [R23](#nav-r23) and [R25](#nav-r25) have it, **not built yet** ([NAV/28 to NAV/30](../work/backlog.md#navigation-screen)). Work: [NAV/1 to NAV/5](../work/backlog.md#navigation-map). Origin: the [brief](../work/navigation-map-brief.md) and a throwaway prototype tried on Pista Aberta.
 
 ## What it is
 
@@ -104,10 +104,10 @@ Each has the screen, action or unused service it is about, and its place in a fi
 From [EM-R21](event-modeling.md#em-r21) (owner, 2026-12-27).
 
 - A view that comes back from a command is a result of the action, of kind `view`, and leads to a screen as an event does. When the view comes from an event, the result is the event. When it comes from the command, with its events in between or not ([the order](event-modeling.md#em-r21)), the result is the view, and an event with nothing after it is not a result: it would be a button that goes nowhere.
-- Each result with a view after it says its `arrival`: `response` when the view is a type that the command returns, `redirect` when it is a query. The button says it: *shows the answer* or *loads its data*. Without a ZDL it is known only for a view right after its command, by its name, and otherwise it is null. A generator can tell "stay and show the answer" from "go to a page that loads".
+- Each result with a view after it says its `arrival`: `response` when the view is a type that the command returns, `redirect` when it is a query. *What it returns*, in the form, says it: *shows the answer* or *loads its data*. Without a ZDL it is known only for a view right after its command, by its name, and otherwise it is null. A generator can tell "stay and show the answer" from "go to a page that loads".
 - A response without a screen after it stays on the screen of the command. It is no `nav.view-without-screen`.
 - A response is a view of its screen, with the fields of its type, and a list when the command returns an array. When the screen has a query that returns the same type, that one already draws it, and the response is not drawn twice.
-- **The states in which a command can be used are not part of its name** (owner, 2027-01-01; [NAV/27](../work/backlog.md#trial-35)). The form says them, *Only if CONFIRMED*, and the button of the screen only in its tooltip.
+- **The states in which a command can be used are not part of its name** (owner, 2027-01-01; [NAV/27](../work/backlog.md#trial-35)). On the screen they are the title of a group of commands ([NAV-R11](#nav-r11)), and the form says them in a line: *Only when the Loan is ACTIVE*.
 - Each action says its `aggregate`, the one that its command changes, from the ZDL. The card shows it whatever the lane is, module or aggregate. It is null without a ZDL, and when the service has several and the ZDL does not say which.
 
 <a id="nav-r9"></a>
@@ -123,7 +123,16 @@ An event model alone gives a map (owner, 2026-12-26): people who come from Event
 - **The ZDL goes first.** When a command or a view is in a ZDL, its fields are those of the ZDL. When it is not, they are the ones that the event model writes ([EM-R19](event-modeling.md#em-r19)), those of all its appearances together. Each action and view says which: `fieldsFrom` is `zdl`, `model` or null.
 - **Fields are optional.** Without them the card is there, and says that its data are not written.
 - [NAV-R7](#nav-r7) works the same with them: a view with its fields shows those, and one without them may show anything. What is required is in the ZDL ([EM-R19](event-modeling.md#em-r19)): without it, every field counts.
-- What only a ZDL says is absent, and never guessed: errors, enum values, states, descriptions, the diagrams and the buttons to the ZDL ([NAV-R20](#nav-r20)). The lanes are drawn all the same.
+- What only a ZDL says is absent, and never guessed: errors, enum values, groups of states, descriptions, the icon of the diagram and the one of the ZDL. The lanes are drawn all the same ([NAV-R20](#nav-r20)).
+- **Nobody said whether a result is a success** (owner, 2027-01-01). Those of a command that is in no ZDL have a neutral mark, •. ✓ and ✕ are only for a command that is in one. It is decided command by command, on the map, on the screen and in the form.
+- **A screen says it once**, small and grey, below its commands, when one of them is in no ZDL, and the form of such a command says the same, also when the event model writes its data:
+
+| | Notice |
+| --- | --- |
+| the map has no ZDL | Without a ZDL, errors and states are not known. |
+| it has, but not for this command | `Catalogue.reserveBook` is in no ZDL: its errors and states are not known. |
+
+With several such commands the notice names them all (*agent's detail*). There is no new syntax in the event model for failures or states.
 
 **The design allows a map of its own, outside an editor and without our languages** (owner, 2026-12-29), for any format that has a reader. It is not work for now; it is what the pieces have to keep:
 
@@ -159,7 +168,7 @@ The map follows the event model, but the pages are generated from the ZDL, so th
 Redesigned by the owner on 2026-12-27: the map is to find one's way, and a screen is read apart ([NAV-R19](#nav-r19)).
 
 - One band for each actor, with its sequences ([NAV-R21](#nav-r21)). A screen is a card, and after it one card for the form of each action. What no journey uses goes apart, at the end.
-- **Every card has the same width and height**, whatever is in it. It has, from top to bottom: a large title, readable with the whole map in view; the drawing of its archetype; and small buttons to where one can go from it. When the buttons do not fit, the last one says how many more there are and opens the card. A title that does not fit is cut after its last line, and is whole in the tooltip and for a screen reader.
+- **Every card has the same width and height**, whatever is in it. It has, from top to bottom: a large title, readable with the whole map in view; the drawing of its archetype; and where one can go from it, small: first the **links** to go on without a command, `→ Free slots`, and then the **buttons** of its commands, blue, or the results of a form with their mark ([NAV-R15](#nav-r15)). The link and the button are the ones of the screen ([NAV-R11](#nav-r11)). When they do not fit, the last one says how many more there are and opens the card. A title that does not fit is cut after its last line, and is whole in the tooltip and for a screen reader.
 - **The archetype says what kind of screen it is, not what it has.** It is the same drawing for all the cards of a kind, without names of fields:
 
 | Archetype | When | Drawing |
@@ -174,7 +183,7 @@ Redesigned by the owner on 2026-12-27: the map is to find one's way, and a scree
 
 - The archetype comes only from what the graph has (the views and their `kind`, the action and its input). It is a drawing and not a fact of the graph, so the page chooses it.
 - The word of the archetype is on the card too: a drawing alone is not read by everyone.
-- **Clicking a card opens it** in the overlay, and a button of a card opens the screen it leads to. The map does not move.
+- **Clicking a card opens it** in the overlay, and a link or a button of a card opens what it leads to. The map does not move.
 - The wheel zooms at the pointer, dragging moves, and *See all* returns to the whole. Dragging from a card moves the map and opens nothing.
 - The arrows of errors are drawn on request, and always for the card that is marked.
 - Everything can be done with the keyboard, and the colours are those of the theme of the editor.
@@ -184,13 +193,15 @@ Redesigned by the owner on 2026-12-27: the map is to find one's way, and a scree
 
 Owner, 2026-12-27.
 
-- The overlay has the wireframe ([NAV-R11](#nav-r11)) of one card, at its normal size, with scroll when it is long. The map stays behind, dimmed, with its place and its zoom.
-- **Its buttons walk inside it:** an action to its form, a result to its screen, *Cancel* back.
-- **A form ends with the button of its command and, beside it, *Cancel*.** The button has the name that the event model writes, `Booking.bookSlot`, and so does the card, so that the source is easy to find (owner, 2026-12-30). Below, *What it returns* has one button for each result, first the successes and then the errors. The button of the command goes to the screen of the success when there is only one, and to the results when there are several (*agent's detail*). *Example:* *See my bookings* shows *My Bookings* in the same overlay. A result that leads nowhere is drawn disabled, and says so.
+- The overlay has the wireframe ([NAV-R11](#nav-r11)) of one card, at its normal size, with scroll when it is long. **It has one width, 720 px,** and never more than the window; it is not resized or maximised (owner, 2027-01-01). The map stays behind, dimmed, with its place and its zoom.
+- **One walks inside it:** a command to its form, a link or a result to its screen, *Cancel* back.
+- **A result on the screen is a shortcut that leaves a trace** (owner, 2027-01-01). It goes straight to its destination, and the breadcrumbs include the form: *My loans › Loan.renewLoan › My loans*. *Back* goes to the form. A failure that stays on the form opens the form, which says so.
+- **A form ends with the button of its command and, beside it, *Cancel*.** The button has the name that the event model writes, `Loan.renewLoan`, and so does the card, so that the source is easy to find (owner, 2026-12-30). Below, *What it returns* has every result with its destination, first the successes and then the failures; here a failure without a screen of its own says *stays on this form*. It is there although the screen has them too, because from the map one can open the form without seeing its screen. The button of the command goes to the screen of the success when there is only one, and to the results when there are several (*agent's detail*). A result that leads nowhere is drawn disabled, and says so.
 - *Back* and the breadcrumbs, over the wireframe, go over what was walked since it was opened. *Back* on the first card closes it.
 - It closes with the X of its corner, with a click outside it and with Escape. A drag that starts inside and ends outside does not close it.
 - **On closing, the map is as it was**, with the last screen marked. Only when that card is out of sight the map moves to show it, with the same zoom. Opening it again starts another walk.
 - **Where does this come from?** The small icon buttons, one for the ZDL and one for the event model, are in the overlay: on its heading, on each view and on the form of an action. Each opens its line. With several places in the event models, it offers them. A button without a place is not drawn (owner, 2026-12-26).
+- **A third icon, beside those two, opens the diagram to the side,** in ZDL Diagrams ([MP-R25](../zenwave-platform-vscode/model-preview.md#mp-r25)) with that element chosen (owner, 2027-01-01): on each view of a screen, for its query, and on the form, for its command. The same editor is used again for the same ZDL, and the focus stays on the map. The diagram is not in the breadcrumbs. What has no diagram has no icon, and neither has a page whose host cannot open them ([NAV-R12](#nav-r12)). It replaces the links *Read model …* and *Command …*.
 - It is a modal dialog for the keyboard and for a screen reader: the focus goes in, stays in, and returns to the marked card.
 
 <a id="nav-r20"></a>
@@ -198,14 +209,19 @@ Owner, 2026-12-27.
 
 Idea of the owner, 2026-12-29: today the map has only the upper lane of an event model. Below each screen go the read models that it shows, in green, and below each form its command, in blue, and the events that it publishes, in orange. The arrows start where the model says; with our modeling rule the read model comes out of the command (owner, 2026-12-29).
 
-A click opens over the map ([NAV-R19](#nav-r19)):
+A click opens over the map ([NAV-R19](#nav-r19)) a **sheet**, without a diagram (owner, 2027-01-01):
 
-| Click on | Overlay | Button |
+| Click on | Overlay | Icons |
 | --- | --- | --- |
-| a screen | its wireframe, as today | to the event model |
-| a read model | the diagram of its query, the same as the one of a command ([ZD-R1](../dsl-kotlin/zdl-diagrams.md#zd-r1)) | to the ZDL |
-| a command | its diagram ([ZD-R1](../dsl-kotlin/zdl-diagrams.md#zd-r1)) | to the ZDL |
-| an event | its diagram ([ZD-R2](../dsl-kotlin/zdl-diagrams.md#zd-r2)) | to the ZDL, to each ZFL flow that starts with it or waits for it with `when`, said apart, and to the `@listener` commands |
+| a screen | its wireframe | the event model |
+| a read model | what it asks for and its fields; the screens that show it; what updates it | its diagram, the ZDL, the event model |
+| a command | its fields; its forms; what it publishes and shows | its diagram, the ZDL, the event model |
+| an event | its fields; what publishes it and what it sets off: each ZFL flow that starts with it or waits for it with `when`, said apart, and the `@listener` commands, each with its button to its line | its diagram, the ZDL, the event model |
+
+- The icon of the diagram is the one of [NAV-R19](#nav-r19). The diagrams are those of [ZD-R1](../dsl-kotlin/zdl-diagrams.md#zd-r1), also for a query, and [ZD-R2](../dsl-kotlin/zdl-diagrams.md#zd-r2).
+- The note on the map has that icon too, when the pointer or the focus is on it, so a diagram opens without the sheet.
+- These sheets are reached only from the map, and from them one can go on to a screen.
+- **The Spec Tour keeps its diagrams inside the page** ([`diagram: yes`](spec-walkthrough.md)), because its author put them there (owner, 2027-01-01). So the graph keeps its `diagram` fields.
 
 Decided by the owner, 2026-12-29:
 
@@ -220,8 +236,7 @@ How it is drawn (agent, 2026-12-29; each can be changed):
 - In an open lane each form has its own column, with its command below, and then the events. What an event sets off by itself goes below it, further inside.
 - The arrow to a read model comes out of the command or out of the event, as the event model says, and goes to the screen where the form leads. If no screen has it, it is at the end of the column of its command. A result whose way is drawn so is not drawn twice.
 - An event from outside is below the read model that it updates. What is related to no screen is in a last lane, *By itself*.
-- The form has a link to its command and the view one to its read model, so they are reached with the lanes closed too.
-- What is in no ZDL has its fields and no diagram. A server from before this rule has no lanes to open.
+- What is in no ZDL has its fields and no icon of a diagram. A server from before this rule has no lanes to open.
 
 <a id="nav-r21"></a>
 ### NAV-R21 (proposed). Each sequence is a row that starts at the left, with its title
@@ -257,7 +272,10 @@ tf 03 rmo SlotOccupancy.getSlotAvailability
 tf 04 ui Citizen.FreeSlots
 ```
 
-The query in the middle is shown only on the second screen ([EM-R17](event-modeling.md#em-r17)). The first has a button to go on, with the name of that query and, when a ZDL says it, what it asks for: *SlotOccupancy.getSlotAvailability, with facilityId, date → Free slots*.
+The query in the middle is shown only on the second screen ([EM-R17](event-modeling.md#em-r17)). The first has a link to go on ([NAV-R11](#nav-r11)). Its text is the destination, and below it, small, are the query and, when a ZDL says it, what it asks for (owner, 2027-01-01):
+
+> **→ Free slots**
+> SlotOccupancy.getSlotAvailability, with facilityId, date
 
 Two read models that go to the same `ui` are one screen with two views, such as a list with its detail beside it. No finding asks which was meant: both are right.
 
@@ -279,9 +297,9 @@ Asked by the owner on 2026-12-30: event modeling is linear, and `OrderCreated` a
 
 - **The ZDL says which one it is**: an event in a `@failure(events: …)` of the command, and in none of its `@success`. Nothing is written in the event model, and Mermaid has no colour for one frame, only for each type.
 - Behind the screens ([NAV-R20](#nav-r20)) its note is red, with a dashed border and the word *Event · failure*, so it is not only a colour. An event that several commands publish is red only when it is a failure of all of them.
-- As a result it is like an error ([NAV-R4](#nav-r4)): ✕, a dashed arrow, after the ones that end well. It leads to the screen that the event model draws after it and, without one, the person stays on the form. It does so also when the command returns something: then nothing came back.
+- As a result it is like an error ([NAV-R4](#nav-r4)): ✕, a dashed border and a dashed arrow, after the ones that end well. It leads to the screen that the event model draws after it and, without one, the person stays on the form. It does so also when the command returns something: then nothing came back.
 - A screen drawn after it is an ending of its own: nobody goes on to it from the one before ([NAV-R4](#nav-r4), `next`).
-- Without a ZDL, or without the annotation, both events look the same: nobody said it.
+- Without a ZDL both events have the neutral mark ([NAV-R15](#nav-r15)). With a ZDL without the annotation both are successes, ✓: nobody said otherwise.
 
 ```
 tf 01 ui Customer.Checkout
@@ -300,6 +318,35 @@ The last two frames are only for a failure that has a screen of its own.
 
 A list is a table with a few of its columns and grey bars; a detail is its fields; a form is one box per datum with a hint of its type, and the mark of [NAV-R7](#nav-r7). Fields of `shown` say so and those `missing` stand out. The names of an enum are hints. There are no example values, positions, styles or images, and nothing to configure: when someone wants that, they want a design tool.
 
+**A screen has, from top to bottom** (owner, 2027-01-01; the names are made up):
+
+```
+ LOANS OF THE DAY                             [diagram][zdl][em]
+ (table of loans)
+   → Opening hours                                  (link)
+     Library.getOpeningHours, with what it asks for
+ ─────────────────────────────────────────────────────────
+ When the Loan is ACTIVE
+   [■ Loan.renewLoanFor ]     in Renew for someone
+      ✓ LoanRenewed → Loans of the day
+      ✕ RenewalRejected
+      ✕ StaffNotAllowed
+   [■ Loan.returnLoan ]       in Return a book
+      …
+ When the Loan is OVERDUE
+   [■ Loan.markLoanLost ]     in Mark a book as lost
+      …
+```
+
+1. **Its views.**
+2. **Links, to go on without a command:** to the screen after it in a journey ([NAV-R23](#nav-r23)) and to the detail of a list ([NAV-R5](#nav-r5)). An arrow, the destination as the main text, and the query in small. A command is a button and never a link.
+3. **Its commands,** below a line, each a filled button with its name.
+   - **The state is a group outside the button.** Its title names the aggregate, *When the Loan is ACTIVE*, because the state is of each loan and not of the screen. Commands without states go first, with no title. One with several is once, in a group of its own: *When the Loan is DRAFT or ACTIVE*. The groups go in the order in which their commands appear in the event models (*agent's detail*). Without an aggregate that the ZDL says, the title is *When it is ACTIVE* (*agent's detail*).
+   - **All the results are below their command,** one on each line, indented, smaller and not filled: first the successes and then the failures, all in view. One that leads to a screen says which. A failure that stays on the form does not say it, because it is the usual case: `✕ RenewalRejected`, but `✕ BookUnavailable → Waiting list`.
+4. **The notice** of what no ZDL says ([NAV-R15](#nav-r15)).
+
+Each command and each link says its journey, small and as text, *in Return a book*, only when the screen joins more than one; all of them when there are several. The screen is the same whichever card opens it.
+
 <a id="nav-r12"></a>
 ### NAV-R12 (proposed). The page asks and the host answers
 
@@ -307,8 +354,10 @@ As the page of the dossier ([DOS-R25](dossier.md#dos-r25)), with the same envelo
 
 | Direction | Messages |
 | --- | --- |
-| host to page | `state { revision, title, graph, focus? }`; `error { message }` |
-| page to host | `ready`; `openSource { file, line, column }`, for a card or a finding |
+| host to page | `state { revision, title, graph, focus?, canOpenDiagrams? }`; `error { message }` |
+| page to host | `ready`; `openSource { file, line, column }`, for a card or a finding; `openDiagram { file, kind, name }`, for the icon of a diagram ([NAV-R19](#nav-r19)) |
+
+`file` is the ZDL, `kind` is `Command`, also for a query, or `Event`, and `name` is its exact name there, `Service.method` or the event: the elements of the links of the dossier ([DOS-R42](dossier.md#dos-r42)). The page sends `openDiagram` only with `canOpenDiagrams: true`; without it, as from a host of before or one that has no ZDL Diagrams, there is no icon. Both are additions, so the version stays 1 (*agent's details*).
 
 ## In the editor
 
