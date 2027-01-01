@@ -354,6 +354,17 @@ Rules that are not enforced yet, on the screen. Asked for by the owner on 2026-1
 - [ ] **RUI/4** Website and skills: `rules (Input)` with an example, and when to use it instead of the aggregate: what can be decided with only what the person writes or sees. After RUI/2.
 - [x] **RUI/5** (experiment, done 2026-12-31) A SPA for the `customer` model in Exact/Contract, over a mock of its OpenAPI. What the app does can be generated apart from its screens. No template set yet: Exact is 0.1.0, and it stays the candidate for a SPA (owner). In zenwave-sdk-template-examples, branch `experiment/2026-12-31-exact-contract-spa-customer-behavior-apart-from-views`, not merged; the toolchain for Windows is in `C:/Users/ivangsa/workspace/bin/exact-toolchain/`.
 
+<a id="rule-refs"></a>
+References from the code to the rules of a ZDL. Agreed with the owner on 2027-01-01, with the form of the `@ref` of [LLP](https://github.com/ccheever/llp) and nothing else of it. In this store and its repositories the citations stay `spec:<doc>#<id>`.
+
+The reference is `// @ref docs/models/bookings-domain-model.zdl#rules.Booking.oneSlotPerBooking [tests]`. The path is from the root of the project. The anchor is where the parser puts the rule: `rules`, and its key, `<Name>.<rule>`, or `<rule>` in a block without a name. A rule does not hang from its entity (`entities.Booking.rules...`), so that it has one name; the name of the block can also be an input or an aggregate.
+
+- [x] **REF/1** (done 2027-01-01, local, zenwave-sdk `feature/rule-refs`) The backend generators, Java and Kotlin, write a `// TODO: rule <name>: <text>` with its `@ref` in the implementation of each command that names rules, in the service and in the aggregate.
+- [x] **REF/2** (done 2027-01-01, local, zenwave-sdd) `zenwave-implement-task`: the test of a rule has its `@ref ... [tests]`. `zenwave-review-slice`: a rule of the slice without one is to fix, and the reviewer reads whether the test proves it.
+- [ ] **REF/3** The same in the template sets of zenwave-sdk-template-examples, with a helper of the SDK for the reference.
+- [ ] **REF/4** dsl-kotlin: the line of each rule in `locations`, which has none today, so that a `@ref` can be opened from VS Code. Not a change of the language.
+- [ ] **REF/5** Idea, after seeing REF/2 in a real iteration: the lint of a project says which rules have no test and which references are broken.
+
 - [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:
 
   ```zfl
