@@ -73,6 +73,7 @@ spec:
       board: docs/tasks.md                 # default; or an address, such as Jira or GitHub Issues
 ```
 
+- Without the key, `docs/iterations/*/iteration.md` is looked for, and it is no error that there are none.
 - With it, the board has its place in the block, and its row leaves the table of `project.md`. The test data stays in the table.
 - An unknown key of the group is an error at its line, as in an entry (*agent's detail*).
 - **Test for any new key:** it is part of the spec, a tool already reads it, and another project may have it somewhere else. So there is none for tours, scope, questions or backlog.
@@ -173,7 +174,7 @@ It is the unit of the AFK loop, ours or another, and it limits what there is to 
 
 - `contract` and `report` are **file names in the folder of the iteration**, not paths. The contract is what validates the iteration; the report is what was demonstrated, and helps to decide the OK. One that is missing is not shown and is not an error, even when its name is in the block.
 - When several iterations share a folder, such as `docs/releases/*.md`, neither is looked for.
-- `board` is **a path from the root of the repository**, or an address. The documentation has to say that it is not as the other two. No tool of the editor reads it, so there are no credentials and no API. Without the file there is no button and no error. Archived boards are not shown.
+- `iterations` works with `from`. `board` is **a path from the root of the repository of `project.md`**, also then, or an address. The documentation has to say that it is not as the other two. No tool of the editor reads it, so there are no credentials and no API. Without the file there is no button and no error. Archived boards are not shown.
 
 The dossier takes the guarantees from the contract, whatever its name. That part waits for the session about the [dossier](dossier.md).
 
@@ -254,7 +255,7 @@ One row for each version of the code: its tag, and those of its models and contr
 - **PS-Q2.** Are the contracts of the services that a project consumes listed in the block, or do they come from the `apis` of its ZDL?
 - **PS-Q3.** Can the files of a folder next door be edited from here? Nothing forbids it today, and they are other repositories, with their own commits.
 - <a id="ps-q4"></a>**PS-Q4.** How does the server get a private address? **Decided by the owner, 2026-12-30:** with the credentials of the user, only for the origins that they have already authorised. It is [PS-R10](#ps-r10).
-- <a id="ps-q5"></a>**PS-Q5.** Can `iterations` have `from`, when the iterations are in another repository? Recommended: yes, and `board` is always of the repository of `project.md`.
+- <a id="ps-q5"></a>**PS-Q5.** Can `iterations` have `from`, when the iterations are in another repository? **Decided by the owner, 2027-01-01:** yes, and `board` is always of the repository of `project.md` ([PS-R14](#ps-r14)).
 - <a id="ps-q6"></a>**PS-Q6.** How does one know what is already built, when the spec goes ahead of the code? Today only the table of [PS-R8](#ps-r8) says it, and no tool reads it.
 - <a id="ps-q7"></a>**PS-Q7.** How is the name of `project.md` configured ([PS-R11](#ps-r11))?
-- <a id="ps-q8"></a>**PS-Q8.** Without the key `iterations`, does the editor look in `docs/iterations/*/iteration.md`, as the skills do? Found on writing the rules. Recommended: yes, and without an error when there are none, as the glossary ([PS-R16](#ps-r16)).
+- <a id="ps-q8"></a>**PS-Q8.** Without the key `iterations`, does the editor look in `docs/iterations/*/iteration.md`, as the skills do? **Decided by the owner, 2027-01-01:** yes, and without an error when there are none, as the glossary ([PS-R16](#ps-r16)).
