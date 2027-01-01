@@ -514,7 +514,7 @@ Rules: [template sets](../flows/template-sets.md). Each set says in one file, `h
 - [x] **UIS/1** (done 2027-01-01, local, zenwave-sdk `feature/ui-sets`, 2.14.0-SNAPSHOT in the local Maven repository) zenwave-sdk: `forEach` ([TS-R1](../flows/template-sets.md#ts-r1) to [TS-R6](../flows/template-sets.md#ts-r6)) and the functions of `zdl`, `naming` and `ui` ([TS-R7](../flows/template-sets.md#ts-r7) to [TS-R13](../flows/template-sets.md#ts-r13)).
 - [x] **UIS/2** (done 2027-01-01, local, zenwave-sdk-template-examples `feature/ui-sets`) zenwave-sdk-template-examples: `springmvc-jte` with `framework.js` ([TS-R14](../flows/template-sets.md#ts-r14) to [TS-R16](../flows/template-sets.md#ts-r16)), on its own, and the rules for authors. Blocked by: UIS/1.
 - [x] **UIS/3** (done 2027-01-01, local, zenwave-sdk-template-examples `feature/ui-sets`) The same in `exact-spa`, `node-ssr-htmx` with `nodejs-rest-api`, and `blood-fullstack`. Blocked by: UIS/2.
-- [ ] **UIS/4** `springmvc` (Thymeleaf) removed, showcases generated again. Blocked by: UIS/3.
+- [x] **UIS/4** (done 2027-01-01, local, zenwave-sdk-template-examples `feature/ui-sets`) `springmvc` (Thymeleaf) removed, showcases generated again. Blocked by: UIS/3.
 
 ## zenwave-sdk and generation
 
