@@ -2,7 +2,7 @@
 
 <a id="project-spec"></a>
 
-**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories are read with the credentials of the user ([PS-R10](#ps-r10)). The linter of zenwave-sdk does it too, with `projectFile`, from 2.12.1, and the template, the skills and `lint-zdl.sh` of zenwave-sdd use the block. On 2027-01-01 the owner approved how a project describes its iterations, its glossary and its ADRs ([PS-R12](#ps-r12) to [PS-R17](#ps-r17), and the last part of [PS-R2](#ps-r2) and [PS-R9](#ps-r9)): **none of it is built**. Work: [SYS/1](../work/backlog.md#system-files).
+**Status:** rules approved by the owner on 2026-12-30, from their answers of 2026-12-27. The file is `docs/project.md` since 2026-12-29; it was `docs/zenwave-sdd-overlay.md`, and that name is not kept anywhere. Built in the editor: the block is read and its mistakes are marked in the file ([PS-R3](#ps-r3)), and [dossiers](dossier.md#dos-r30), [navigation maps](navigation-map.md#nav-r22), event models, ZDLs and flows use its files ([PS-R5](#ps-r5)). Private repositories are read with the credentials of the user ([PS-R10](#ps-r10)). The linter of zenwave-sdk does it too, with `projectFile`, from 2.12.1, and the template, the skills and `lint-zdl.sh` of zenwave-sdd use the block. On 2027-01-01 the owner approved how a project describes its iterations, its glossary and its ADRs ([PS-R12](#ps-r12) to [PS-R17](#ps-r17), and the last part of [PS-R2](#ps-r2) and [PS-R9](#ps-r9)). The editor does it, locally; **the linter, the skills and the dossier do not yet**, so a project that writes one of the new keys fails its lint. Work: [SYS/1](../work/backlog.md#system-files).
 
 ## What it is
 
@@ -57,7 +57,7 @@ The table of `project.md` keeps what is not a file of the spec, such as the boar
 
 *Decided by the owner on 2027-01-01 ([SYS/1.10](../work/backlog.md#trial-35)); the linter of zenwave-sdk does not know it yet:* `**` is any number of folders, none included, so that use cases can be nested: `docs/use-cases/**/*-*.md`. A `*` can already be the name of a folder: `docs/use-cases/*/*-*.md`. `**` is a whole name of the path, and does not go into hidden folders nor into `node_modules`, `target`, `build` or `dist` (*agent's detail*).
 
-**Approved by the owner, 2027-01-01; not built.** Three keys more: `iterations` ([PS-R13](#ps-r13)), `glossary` and `adrs` ([PS-R16](#ps-r16)). `iterations` is a path, a list, or a group when something of an iteration has another name:
+**Approved by the owner, 2027-01-01; the linter of zenwave-sdk does not know them yet.** Three keys more: `iterations` ([PS-R13](#ps-r13)), `glossary` and `adrs` ([PS-R16](#ps-r16)). `iterations` is a path, a list, or a group when something of an iteration has another name:
 
 ```yaml
 spec:
@@ -75,11 +75,12 @@ spec:
 
 - Without the key, `docs/iterations/*/iteration.md` is looked for, and it is no error that there are none.
 - With it, the board has its place in the block, and its row leaves the table of `project.md`. The test data stays in the table.
+- A group without `files` has the ones of the convention (*agent's detail*).
 - An unknown key of the group is an error at its line, as in an entry (*agent's detail*).
 - **Test for any new key:** it is part of the spec, a tool already reads it, and another project may have it somewhere else. So there is none for tours, scope, questions or backlog.
 
 <a id="ps-r12"></a>
-### PS-R12 (approved by the owner, 2027-01-01; not built). The block says where things are, and nothing about process
+### PS-R12 (approved by the owner, 2027-01-01). The block says where things are, and nothing about process
 
 | Level | What it is |
 | --- | --- |
@@ -159,7 +160,7 @@ The editor has a list of the files of the project by kind, each with its place, 
 ## Iterations
 
 <a id="ps-r13"></a>
-### PS-R13 (approved by the owner, 2027-01-01; not built). An iteration is a list of use cases, and each one brings its models
+### PS-R13 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). An iteration is a list of use cases, and each one brings its models
 
 It is the unit of the AFK loop, ours or another, and it limits what there is to read: a smaller dossier, a shorter Spec Tour. It only points to the spec, so deleting one loses nothing of it.
 
@@ -170,16 +171,17 @@ It is the unit of the AFK loop, ours or another, and it limits what there is to 
 **No deltas and no archive.** The spec is edited directly and git has the change; what is approved is the tag `baseline/<id>-<n>`. A delta of a ZDL, a ZFL or a Mermaid model could not be read by the linter or the diagrams until it was merged. A use case says what holds today; what changes belongs to the iteration, in its goal and its tasks.
 
 <a id="ps-r14"></a>
-### PS-R14 (approved by the owner, 2027-01-01; not built). The contract and the report are beside the iteration, and the board is a link
+### PS-R14 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). The contract and the report are beside the iteration, and the board is a link
 
 - `contract` and `report` are **file names in the folder of the iteration**, not paths. The contract is what validates the iteration; the report is what was demonstrated, and helps to decide the OK. One that is missing is not shown and is not an error, even when its name is in the block.
-- When several iterations share a folder, such as `docs/releases/*.md`, neither is looked for.
+- When several iterations share a folder, such as `docs/releases/*.md`, neither is looked for, nor are its other files listed.
+- The Spec Tours of an iteration are in the folder `tour` beside it, wherever it is.
 - `iterations` works with `from`. `board` is **a path from the root of the repository of `project.md`**, also then, or an address. The documentation has to say that it is not as the other two. No tool of the editor reads it, so there are no credentials and no API. Without the file there is no button and no error. Archived boards are not shown.
 
-The dossier takes the guarantees from the contract, whatever its name. That part waits for the session about the [dossier](dossier.md).
+The dossier takes the guarantees from the contract, whatever its name. That part is not built: it waits for the session about the [dossier](dossier.md).
 
 <a id="ps-r15"></a>
-### PS-R15 (approved by the owner, 2027-01-01; not built). The state of an iteration is facts, never phases
+### PS-R15 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). The state of an iteration is facts, never phases
 
 No phase is computed, and there is no `status:` written by hand.
 
@@ -199,7 +201,7 @@ No phase is computed, and there is no `status:` written by hand.
 ## The glossary and the ADRs
 
 <a id="ps-r16"></a>
-### PS-R16 (approved by the owner, 2027-01-01; not built). `glossary` and `adrs` are of the spec, and have a default
+### PS-R16 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). `glossary` and `adrs` are of the spec, and have a default
 
 The defaults are `GLOSSARY.md` and `docs/adr/*.md`. With the key, only what it says counts. It works with `from`, so both can be in the repository of the models. A default file that does not exist is not an error; one written in the block is ([PS-R3](#ps-r3)).
 
@@ -230,7 +232,7 @@ Idea of the owner. The first thing someone sees is where everything is, without 
 - In the title bar of `project.md` there is only the button that opens this page, with the icon of ZenWave (owner, 2027-01-01).
 - A file that no place has is in its section, with the places that were tried. A kind that the block does not have is left out.
 
-**Approved by the owner, 2027-01-01; not built:**
+**Approved by the owner, 2027-01-01:**
 
 - **Use cases.** Subfolders, if any, are groups that fold, so the author chooses the criterion. Each row shows its `Actor:` as it is written, and a box filters by title and actor: in Pista Aberta "staff" finds 6, also the 3 where it is the second actor. `Actor:` is free text that no tool splits, so a flat project has no groups by actor.
 - **Iterations,** a section of their own, the first one (*agent's detail: its place was not discussed*). Each row has its state ([PS-R15](#ps-r15)) and, in a fixed and prominent place, its contract and its report, which open in the Markdown preview. Its Spec Tour opens from there too. The other Markdown files of its folder, such as `evc.md`, are listed below by title, without repeating the ones that belong to a key of the block.
