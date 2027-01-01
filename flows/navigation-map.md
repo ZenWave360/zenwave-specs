@@ -2,7 +2,7 @@
 
 <a id="navigation-map"></a>
 
-**Status:** built 2026-12-26 in local branches `feature/navigation-map` of dsl-kotlin, vistas, zenwave-lsp and VS Code, not merged or published. The rules are *proposed*. The answers to NAV-Q1 to NAV-Q6 are an agent's, for the owner to confirm: [Decisions](#decisions). On 2027-01-01 the owner decided how a screen looks, its links, buttons and diagrams: [NAV-R10](#nav-r10), [R11](#nav-r11), [R12](#nav-r12), [R15](#nav-r15), [R18](#nav-r18), [R19](#nav-r19), [R20](#nav-r20), [R23](#nav-r23) and [R25](#nav-r25) have it, **not built yet** ([NAV/28 to NAV/30](../work/backlog.md#navigation-screen)). Work: [NAV/1 to NAV/5](../work/backlog.md#navigation-map). Origin: the [brief](../work/navigation-map-brief.md) and a throwaway prototype tried on Pista Aberta.
+**Status:** built 2026-12-26 in local branches `feature/navigation-map` of dsl-kotlin, vistas, zenwave-lsp and VS Code, not merged or published. The rules are *proposed*. The answers to NAV-Q1 to NAV-Q6 are an agent's, for the owner to confirm: [Decisions](#decisions). On 2027-01-01 the owner decided how a screen looks, its links, buttons and diagrams: [NAV-R10](#nav-r10), [R11](#nav-r11), [R12](#nav-r12), [R15](#nav-r15), [R18](#nav-r18), [R19](#nav-r19), [R20](#nav-r20), [R23](#nav-r23) and [R25](#nav-r25) have it, built that day in local branches ([NAV/28 to NAV/30](../work/backlog.md#navigation-screen)). Work: [NAV/1 to NAV/5](../work/backlog.md#navigation-map). Origin: the [brief](../work/navigation-map-brief.md) and a throwaway prototype tried on Pista Aberta.
 
 ## What it is
 
