@@ -37,7 +37,7 @@ zenwave-sdk has no part. Its `DslDocsPlugin` only wraps `dsl-docs` and may be di
 ## What exists today
 
 <a id="dos-t1"></a>
-**DOS-T1.** `DslDocs` of dsl-kotlin has `dossierOutline(input)`, the tree with its checks; `dossierCheck`, `dossierFull` and `dossierPreset`, which return a new selection; `dossier(input)`, the Markdown and its problems; and `dossierRequest(input, action, document)`, which does all of it reading the models once. Everything goes to JSON. The caller gives the text of the files, the version of each repository, the title and the date. Experimental. The dossiers of Arcadia in both presets are the snapshots `snapshots/dossier/arcadia-*.md` of its tests. Merge `c5bb0c1`, local. Read 2026-12-24.
+**DOS-T1.** `DslDocs` of dsl-kotlin has one call, `dossier(input)`, that gives the Markdown and its problems. The input has the text of the files, the iteration it is made from or nothing for the whole project, the version of each repository, the older files to compare with, the title, the date and the boxes of the annex. Experimental. The one of Arcadia is the snapshot `snapshots/dossier/arcadia-project.md` of its tests. Branch `feature/dossier-one-document`, local. Read 2027-01-01. Until the next release, 1.14.0 has the older one, with outline, presets and selection.
 
 <a id="dos-t2"></a>
 **DOS-T2.** The levels below the use case are already in the models. A ZFL names the ZDL of each system with `@zdl(…)`, its services and their commands, and the actor of a start with `@actor(…)`. The use case is the only new level. Read 2026-12-24 in the `place-order-flow.zfl` example of zenwave-sdd.
@@ -92,6 +92,7 @@ Decided by the owner on 2027-01-01 after reading the dossier of Pista Aberta: fo
 
 - A part with nothing is left out. Parts 1 and 3 are only in the dossier of an iteration.
 - **ADRs:** in an iteration, those that the iteration, its use cases or its contract link to. In a project, all those of the key `adrs`. *Example:* in iteration 01 of Pista Aberta only 0006 appears. ADR 0001, about the occupancy of a slot, does not until somebody links it: who writes the iteration knows which decisions there are to approve.
+- *Agent's details:* the *Design* line goes by commands, aggregates, entities and events, and a name that is in two contexts says which one in brackets. An event model that two use cases have is drawn in the first one, and the other links to it. The rules, the systems and the alternative paths of a flow are not told.
 - In a project, the flows and the lifecycles are all those of its spec, also the ones that no use case reaches (*agent's detail, from [DOS-R33](#dos-r33)*).
 
 <a id="dos-r36"></a>
@@ -111,7 +112,7 @@ A click in VS Code opens ZDL Diagrams ([MP-R25](../zenwave-platform-vscode/model
 
 It adds an annex at the end of either format, with what the use cases reach and each element once. The names of the *Design* line that are in the annex go to it, and the others to the ZDL. The rest of the document is the same with any of them.
 
-*Agent's details:* an aggregate has its class diagram, and a link to its lifecycle, which is already in the document. A command and an event have their class diagram. There are no tables of fields. The names of the files lose the reader: `01-first-version-dossier.html`, `dossier.html`. The HTML still opens every collapsed block when it is printed.
+*Agent's details:* an aggregate has its class diagram, and a link to its lifecycle, which is already in the document. A command and an event have their class diagram. There are no tables of fields; an entity outside an aggregate has no diagram of its own. The box *APIs* writes a table without diagrams, from the annotations of the ZDL: method, URL and command; event, channel and topic. In an iteration the annex has only what its use cases reach. In a project it has all its models, as its flows and lifecycles, so that a project without use cases has an annex too. The names of the files lose the reader: `01-first-version-dossier.html`, `dossier.html`. The HTML still opens every collapsed block when it is printed.
 
 <a id="dos-r38"></a>
 **DOS-R38 (proposed; approved by the owner). The screen is an index beside the live preview, and nothing is chosen or saved.** There is no tree of checks and no `*.dossier.json`. Two people who open the same iteration at the same commit see the same. What is missing or too much is corrected in the iteration. The problems stay in a panel below the index, as today below the tree, and never in the document.
@@ -146,7 +147,17 @@ It is not in ZFL or ZDL files. An iteration without links to use cases has no do
 
 - `zenwave/dossier`: `textDocument` is the iteration or `project.md`. `selection` and `action` go out, in the params and in the result. `design?: { aggregates, commands, events, apis }` asks for the annex, and without it there is none.
 - The page: `check`, `full`, `preset`, `order`, `addFiles` and `removeFile` go out. To export with the design, the page asks the host for the document with those boxes, and the preview does not change.
-- A link of the *Design* line has to be told apart from a link to a source, with its file and its element, so that the host can open the diagram; in an export it is a normal link to the ZDL. The exact form is written here by DOSSIER/26, before the other repositories start.
+- A link to an element is a normal link to its file at its line, with a title that says what it is: the kind, a space and its exact name in that file. No other link of the document has a title. In an export it is the same link, and the title is its tooltip; a name that is in the annex links to its heading there, without title. *Example:*
+
+  ```markdown
+  **Design:** [`bookSlot`](models/bookings.zdl#L27 "Command BookingService.bookSlot") · [`Booking`](models/bookings.zdl#L8 "Aggregate Booking")
+  ```
+
+  | Kind | Name | A click opens |
+  | --- | --- | --- |
+  | `Command` | `Service.method`, or `Aggregate.command` | ZDL Diagrams |
+  | `Aggregate`, `Entity`, `Event` | its name | ZDL Diagrams |
+  | `Flow` | its name; it is on the *Design* line of each flow | its sequence diagrams |
 - The protocol of the page goes up one version.
 
 **Discarded: a renderer of our own for class diagrams**, in Kotlin, and its trial (owner, 2027-01-01). The document has none on the screen, and a click draws one: 0.36 s on average and 1 s the worst, measured in Brave. Look at it again only if one diagram takes more than 2 s in a real project, and try first to simplify that diagram.
@@ -296,7 +307,7 @@ The shapes are the ones of `dsl-docs` as JSON ([DOS-T1](#dos-t1)). A new order i
 - **DOS-Q2.** Can VS Code on the web read a base from git? Answered 2026-12-24 by DOSSIER/8: no, the git extension of VS Code does not run there. The comparison is offered only on the desktop.
 - **DOS-Q3.** Answered by the owner 2026-12-24, in [DOS-R23](#dos-r23). How are the ADRs, `GLOSSARY.md` and the OpenAPI and AsyncAPI files found? Not discussed. Recommended: the ZDL's own references for the APIs, `GLOSSARY.md` and `docs/adr/` by convention as in zenwave-sdd, and the **+** button.
 - **DOS-Q4.** With several repositories, how is the base given? Recommended: one tag that exists in each, as [DOS-R13](#dos-r13) approves them; a repository without it is a warning.
-- **DOS-Q5.** What does the box *APIs* of [DOS-R37](#dos-r37) write? Recommended: a table without diagrams, from the annotations of the ZDL: method, URL and command; event, channel and topic.
-- **DOS-Q6.** In the dossier of a project, does the annex have only what the use cases reach, or all its models? With the first, a project without use cases has an empty annex. Recommended: all its models, as its flows and lifecycles ([DOS-R35](#dos-r35)).
+- **DOS-Q5.** What does the box *APIs* write? Answered 2027-01-01: a table without diagrams, in [DOS-R37](#dos-r37).
+- **DOS-Q6.** In the dossier of a project, does the annex have only what the use cases reach, or all its models? Answered 2027-01-01: all its models, in [DOS-R37](#dos-r37).
 - **DOS-Q7.** Do GitHub and the usual wikis draw the `eventmodeling` diagrams of Mermaid? Not checked. It only changes what the documentation says of the Markdown export.
 - **DOS-Q8.** How long does one class diagram take in the webview of VS Code? Only measured in Brave. To measure with DOSSIER/29.
