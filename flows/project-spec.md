@@ -55,9 +55,9 @@ A path stays inside its place, with no `..`, and a `*` is any text of one name: 
 
 The table of `project.md` keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
 
-*Decided by the owner on 2027-01-01 ([SYS/1.10](../work/backlog.md#trial-35)); the linter of zenwave-sdk does not know it yet:* `**` is any number of folders, none included, so that use cases can be nested: `docs/use-cases/**/*-*.md`. A `*` can already be the name of a folder: `docs/use-cases/*/*-*.md`. `**` is a whole name of the path, and does not go into hidden folders nor into `node_modules`, `target`, `build` or `dist` (*agent's detail*).
+*Decided by the owner on 2027-01-01 ([SYS/1.10](../work/backlog.md#trial-35)); the linter of zenwave-sdk has it since 2.14.0, not released yet:* `**` is any number of folders, none included, so that use cases can be nested: `docs/use-cases/**/*-*.md`. A `*` can already be the name of a folder: `docs/use-cases/*/*-*.md`. `**` is a whole name of the path, and does not go into hidden folders nor into `node_modules`, `target`, `build` or `dist` (*agent's detail*).
 
-**Approved by the owner, 2027-01-01; the linter of zenwave-sdk does not know them yet.** Three keys more: `iterations` ([PS-R13](#ps-r13)), `glossary` and `adrs` ([PS-R16](#ps-r16)). `iterations` is a path, a list, or a group when something of an iteration has another name:
+**Approved by the owner, 2027-01-01; the linter of zenwave-sdk has them since 2.14.0, not released yet.** Three keys more: `iterations` ([PS-R13](#ps-r13)), `glossary` and `adrs` ([PS-R16](#ps-r16)). `iterations` is a path, a list, or a group when something of an iteration has another name:
 
 ```yaml
 spec:
@@ -160,7 +160,7 @@ The editor has a list of the files of the project by kind, each with its place, 
 ## Iterations
 
 <a id="ps-r13"></a>
-### PS-R13 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). An iteration is a list of use cases, and each one brings its models
+### PS-R13 (approved by the owner, 2027-01-01; built, not released). An iteration is a list of use cases, and each one brings its models
 
 It is the unit of the AFK loop, ours or another, and it limits what there is to read: a smaller dossier, a shorter Spec Tour. It only points to the spec, so deleting one loses nothing of it.
 
@@ -171,7 +171,7 @@ It is the unit of the AFK loop, ours or another, and it limits what there is to 
 **No deltas and no archive.** The spec is edited directly and git has the change; what is approved is the tag `baseline/<id>-<n>`. A delta of a ZDL, a ZFL or a Mermaid model could not be read by the linter or the diagrams until it was merged. A use case says what holds today; what changes belongs to the iteration, in its goal and its tasks.
 
 <a id="ps-r14"></a>
-### PS-R14 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). The contract and the report are beside the iteration, and the board is a link
+### PS-R14 (approved by the owner, 2027-01-01; built, not released). The contract and the report are beside the iteration, and the board is a link
 
 - `contract` and `report` are **file names in the folder of the iteration**, not paths. The contract is what validates the iteration; the report is what was demonstrated, and helps to decide the OK. One that is missing is not shown and is not an error, even when its name is in the block.
 - When several iterations share a folder, such as `docs/releases/*.md`, neither is looked for, nor are its other files listed.
@@ -181,7 +181,7 @@ It is the unit of the AFK loop, ours or another, and it limits what there is to 
 The dossier takes the guarantees from the contract, whatever its name ([DOS-R41](dossier.md#dos-r41)).
 
 <a id="ps-r15"></a>
-### PS-R15 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). The state of an iteration is facts, never phases
+### PS-R15 (approved by the owner, 2027-01-01; built, not released). The state of an iteration is facts, never phases
 
 No phase is computed, and there is no `status:` written by hand.
 
@@ -201,7 +201,7 @@ No phase is computed, and there is no `status:` written by hand.
 ## The glossary and the ADRs
 
 <a id="ps-r16"></a>
-### PS-R16 (approved by the owner, 2027-01-01; the editor does it; the linter does not know it yet). `glossary` and `adrs` are of the spec, and have a default
+### PS-R16 (approved by the owner, 2027-01-01; built, not released). `glossary` and `adrs` are of the spec, and have a default
 
 The defaults are `GLOSSARY.md` and `docs/adr/*.md`. With the key, only what it says counts. It works with `from`, so both can be in the repository of the models. A default file that does not exist is not an error; one written in the block is ([PS-R3](#ps-r3)).
 
@@ -210,7 +210,7 @@ The dossier takes them from the block too ([DOS-R41](dossier.md#dos-r41)).
 ## The skills
 
 <a id="ps-r17"></a>
-### PS-R17 (approved by the owner, 2027-01-01; not built). The skills take the paths from the block, and keep their format
+### PS-R17 (approved by the owner, 2027-01-01; built, not pushed). The skills take the paths from the block, and keep their format
 
 They read `iterations`, `glossary` and `adrs`. Without a key they use the defaults, which are the paths of today.
 
