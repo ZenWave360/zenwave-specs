@@ -58,6 +58,7 @@ A capability followed end to end. Breaking one of these breaks another repositor
 - [DSL parser output](flows/dsl-parser-output.md): what a consumer can rely on.
 - [KMP browser runtime](flows/kmp-browser-runtime.md): what every library owes a browser.
 - [SDK plugin catalogue](flows/sdk-plugin-catalogue.md): how the SDK describes itself to IDEs.
+- [Template sets](flows/template-sets.md): what the author of a template set can use to generate screens, and `helpers/framework.js`.
 - [Transitions without an id](flows/transitions-without-id.md): from the validator to generated code.
 - [Architecture resources](flows/architecture-resources.md): how a declared remote document opens as a read-only `zenwave:` document.
 

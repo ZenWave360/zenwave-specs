@@ -6,6 +6,8 @@ method of a `@ui` service, read by the UI template sets of `zenwave-sdk-template
 [command outcomes](../dsl-kotlin/command-outcomes.md#not-now) and relies on
 [CO-D8](../work/backlog.md#co-d8): outcomes have no `name:`, UIs navigate by result type.
 
+How a set reads it from the SDK, as data: `ui.navigation`, [TS-R11](../flows/template-sets.md#ts-r11).
+
 Status 2026-12-16: UN-R1 to UN-R5 exist in the Spring sets, UN-R6 in the Spring and Node sets, UN-R7 in the Node sets.
 Work: [backlog](../work/backlog.md#ui-navigation).
 
@@ -21,9 +23,13 @@ voidPayment(id, VoidPaymentInput) Payment | VoidFailed | PaymentNotFound
 
 A command redirects (Post/Redirect/Get) with a flash message: to the form page of the aggregate
 when it returns the aggregate, else to the list. A create is a method without id, with an input
-(the aggregate or an `input`), that returns the aggregate; the backend generates its body (`save`)
+(the aggregate or an `input`); the backend generates its body (`save`)
 only when it is named `create<Entity>`, so models keep the domain words in the input
 (`createSubscription(SubscribeInput)`).
+
+*Changed 2027-01-01, proposed until the sets are migrated:* a create that does not return the aggregate also
+has its page, and goes to the list. Until then it had to return it. Which method is what is now one table for all the
+sets, [TS-R9](../flows/template-sets.md#ts-r9).
 
 <a id="un-r2"></a>
 ### UN-R2 (exists). Pages by convention
@@ -45,7 +51,8 @@ message. *node-ssr-htmx:* every command ends in Post/Redirect/Get, so a bare pag
 Each key is an error of the method's result union ([CO-R1](../dsl-kotlin/command-outcomes.md#co-r1));
 it gets its own handler before the default one (an error flash back to the form page). An error
 the method does not declare fails the generation, and so does `<instance>Details` on a method
-without id.
+without id. On `onSuccess`, `<instance>Details` needs the id or the returned aggregate (proposed 2027-01-01: today
+it is not checked).
 
 <a id="un-r5"></a>
 ### UN-R5 (exists in the Spring sets). The route key comes from the method
@@ -62,7 +69,8 @@ not prefixed with the `@ui` base, so a command can land on another service's pag
 `{param}` is resolved at generation time from, in order:
 
 1. the key of the method (UN-R5): `{id}`, or the natural id fields;
-2. on `onSuccess` of a method that returns the aggregate, a field of the returned aggregate.
+2. a variable of the `@ui` path of the service, `@ui("/{clubSlug}/desk")`, with the value of the current request;
+3. on `onSuccess` of a method that returns the aggregate, a field of the returned aggregate.
 
 An unknown parameter fails the generation. Values are URL-encoded as path segments. A path is
 only valid with `redirect:` (no handler to forward to).

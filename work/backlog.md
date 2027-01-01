@@ -361,7 +361,7 @@ The reference is `// @ref docs/models/bookings-domain-model.zdl#rules.Booking.on
 
 - [x] **REF/1** (done 2027-01-01, local, zenwave-sdk `feature/rule-refs`) The backend generators, Java and Kotlin, write a `// TODO: rule <name>: <text>` with its `@ref` in the implementation of each command that names rules, in the service and in the aggregate.
 - [x] **REF/2** (done 2027-01-01, local, zenwave-sdd) `zenwave-implement-task`: the test of a rule has its `@ref ... [tests]`. `zenwave-review-slice`: a rule of the slice without one is to fix, and the reviewer reads whether the test proves it.
-- [ ] **REF/3** The same in the template sets of zenwave-sdk-template-examples, with a helper of the SDK for the reference.
+- [x] **REF/3** (done 2027-01-01, zenwave-sdk `develop` `81b33430`, zenwave-sdk-template-examples `main`, local) The same in the template sets of zenwave-sdk-template-examples, with a helper of the SDK for the reference.
 - [ ] **REF/4** dsl-kotlin: the line of each rule in `locations`, which has none today, so that a `@ref` can be opened from VS Code. Not a change of the language.
 - [ ] **REF/5** Idea, after seeing REF/2 in a real iteration: the lint of a project says which rules have no test and which references are broken.
 
@@ -504,6 +504,17 @@ Rules: [UI navigation](../roadmap/ui-navigation.md). UN-R1 to UN-R5 exist in `sp
 - [x] **UN/2** UN-R6 in `node-ssr-htmx` (`helpers/ui.js` `_successUrl`). **Done 2026-12-16** with UN/1 (examples `0c35b19`), test model `models/ui-redirect-paths`; Node sets also gained `Long` fields on the aggregate. Several aggregates in one app came after, in examples `c815d06`: enums in the `domain/` of the first aggregate that uses them, `events.ts` per aggregate, an event facade per service, one Kafka producer (`src/event-publisher.ts`) with each event on its `@asyncapi` topic, test model `models/multi-aggregate-enums`.
 - [x] **UN/3** UN-R7 command outcomes in `nodejs-rest-api`: error classes, `@commitOn`, REST errors as Problem Details, primitive/`Blob` returns, `{paymentId}` paths; done when `payments-command-outcomes` builds.
 - [x] **UN/4** UN-R7 `onFailure` in `node-ssr-htmx`, after UN/3; drop the generation error. **Done 2026-12-16** with UN/3 (examples `6e4a46f`, `40e00f0`): errors extend `CommandError`, not `DomainError` (owner); also BigDecimal in the Node sets, which the model needs.
+
+## Template sets with a UI, agreed 2027-01-01
+
+<a id="ui-sets"></a>
+
+Rules: [template sets](../flows/template-sets.md). Each set says in one file, `helpers/framework.js`, which screens it makes; what is common is in the SDK. The order of the owner is `.handoff/UI-SETS-PLAN.md` in the workspace.
+
+- [ ] **UIS/1** zenwave-sdk: `forEach` ([TS-R1](../flows/template-sets.md#ts-r1) to [TS-R6](../flows/template-sets.md#ts-r6)) and the functions of `zdl`, `naming` and `ui` ([TS-R7](../flows/template-sets.md#ts-r7) to [TS-R13](../flows/template-sets.md#ts-r13)).
+- [ ] **UIS/2** zenwave-sdk-template-examples: `springmvc-jte` with `framework.js` ([TS-R14](../flows/template-sets.md#ts-r14) to [TS-R16](../flows/template-sets.md#ts-r16)), on its own, and the rules for authors. Blocked by: UIS/1.
+- [ ] **UIS/3** The same in `exact-spa`, `node-ssr-htmx` with `nodejs-rest-api`, and `blood-fullstack`. Blocked by: UIS/2.
+- [ ] **UIS/4** `springmvc` (Thymeleaf) removed, showcases generated again. Blocked by: UIS/3.
 
 ## zenwave-sdk and generation
 
