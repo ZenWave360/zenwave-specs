@@ -22,7 +22,7 @@ voidPayment(id, VoidPaymentInput) Payment | VoidFailed | PaymentNotFound
 ### UN-R1 (exists). Default without the annotation
 
 A command redirects (Post/Redirect/Get) with a flash message: to the form page of the aggregate
-when it returns the aggregate, else to the list. A create is a method without id, with an input
+when it returns the aggregate, else to the list; after a delete, to the list. A create is a method without id, with an input
 (the aggregate or an `input`); the backend generates its body (`save`)
 only when it is named `create<Entity>`, so models keep the domain words in the input
 (`createSubscription(SubscribeInput)`).

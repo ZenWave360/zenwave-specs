@@ -4,7 +4,7 @@ What the author of a template set (`zenwave-templates.yml`, Handlebars templates
 zenwave-sdk to generate the screens of a service, and the convention that every set with a UI follows. Breaking it
 breaks the sets of `zenwave-sdk-template-examples` and those of other people.
 
-Status 2027-01-01: agreed, being built (backlog: [template sets with a UI](../work/backlog.md#ui-sets)). What already
+Status 2027-01-01: the SDK part, TS-R1 to TS-R13, is in zenwave-sdk `feature/ui-sets`, local; `helpers/framework.js` is being built in the sets (backlog: [template sets with a UI](../work/backlog.md#ui-sets)). What already
 exists, such as slots, `include` and the way to override a helper, is documented with the SDK, in `TEMPLATE-SETS.md` and
 `ZDL-PROJECT.md`.
 
@@ -26,7 +26,7 @@ in [UI navigation](../roadmap/ui-navigation.md); this document only says how a s
 ## forEach in the manifest
 
 <a id="ts-r1"></a>
-**TS-R1 (proposed). An entry can go over a list that a helper returns.** `forEach` is one Handlebars expression whose
+**TS-R1 (exists). An entry can go over a list that a helper returns.** `forEach` is one Handlebars expression whose
 value is the list, and `as` is the name of the element. The entry makes one file for each element.
 
 ```yaml
@@ -40,20 +40,20 @@ It is for any list, not only for screens. *Example:* `forEach: '{{zdl.allErrors 
 its values, as `{{#each}}` does: `forEach: '{{zdl.entities}}'` goes over the entities.
 
 <a id="ts-r2"></a>
-**TS-R2 (proposed). The element is in `target`, `when` and the template, by its name, beside the rest of the model.** They
+**TS-R2 (exists). The element is in `target`, `when` and the template, by its name, beside the rest of the model.** They
 see what they see today (`zdl`, `layout`, the options) and the element. `overwrite`, `format` and `raw` work as in any
 entry. `when` is asked for each element, and `forEach` is evaluated once.
 
 <a id="ts-r3"></a>
-**TS-R3 (proposed). `slot` is optional with `forEach`.** Without it the entry is evaluated once, as in `single`. With it, the
+**TS-R3 (exists). `slot` is optional with `forEach`.** Without it the entry is evaluated once, as in `single`. With it, the
 list is asked for each thing of the slot, and sees it. *Example:* `slot: service` with `forEach: '{{uiForms service zdl}}'`.
 An entry without `forEach` still needs its `slot`.
 
 <a id="ts-r4"></a>
-**TS-R4 (proposed). Nothing in the list, no files.** An empty list, `null` or no value generates nothing, without a warning.
+**TS-R4 (exists). Nothing in the list, no files.** An empty list, `null` or no value generates nothing, without a warning.
 
 <a id="ts-r5"></a>
-**TS-R5 (proposed). Errors say which entry and why.** Before generating, and in `TemplateSetCheck`:
+**TS-R5 (exists). Errors say which entry and why.** Before generating, and in `TemplateSetCheck`:
 
 - `forEach` without `as`, or `as` without `forEach`;
 - `as` that is not a name (letters, digits and `_`, not starting with a digit), or that hides `zdl`, `context`,
@@ -66,7 +66,7 @@ elements that write the same file, which today would leave only the last one.
 `TemplateSetCheck` shows the expression in the table of entries. It does not run it, except in the test cases.
 
 <a id="ts-r6"></a>
-**TS-R6 (proposed). Only in sections that read a ZDL.** In a section of the AsyncAPI generator `forEach` is a validation error.
+**TS-R6 (exists). Only in sections that read a ZDL.** In a section of the AsyncAPI generator `forEach` is a validation error.
 
 ## Helper libraries
 
@@ -78,7 +78,7 @@ parameter. They return data, never code of a language or of a framework.
 `aggregate X (Root)` it is its root entity.
 
 <a id="ts-r7"></a>
-**TS-R7 (proposed). `zdl`: what a method is.**
+**TS-R7 (exists). `zdl`: what a method is.**
 
 | Function | Returns | Fails |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ parameter. They return data, never code of a language or of a framework.
 | `operation(method, zdl)` | The operation of the OpenAPI that the model provides, `openapi(provider)`, with its `path` and `httpMethod` added; found by `operationId`, as in the OpenAPI slots. `null` when there is none | never |
 
 <a id="ts-r8"></a>
-**TS-R8 (proposed). `naming`: words.**
+**TS-R8 (exists). `naming`: words.**
 
 | Function | Returns |
 | --- | --- |
@@ -102,7 +102,7 @@ parameter. They return data, never code of a language or of a framework.
 <a id="ts-r9"></a>
 ### The role of a method
 
-**TS-R9 (proposed). The role comes from the shape of the method, and is the same in every set.** The first one that
+**TS-R9 (exists). The role comes from the shape of the method, and is the same in every set.** The first one that
 applies, in this order:
 
 | Role | When | Example |
@@ -117,6 +117,8 @@ applies, in this order:
 
 A **query** is a method with `@get`, or one without `@transition` nor another HTTP annotation that returns something and is
 named `get`, `find`, `read`, `load`, `show`, `list`, `search` or `count...`.
+
+A name is matched by its first word: `readyBooking` is not named *read*.
 
 Doubtful cases:
 
@@ -134,33 +136,33 @@ Doubtful cases:
 <a id="ts-r10"></a>
 ### The `ui` library
 
-**TS-R10 (proposed). `services(zdl)`** returns the services with `@ui`, in the order of the model. Without any, an empty list.
+**TS-R10 (exists). `services(zdl)`** returns the services with `@ui`, in the order of the model. Without any, an empty list.
 
 <a id="ts-r11"></a>
-**TS-R11 (proposed). `navigation(method, service, zdl, pages?)` reads and checks the `@ui(onSuccess, onFailure)` of a command.**
+**TS-R11 (exists). `navigation(method, service, zdl, pages?)` reads and checks the `@ui(onSuccess, onFailure)` of a command.**
 
 ```js
 { onSuccess: { page: 'details', redirect: true, written: false, parts: [] },
   onFailure: [ { error: 'VoidFailed', exceptionName: 'VoidFailedException', page: 'path', redirect: true, written: true,
-                 parts: [ { text: '/customers/' }, { param: 'customerId', from: 'result' } ] } ] }
+                 parts: [ { text: '/help/' }, { param: 'code', from: 'key' } ] } ] }
 ```
 
 - `page` is `list`, `details` or `path`; `redirect` is false for a page that is rendered in the same request
   ([UN-R3](../roadmap/ui-navigation.md#un-r3)).
 - `written` is false when the model says nothing. `onSuccess` is then the default of [UN-R1](../roadmap/ui-navigation.md#un-r1), so a
   template does not decide it: the detail of the aggregate that it returns, when there is a detail page; else the list; `page: null`
-  when the service has neither.
+  when the service has neither. After a `delete`, always the list: what it returns is no longer there.
 - `onFailure` has only the errors that are written, in their order.
 - `parts` are the pieces of a path ([UN-R6](../roadmap/ui-navigation.md#un-r6)). `from` says where the value is: `key`, the id or natural id of
-  the method; `base`, a variable of the path of `@ui` of the service; `result`, a field of the returned aggregate.
+  the method; `base`, a variable of the path of `@ui` of the service; `result`, a field of the returned aggregate, only in `onSuccess`.
 - `pages` is `{ list, details }`, which pages the service has. By default the SDK looks for a `list` without id and a `get`. A set that gives
   other roles passes its own.
 
 It fails, naming the method, for: an unknown page; a page that the service does not have; `...Details` in a command without an id to
-show; an error that the method does not declare; an unknown `{parameter}`; a path without `redirect:`.
+show; an error that the method does not declare; an `onFailure` that is not a page for each error; an unknown `{parameter}`; a path without `redirect:`.
 
 <a id="ts-r12"></a>
-**TS-R12 (proposed). `controlKind(field)`** returns the control for a field:
+**TS-R12 (exists). `controlKind(field)`** returns the control for a field:
 
 | Field | Control |
 | --- | --- |
@@ -171,13 +173,13 @@ show; an error that the method does not declare; an unknown `{parameter}`; a pat
 | `BigDecimal`, `Float`, `Double` | `decimal` |
 | `LocalDate` | `date` |
 | `LocalDateTime`, `Instant` | `datetime-local` |
-| `LocalTime` | `time` |
+| `LocalTime`, which is not a type of the ZDL today | `time` |
 | `TextBlob`, or a `String` with a `maxlength` over 255 | `textarea` |
 | `Blob`, `AnyBlob`, `ImageBlob` | `file` |
 | the rest | `text` |
 
 <a id="ts-r13"></a>
-**TS-R13 (proposed). `formModel(typeName, zdl)` is the form of an entity or an input.** `{ type, items, types }`, where each item has `kind`,
+**TS-R13 (exists). `formModel(typeName, zdl)` is the form of an entity or an input.** `{ type, items, types }`, where each item has `kind`,
 `name`, `required` and `validations`:
 
 | `kind` | What it is | It also has |
@@ -188,13 +190,13 @@ show; an error that the method does not declare; an unknown `{parameter}`; a pat
 | `object` | a nested type | `type`, `items`, `requiredNames` |
 | `rows` | an array of a nested type, or a relationship to many | `type`, `items` |
 
-- The field of the `@lifecycle` is not in the form: transitions change it.
+- The field of the `@lifecycle` is not in the form: transitions change it. Of the relationships, only those of the owner side that have a field.
 - In an optional `object` nothing is `required`, because the person can leave it empty. `requiredNames` has what has to be filled in
-  when something of it is.
-- `types` has each nested type once, `{ type, items, optional }`, for a set that writes a class for each one. `optional` only when it is so
+  when something of it is, without the `Boolean` fields: a checkbox always has a value.
+- `types` has each nested type once, `{ type, items, optional, requiredNames }`, for a set that writes a class for each one. `optional` only when it is so
   everywhere it is used.
 
-It fails for a type that is not in the model, a type that contains itself, and a collection inside a nested type.
+It fails for a type that is not in the model, a type that contains itself, and a collection of nested types inside a nested type.
 
 ## helpers/framework.js
 
