@@ -362,7 +362,7 @@ The reference is `// @ref docs/models/bookings-domain-model.zdl#rules.Booking.on
 - [x] **REF/1** (done 2027-01-01, local, zenwave-sdk `feature/rule-refs`) The backend generators, Java and Kotlin, write a `// TODO: rule <name>: <text>` with its `@ref` in the implementation of each command that names rules, in the service and in the aggregate.
 - [x] **REF/2** (done 2027-01-01, local, zenwave-sdd) `zenwave-implement-task`: the test of a rule has its `@ref ... [tests]`. `zenwave-review-slice`: a rule of the slice without one is to fix, and the reviewer reads whether the test proves it.
 - [x] **REF/3** (done 2027-01-01, zenwave-sdk `develop` `81b33430`, zenwave-sdk-template-examples `main`, local) The same in the template sets of zenwave-sdk-template-examples, with a helper of the SDK for the reference.
-- [ ] **REF/4** dsl-kotlin: the line of each rule in `locations`, which has none today, so that a `@ref` can be opened from VS Code. Not a change of the language.
+- [x] **REF/4** (done 2027-01-01, local, VS Code `feature/navigation-map`) Ctrl+click on a `@ref` opens its rule ([NAV-R23](../zenwave-lsp/navigation-spec.md#nav-r23)). Nothing in dsl-kotlin nor in the server: `zenwave/hierarchy` already says where each rule is.
 - [ ] **REF/5** Idea, after seeing REF/2 in a real iteration: the lint of a project says which rules have no test and which references are broken.
 
 - [ ] **SYS/2** ZFL: `systems` with only the names and their ZDLs. A change of the language, so nothing starts without the owner's yes. The grammar already accepts empty braces, `OrdersCheckout { }`; without them it is a small change:

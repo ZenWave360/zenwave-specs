@@ -345,6 +345,20 @@ holds for the tree.
 
 ### Done
 
+### From the code
+
+<a id="nav-r23"></a>
+### NAV-R23 (exists in VS Code, 2027-01-01, local). A `@ref` in the code opens its rule
+
+A reference from the code to a model ([its form](../work/backlog.md#rule-refs)) is a link in the editor, in a file of any
+language: `// @ref docs/models/bookings.zdl#rules.Booking.oneSlotPerBooking [tests]`. Ctrl+click opens the ZDL at the name of the
+rule. The anchor is the id that the server gives to the element, without the address of the file, so it also works for
+`entities.Order` or `services.OrderService.methods.createOrder`, and the server needs nothing new.
+
+The path is from the root of the project of that file. The editor does not know which folder that is, so it looks for the file from
+the folder of the code up to the folder of the workspace, and takes the nearest. An element that is not in the ZDL opens the file, and
+says so ([NAV-R7](#nav-r7)). A ZDL with an `https` address, or that the project takes from a jar, is not a link yet.
+
 <a id="nav-r22"></a>
 ### NAV-R22 (proposed). Navigation is done when it works through the transport and in each IDE
 
