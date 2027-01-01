@@ -182,7 +182,7 @@ It goes to the slide with which it has most in common: naming its same element c
 *Known weakness:* a doubt can be put on a slide where it is not so clear, as "after a refusal" on the confirmation.
 
 <a id="walk-r16"></a>
-### WALK-R16 (proposed). *Create Spec Tour* gives the work to the agent of the person
+### WALK-R16 (proposed, exists in VS Code). *Create Spec Tour* gives the work to the agent of the person
 
 Asked by the owner, 2027-01-01: who opens a project has to be able to make a tour without knowing the skill. ZenWave has no LLM of its own.
 
