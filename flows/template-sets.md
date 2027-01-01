@@ -138,6 +138,20 @@ Doubtful cases:
 
 **TS-R10 (exists). `services(zdl)`** returns the services with `@ui`, in the order of the model. Without any, an empty list.
 
+<a id="ts-r17"></a>
+**TS-R17 (exists). What every set asks about a service with `@ui`:**
+
+| Function | Returns |
+| --- | --- |
+| `aggregate(service, zdl)` | The entity of its pages: the first aggregate of `for (...)`, or the root of it. `null` without one |
+| `serviceName(service)` | `StaffDesk` for `StaffDeskService`: two services of one aggregate do not share their files |
+| `serviceTitle(service, zdl)` | The name of its pages: `Subscriptions`, or `Staff desk` when the service is not named after its aggregate. `OrderService for (CustomerOrder)` is `Customer orders` |
+| `aggregateLabel(service, zdl)` | The aggregate in a text, `subscription` |
+| `statusField(service, zdl)` | The name of the field of the `@lifecycle` of the aggregate, or `null` |
+| `key(method, service, zdl)` | `[{ name, type }]`: the id, with a null `type`, or the natural id fields. Empty for a method without an id |
+
+`key` fails, naming the method, for `@natural id` in an aggregate without `@naturalId` fields.
+
 <a id="ts-r11"></a>
 **TS-R11 (exists). `navigation(method, service, zdl, pages?)` reads and checks the `@ui(onSuccess, onFailure)` of a command.**
 
