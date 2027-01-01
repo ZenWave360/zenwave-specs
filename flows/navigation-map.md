@@ -107,7 +107,7 @@ From [EM-R21](event-modeling.md#em-r21) (owner, 2026-12-27).
 - Each result with a view after it says its `arrival`: `response` when the view is a type that the command returns, `redirect` when it is a query. The button says it: *shows the answer* or *loads its data*. Without a ZDL it is known only for a view right after its command, by its name, and otherwise it is null. A generator can tell "stay and show the answer" from "go to a page that loads".
 - A response without a screen after it stays on the screen of the command. It is no `nav.view-without-screen`.
 - A response is a view of its screen, with the fields of its type, and a list when the command returns an array. When the screen has a query that returns the same type, that one already draws it, and the response is not drawn twice.
-- **The states in which a command can be used are not part of its name** (owner, 2027-01-01; not built, [NAV/27](../work/backlog.md#trial-35)): today the button says *Booking.modifyBooking if CONFIRMED*, all alike.
+- **The states in which a command can be used are not part of its name** (owner, 2027-01-01; [NAV/27](../work/backlog.md#trial-35)). The form says them, *Only if CONFIRMED*, and the button of the screen only in its tooltip.
 - Each action says its `aggregate`, the one that its command changes, from the ZDL. The card shows it whatever the lane is, module or aggregate. It is null without a ZDL, and when the service has several and the ZDL does not say which.
 
 <a id="nav-r9"></a>
@@ -266,10 +266,10 @@ Two read models that go to the same `ui` are one screen with two views, such as 
 
 Owner, 2026-12-30, so that the map of a whole project does not have every lane at once.
 
-- Each actor is a small figure with its name below and how many sequences it has. A click opens its lane below, or closes it.
-- Several may be open at once, in the order of the row, and at the start only the first one is (*agent's detail*; the owner left the choice open). **Changes (owner, 2027-01-01; not built, [NAV/26](../work/backlog.md#trial-35)):** one actor or all of them. With several, the map goes to the last one and nothing says that there are others above.
-- What is in no journey and what is *By itself* ([NAV-R20](#nav-r20)) are in the row too, closed at the start.
-- Going to a card of a closed lane opens that lane.
+- Each actor is a small figure with its name below and how many sequences it has. A click shows its lane below, and the map goes to it.
+- One actor is shown, or all of them with *All* (owner, 2027-01-01, [NAV/26](../work/backlog.md#trial-35)). With several chosen one by one, the map went to the last one and nothing said that there were others above. At the start it is the first one.
+- What is in no journey and what is *By itself* ([NAV-R20](#nav-r20)) are in the row too, each one alone: *All* is of the actors.
+- Going to a card of a lane that is not shown changes to that lane.
 - With only one lane there is no row.
 
 <a id="nav-r25"></a>

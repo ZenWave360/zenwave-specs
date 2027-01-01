@@ -147,12 +147,12 @@ A use case that the iteration takes only in part says which outcomes. *Example:*
 **DOS-R32 (exists). A source is named by its whole path from the root of its repository** (owner, 2026-12-30). *Example:* `Source: docs/usecases/04-offer-a-facility.md`, and not `04-offer-a-facility.md`. The root is the nearest folder with `.git`; without one, the repository of `project.md` or the folder of the workspace. A file of another repository is named from there too: `../arcadia-editions-modulith-api/orders.zdl` (*agent's detail*). The link stays relative to the document.
 
 <a id="dos-r33"></a>
-**DOS-R33 (decided by the owner, 2027-01-01, after trying it; not built). What changes in the dossier.** Work: [DOSSIER/22 to DOSSIER/25](../work/backlog.md#trial-35).
+**DOS-R33 (decided by the owner, 2027-01-01, after trying it; exists, in VS Code local). What changes in the dossier.** Work: [DOSSIER/22 to DOSSIER/25](../work/backlog.md#trial-35).
 
 - The dossier of a project starts with everything checked, because it is the whole spec. The one of an iteration, only with what belongs to its context, as [DOS-R7](#dos-r7) says. It changes [DOS-R30](#dos-r30).
 - The section of lifecycles is only for stakeholders. For architects they are with their aggregate. It changes [DOS-R8](#dos-r8).
-- Exporting does not ask with the native list of the editor. *Export* is a menu of the page itself, where one chooses the format and where the links go; then only the dialog to save opens. It changes [DOS-R28](#dos-r28).
-- The suggested name says whose it is: `01-first-version-dossier-stakeholders.md` for an iteration, `dossier-stakeholders.md` for a project.
+- Exporting does not ask with the native list of the editor. *Export* is a menu of the page itself, where one chooses the format and where the links go; then only the dialog to save opens. GitHub is offered when a repository of the dossier is there, with the branch that is open and the tags, or another name that one types. It changes [DOS-R28](#dos-r28).
+- The suggested name says whose it is: `01-first-version-dossier-stakeholders.md` for an iteration, `dossier-stakeholders.md` for a project, and the name of the dossier file before it for any other.
 - There is no dossier of one use case ([DOS-R30](#dos-r30)).
 
 *Still open:* whether architects have a live preview at all. The owner sees the sense of exporting theirs, to take it offline, and not of reading it live while it can be navigated.

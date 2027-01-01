@@ -350,14 +350,14 @@ Agreed with the owner. Local until they say so. First the Spec Tour. Three subje
 
 - [x] **WALK/11** (done 2027-01-01, local, in VSIX 36) VS Code: *Create Spec Tour*, and *Open Spec Tour* from a project and an iteration ([WALK-R16](../flows/spec-walkthrough.md#walk-r16)). Packaged smokes: 155 on the desktop and 128 in the browser. *Tried* in a copy of Pista Aberta, without the skill: from the request that the button writes, Claude Code without a person made the tour of *Cancel a booking* in 2 min 7 s, with 11 and 12 slides and 6 doubts, and the server reads it with no problem. Not tried: the same with a click in VS Code and with Codex.
 - [x] **SYS/1.12** (done 2027-01-01, local, in VSIX 36) VS Code, the welcome page: everything opens to the right, no dossier in a use case, the state graph in the flows, and one button in `project.md` ([PS-R9](../flows/project-spec.md#ps-r9)). With WALK/11.
-- [ ] **SYS/1.10** dsl-kotlin, zenwave-lsp, VS Code on the web and the linter of zenwave-sdk: `**` in a path of the block ([PS-R2](../flows/project-spec.md#ps-r2)). Nested use cases have the same buttons as the others.
-- [ ] **SYS/1.11** zenwave-lsp, VS Code and zenwave-sdd: the name of `project.md` is a setting ([PS-R11](../flows/project-spec.md#ps-r11)). Today four places of the server, the `when` clauses and the activation of the extension have it fixed.
-- [ ] **DOSSIER/22** dsl-kotlin: everything checked in the dossier of a project, and no section of lifecycles for architects ([DOS-R33](../flows/dossier.md#dos-r33)).
-- [ ] **DOSSIER/23** vistas and VS Code: *Export* as a menu of the page ([DOS-R33](../flows/dossier.md#dos-r33)).
-- [ ] **DOSSIER/24** VS Code: the suggested names of the exports ([DOS-R33](../flows/dossier.md#dos-r33)). With DOSSIER/23.
+- [ ] **SYS/1.10** (done 2027-01-01, local, except the linter, which needs the next version of dsl-kotlin: `ProjectSource.paths` has to go through the folders of a `**`) dsl-kotlin, zenwave-lsp, VS Code on the web and the linter of zenwave-sdk: `**` in a path of the block ([PS-R2](../flows/project-spec.md#ps-r2)). Nested use cases have the same buttons as the others.
+- [ ] **SYS/1.11** (after the session on how a project describes its iterations, which decides what `project.md` is) zenwave-lsp, VS Code and zenwave-sdd: the name of `project.md` is a setting ([PS-R11](../flows/project-spec.md#ps-r11)). Today four places of the server, the `when` clauses and the activation of the extension have it fixed.
+- [x] **DOSSIER/22** (done 2027-01-01, local) dsl-kotlin: everything checked in the dossier of a project, and no section of lifecycles for architects ([DOS-R33](../flows/dossier.md#dos-r33)).
+- [x] **DOSSIER/23** (done 2027-01-01, local) vistas and VS Code: *Export* as a menu of the page ([DOS-R33](../flows/dossier.md#dos-r33)).
+- [x] **DOSSIER/24** (done 2027-01-01, local) VS Code: the suggested names of the exports ([DOS-R33](../flows/dossier.md#dos-r33)). With DOSSIER/23.
 - [ ] **DOSSIER/25** The speed of the dossier of an architect. Waits for the session about it. *Measured on 2027-01-01 with Pista Aberta whole:* 7,928 lines and 107 diagrams, which Mermaid draws in 31 s one after another; the 82 class diagrams take 29 s. The dossier of its iteration for stakeholders has 24 diagrams. Not measured: what the server takes at each check.
-- [ ] **NAV/26** vistas: on the map, one actor or all ([NAV-R24](../flows/navigation-map.md#nav-r24)).
-- [ ] **NAV/27** vistas: the state of a command out of the text of its button ([NAV-R18](../flows/navigation-map.md#nav-r18)). The final design comes from the session about the screen.
+- [x] **NAV/26** (done 2027-01-01, local) vistas: on the map, one actor or all ([NAV-R24](../flows/navigation-map.md#nav-r24)).
+- [x] **NAV/27** (done 2027-01-01, local) vistas: the state of a command out of the text of its button ([NAV-R18](../flows/navigation-map.md#nav-r18)). The final design comes from the session about the screen.
 
 <a id="unenforced-rules"></a>
 Rules that are not enforced yet, on the screen. Asked for by the owner on 2026-12-31: full-stack applications made very fast to throw away, so that product can validate them. A rule can only be programmed by an agent, so whoever validates has to see which ones there are and that they do not hold yet.

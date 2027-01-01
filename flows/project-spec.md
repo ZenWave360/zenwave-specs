@@ -55,7 +55,7 @@ A path stays inside its place, with no `..`, and a `*` is any text of one name: 
 
 The table of `project.md` keeps what is not a file of the spec, such as the board and the test data. The rows that say the same as the block are removed.
 
-*Decided by the owner on 2027-01-01, not built ([SYS/1.10](../work/backlog.md#trial-35)):* `**` is any number of folders, none included, so that use cases can be nested: `docs/use-cases/**/*-*.md`. A `*` can already be the name of a folder: `docs/use-cases/*/*-*.md`.
+*Decided by the owner on 2027-01-01 ([SYS/1.10](../work/backlog.md#trial-35)); the linter of zenwave-sdk does not know it yet:* `**` is any number of folders, none included, so that use cases can be nested: `docs/use-cases/**/*-*.md`. A `*` can already be the name of a folder: `docs/use-cases/*/*-*.md`. `**` is a whole name of the path, and does not go into hidden folders nor into `node_modules`, `target`, `build` or `dist` (*agent's detail*).
 
 <a id="ps-r11"></a>
 ### PS-R11 (approved by the owner, 2027-01-01; not built). The name of the file is a setting
