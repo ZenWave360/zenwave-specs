@@ -346,8 +346,8 @@ Spec Tour, before *spec walkthrough*. Rules: [WALK-R1 to WALK-R18](../flows/spec
 What a tour tells and how it sounds, decided with the owner on 2027-01-02. In this order, local.
 
 - [ ] **WALK/12** zenwave-sdd and its copy in VS Code: the instructions of the story and the doubts, with the narration, the opening and the implications ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R17](../flows/spec-walkthrough.md#walk-r17), [WALK-R18](../flows/spec-walkthrough.md#walk-r18)). Done when an agent with a clean context writes both stories with no supposed sentence.
-- [ ] **WALK/13** dsl-kotlin: no doubt on the opening ([WALK-R15](../flows/spec-walkthrough.md#walk-r15)).
-- [ ] **WALK/14** vistas: the stops of the tour on the map, the silent start, speed, choice of voice, *Read*, and the titles read aloud ([WALK-R7](../flows/spec-walkthrough.md#walk-r7), [WALK-R15](../flows/spec-walkthrough.md#walk-r15), [WALK-R17](../flows/spec-walkthrough.md#walk-r17)). After WALK/12.
+- [x] **WALK/13** (done 2027-01-02, local) dsl-kotlin: no doubt on the opening ([WALK-R15](../flows/spec-walkthrough.md#walk-r15)).
+- [x] **WALK/14** (done 2027-01-02, local; the page alone, not yet in VS Code) vistas: the stops of the tour on the map, the silent start, speed, choice of voice, *Read*, and the titles read aloud ([WALK-R7](../flows/spec-walkthrough.md#walk-r7), [WALK-R15](../flows/spec-walkthrough.md#walk-r15), [WALK-R17](../flows/spec-walkthrough.md#walk-r17)). After WALK/12.
 - [ ] **WALK/15** VS Code: what the new page needs, with packaged smokes, and what voices its webview offers ([WALK-Q1](../flows/spec-walkthrough.md#walk-q1)). After WALK/14. Waits for the owner to hear two stories whole.
 
 <a id="trial-35"></a>
@@ -380,7 +380,7 @@ The open questions of a project. Rules approved by the owner on 2027-01-02 ([PS-
 
 - [x] **SYS/1.18** (done 2027-01-02, local) zenwave-sdd: `blocks:` in the format of a question, without `iteration:`; the gate, the skills and the orchestrator agree with [PS-R18](../flows/project-spec.md#ps-r18) and [PS-R19](../flows/project-spec.md#ps-r19).
 - [x] **SYS/1.19** (done 2027-01-02, local) dsl-kotlin and zenwave-lsp: read the questions, and say what each one blocks and which iterations it stops, in the request of the welcome page.
-- [ ] **SYS/1.20** VS Code, the welcome page: the section at the top, the marks, the folded section, *Open* and *Copy prompt* ([PS-R9](../flows/project-spec.md#ps-r9)). After SYS/1.19. With packaged smokes, desktop and web.
+- [x] **SYS/1.20** (done 2027-01-02, local, in VSIX 45; waits for the owner to see it with real questions) VS Code, the welcome page: the section at the top, the marks, the folded section, *Open* and *Copy prompt* ([PS-R9](../flows/project-spec.md#ps-r9)). After SYS/1.19. With packaged smokes, desktop and web.
 
 <a id="dossier-one-document"></a>
 ## One dossier for everybody, decided 2027-01-01
