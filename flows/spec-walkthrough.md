@@ -2,7 +2,7 @@
 
 <a id="spec-walkthrough"></a>
 
-**Status:** proposed; being built, local only. The rules come from the owner's answers of 2026-12-30 to the [brief](../work/spec-walkthrough-brief.md) and from the [trial](#walk-trial) of *Book a slot* of 2026-12-31; what an agent added says *agent's detail*. Work: [WALK](../work/backlog.md#walk-tasks). It was called *spec walkthrough* before, and the ids keep it.
+**Status:** proposed; being built, local only. The rules come from the owner's answers of 2026-12-30 to the [brief](../work/spec-walkthrough-brief.md) and from the [trial](#walk-trial) of *Book a slot* of 2026-12-31; what an agent added says *agent's detail*. What a tour tells and how it sounds was decided with the owner on 2027-01-02. Work: [WALK](../work/backlog.md#walk-tasks). It was called *spec walkthrough* before, and the ids keep it.
 
 ## What it is
 
@@ -52,9 +52,17 @@ The cover tells in a few slides what the system is for, who uses it and the prop
 <a id="walk-r5"></a>
 ### WALK-R5 (proposed). The agent writes a script, and our player draws it
 
-A slide is a step of the script: the view, the element to go to, what to highlight, the text, the note for the voice and the signals of [WALK-R6](#walk-r6). The agent does not draw. So what is seen always comes from the models, and a mistake of the agent can only be in what it says or chooses. Paused, the map is the one of always, with its links to the sources.
+A slide is a step of the script: the view, the element to go to, what to highlight, the narration, its summary and the signals of [WALK-R6](#walk-r6). The agent does not draw. So what is seen always comes from the models, and a mistake of the agent can only be in what it says or chooses. Paused, the map is the one of always, with its links to the sources.
 
 The player is a mode of the page of the map: the slides are in the place of the details, and whoever touches the map pauses the tour (*agent's detail*). The views are the navigation map with its wireframes, the text of the use case, the lines of a source and the class diagram of a command. The states of an aggregate and the flow of the system come later, without changing the form of the script.
+
+**The narration is the main text** (approved by the owner, 2027-01-02). It is complete by itself: who only listens misses nothing. The screen has its summary, one sentence and a few bullets, and says nothing that the narration does not.
+
+- A step tells what happens, how it works and, when there is one, what it implies ([WALK-R18](#walk-r18)), as connected prose. It starts from where the last one ended. Accepted cost: a slide opened on its own may begin as a continuation.
+- A step has one place on the map. If it needs another, it is two steps.
+- The names of the model are seen and not heard: "the occupancy of the slot" in the narration, `SlotOccupancy` on the screen.
+- Each mode has its own story, with its own steps and order: the path of the person, or the path of the request. Changing the mode goes to the beginning.
+- A story is an opening ([WALK-R17](#walk-r17)) and 7 to 10 steps, 750 words at most, about five minutes. A step has 40 to 100 words, and one that only places a screen can have about 25. The minimum obliges nobody to fill in.
 
 <a id="walk-r6"></a>
 ### WALK-R6 (proposed). A discreet signal says what has no support
@@ -68,9 +76,16 @@ The script is written by an agent that did not write the spec, with a clean cont
 <a id="walk-r7"></a>
 ### WALK-R7 (proposed). The voice is the one of the browser, and is off by default
 
-- The notes can always be read on the screen, so nothing is lost without the voice. They are short, and in the language of the spec.
-- With the voice, a slide goes on when its note ends. Without it, the person goes on.
-- A pause stops the voice and leaves the map free. Going on returns to the slide and reads its note from the beginning.
+- The narration can always be read on the screen, so nothing is lost without the voice. It is in the language of the spec.
+- With the voice, a slide goes on when its narration ends. Without it, the person goes on.
+- A pause stops the voice and leaves the map free. Going on returns to the slide and reads its narration from the beginning.
+
+Approved by the owner, 2027-01-02:
+
+- **The tour opens silent and paused,** at its first slide. Turning the voice on starts the narration from its first word.
+- **Only local voices,** those that the browser marks as such, so nothing of a spec leaves the machine. Without one for the language, the tour is read.
+- **The person chooses the speed and the voice,** among the local ones of the language. Both are remembered. A new speed or voice is heard from the sentence that was being read (*agent's detail:* the browser only takes it with a new speech, so each sentence is one).
+- ***Read*,** beside *Voice* and always in the same place, unfolds and folds the narration. The choice stays from slide to slide, and is remembered. At first it is unfolded with the voice off and folded with the voice on.
 
 If it does not work inside VS Code ([WALK-Q1](#walk-q1)), the walkthrough starts without a voice.
 
@@ -147,7 +162,8 @@ context: 3f9a0c21b7de
 
 Una persona quiere jugar y busca una hora libre.
 
-> Lo que se lee en voz alta, en una línea.
+> Lo que se cuenta, completo por sí mismo y en las líneas
+> que haga falta. Es lo que se lee en voz alta.
 ```
 
 The three keys above are optional. `context` is the version of the context that the author was given, which code writes; another one now means that the spec changed since, and the player says so. The use case is the one of the name of the file.
@@ -160,7 +176,7 @@ The three keys above are optional. `context` is the version of the context that 
 | `diagram: yes` | the class diagram of the command, view or event of `at` |
 | `source` | what supports the slide, `file#from-to` or `file`, separated by commas. The paths are from the folder of `project.md` |
 
-A line with `! ` is a signal of [WALK-R6](#walk-r6) that the author of the story writes, and one with `> ` is the note.
+A line with `! ` is a signal of [WALK-R6](#walk-r6) that the author of the story writes, and the ones with `> ` are its narration. The rest of the text is the summary that is seen ([WALK-R5](#walk-r5)). A slide without a narration reads its text aloud, so a tour of before still opens and works; its first slide is then one like the others.
 
 A doubt has its title, its text and these keys:
 
@@ -179,6 +195,10 @@ What is wrong is a problem with its file and its line, and the rest of the tour 
 
 It goes to the slide with which it has most in common: naming its same element counts most, then being on the same screen, and citing its same lines adds to both. A slide has two at most. The one that no slide has is only in the last slide, *What is left to decide*, which code adds with all of them and a way to go to each slide.
 
+No doubt goes to the opening ([WALK-R17](#walk-r17)): it goes to the next slide with which it has something in common, or only to the last one.
+
+**Their titles are read aloud** (approved by the owner, 2027-01-02), after the narration of their slide and a short pause, with an entry that code adds: "A doubt here: …". A signal ([WALK-R6](#walk-r6)) has no title, so its text is read: "No support found: …". The tour does not stop, but waits a little longer before going on. The last slide says how many doubts are left and reads all the titles. So a title has no names of the model either.
+
 *Known weakness:* a doubt can be put on a slide where it is not so clear, as "after a refusal" on the confirmation.
 
 <a id="walk-r16"></a>
@@ -191,6 +211,29 @@ Asked by the owner, 2027-01-01: who opens a project has to be able to make a tou
 - **The agents** are in the setting `zenwave.specTour.agents`, a name and a command for each, Claude Code and Codex by default. Only the user can change it, never a repository, because it runs a command. *Copy the prompt* serves any other agent.
 - The files of the tour go where [WALK-R10](#walk-r10) says; from an iteration, to its own folder. When they are there, the editor says so and offers to open it.
 - Only on the desktop ([WALK-R12](#walk-r12)): on the web there is no agent to give it to. A tour that exists opens there all the same.
+
+<a id="walk-r17"></a>
+### WALK-R17 (approved by the owner, 2027-01-02). The first slide is the opening: it says what will be told
+
+In 80 to 120 words and in this order: what the use case is for and for whom; the central idea, the decision that the rest hangs from, which is one of design for the architect; the path, in blocks and not slide by slide; what is left out, in one sentence.
+
+- On the screen it has the central idea in one sentence, and the blocks as bullets.
+- On the map it has no place of its own: all of it is shown, with the stops of the tour marked. Code takes them from the `at` of the other slides.
+- It does not mention the doubts, because the author of the story does not know them ([WALK-R13](#walk-r13)).
+- The cover of the project ([WALK-R4](#walk-r4)) is another thing: it says what the system is and the order of its use cases. The opening is understood without it.
+
+<a id="walk-r18"></a>
+### WALK-R18 (approved by the owner, 2027-01-02). What a step implies is told only when the lines it cites support it
+
+| Kind | Example | |
+| --- | --- | --- |
+| Written | "The same email can arrive twice, and that is accepted", in an ADR | told |
+| Deduced | every booking of a slot changes the same record, so two can collide even with seats left | told, with its cause first |
+| Supposed | "With many users this will be slow" | never |
+
+- A deduction follows from the cited lines and adds no fact, such as a number, a volume or an intention. `source` has the lines that it comes from.
+- If the lines give none, none is written. It is optional because an agent that has to write one makes it up. If the consequence is a gap of the spec, it is a doubt.
+- **What the product is for, and why something matters to it, comes from the brief, the use case, the scope or an ADR, and never from the verification contract.** An agent wrote that one, and a sentence can be faithful to its source and still be invented: it happened in the trial by hand. If two sources differ, the story follows the brief, and the difference is a doubt.
 
 <a id="walk-trial"></a>
 ## The trial, 2026-12-31

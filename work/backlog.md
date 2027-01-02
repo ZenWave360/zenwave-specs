@@ -324,7 +324,7 @@ Agreed 2026-12-26 (owner): NAV/8 to NAV/11, then the owner tries them on Pista A
   - **Decided by the owner, 2026-12-31: Kotlin adopts the experimental flow,** with the ZDLs of `feature/command-outcomes`. The use cases and event models are taken as good for now; the owner reviews them later. EventCatalog waits. Before: the flow of the modulith is the stable one, and the ZDLs of `feature/command-outcomes` follow the experimental one. With the ZDLs of `main` the linter gives the flow no errors and 43 warnings, some of them `stuck`; with those of the branch, 6 (2026-12-27).
 
 <a id="walk-tasks"></a>
-Spec Tour, before *spec walkthrough*. Rules: [WALK-R1 to WALK-R15](../flows/spec-walkthrough.md#walk-r1). In this order. **2026-12-31:** the owner asked for the real implementation; all local.
+Spec Tour, before *spec walkthrough*. Rules: [WALK-R1 to WALK-R18](../flows/spec-walkthrough.md#walk-r1). In this order. **2026-12-31:** the owner asked for the real implementation; all local.
 
 - [x] <a id="walk-1"></a>**WALK/1** Design conversation with the owner, from the [brief](spec-walkthrough-brief.md): slides that walk a person through a spec, use case by use case, over the navigation map. **Done 2026-12-30:** the rules are proposed. The trial by hand, which was part of this task, is WALK/2.
 - [x] **WALK/2** (done 2026-12-31, with five sets of authors: [the trial](../flows/spec-walkthrough.md#walk-trial)) Pista Aberta: the script of *Book a slot* written by hand in Markdown, in both modes, of 8 to 12 slides each, with the element, the text, the note and the signals ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R6](../flows/spec-walkthrough.md#walk-r6)). In a new session, by an agent with a clean context. It stays in Pista Aberta. The owner reads it with the map open beside it and asks their agent. Done when the owner has judged it with these criteria, and the result is written here:
@@ -342,6 +342,13 @@ Spec Tour, before *spec walkthrough*. Rules: [WALK-R1 to WALK-R15](../flows/spec
 - [ ] **WALK/8** zenwave-sdd: the skill that writes the script (`zenwave-spec-tour`, done 2026-12-31, local), and the one that answers the reviewer, writes the review file and makes the zip ([WALK-R3](../flows/spec-walkthrough.md#walk-r3), [WALK-R6](../flows/spec-walkthrough.md#walk-r6), [WALK-R9](../flows/spec-walkthrough.md#walk-r9)). Blocked by: WALK/4.
 - [ ] **WALK/10** The cover, with the order of the use cases of each mode ([WALK-R4](../flows/spec-walkthrough.md#walk-r4)). First [WALK-Q6](../flows/spec-walkthrough.md#walk-q6), which is of the owner.
 - [ ] **WALK/9** Only what changes since a version ([WALK-R8](../flows/spec-walkthrough.md#walk-r8)). Blocked by: WALK/7, DOSSIER/29 (the comparison of [DOS-R40](../flows/dossier.md#dos-r40)).
+
+What a tour tells and how it sounds, decided with the owner on 2027-01-02. In this order, local.
+
+- [ ] **WALK/12** zenwave-sdd and its copy in VS Code: the instructions of the story and the doubts, with the narration, the opening and the implications ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R17](../flows/spec-walkthrough.md#walk-r17), [WALK-R18](../flows/spec-walkthrough.md#walk-r18)). Done when an agent with a clean context writes both stories with no supposed sentence.
+- [ ] **WALK/13** dsl-kotlin: no doubt on the opening ([WALK-R15](../flows/spec-walkthrough.md#walk-r15)).
+- [ ] **WALK/14** vistas: the stops of the tour on the map, the silent start, speed, choice of voice, *Read*, and the titles read aloud ([WALK-R7](../flows/spec-walkthrough.md#walk-r7), [WALK-R15](../flows/spec-walkthrough.md#walk-r15), [WALK-R17](../flows/spec-walkthrough.md#walk-r17)). After WALK/12.
+- [ ] **WALK/15** VS Code: what the new page needs, with packaged smokes, and what voices its webview offers ([WALK-Q1](../flows/spec-walkthrough.md#walk-q1)). After WALK/14. Waits for the owner to hear two stories whole.
 
 <a id="trial-35"></a>
 ## From the trial of VSIX 35 on Pista Aberta, 2027-01-01
@@ -371,8 +378,8 @@ How a project describes its iterations, its glossary and its ADRs. Rules approve
 <a id="project-questions"></a>
 The open questions of a project. Rules approved by the owner on 2027-01-02 ([PS-R18](../flows/project-spec.md#ps-r18), [PS-R19](../flows/project-spec.md#ps-r19), and the last part of [PS-R9](../flows/project-spec.md#ps-r9)). In this order, local.
 
-- [ ] **SYS/1.18** zenwave-sdd: `blocks:` in the format of a question, without `iteration:`; the gate, the skills and the orchestrator agree with [PS-R18](../flows/project-spec.md#ps-r18) and [PS-R19](../flows/project-spec.md#ps-r19).
-- [ ] **SYS/1.19** dsl-kotlin and zenwave-lsp: read the questions, and say what each one blocks and which iterations it stops, in the request of the welcome page.
+- [x] **SYS/1.18** (done 2027-01-02, local) zenwave-sdd: `blocks:` in the format of a question, without `iteration:`; the gate, the skills and the orchestrator agree with [PS-R18](../flows/project-spec.md#ps-r18) and [PS-R19](../flows/project-spec.md#ps-r19).
+- [x] **SYS/1.19** (done 2027-01-02, local) dsl-kotlin and zenwave-lsp: read the questions, and say what each one blocks and which iterations it stops, in the request of the welcome page.
 - [ ] **SYS/1.20** VS Code, the welcome page: the section at the top, the marks, the folded section, *Open* and *Copy prompt* ([PS-R9](../flows/project-spec.md#ps-r9)). After SYS/1.19. With packaged smokes, desktop and web.
 
 <a id="dossier-one-document"></a>
