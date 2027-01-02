@@ -368,6 +368,13 @@ How a project describes its iterations, its glossary and its ADRs. Rules approve
 - [x] **SYS/1.16** (done 2027-01-01, local, in VSIX 38) VS Code, the welcome page: the folders and the filter of the use cases, the section of iterations with its board, and the glossary and the ADRs ([PS-R9](../flows/project-spec.md#ps-r9)). The buttons of an iteration appear in the files of the key, not only in those called `iteration.md`; the one of the dossier is DOSSIER/29. After SYS/1.14. Done when the packaged smokes cover it and Pista Aberta shows its iterations.
 - [x] **SYS/1.17** (done 2027-01-01, local; the template says that the new keys need zenwave-sdk 2.14.0) zenwave-sdd: the template of `project.md`, the skills, the agents (`implementer.md`, `orchestrator.md`) and `bin/check-board.sh` take the paths from the block ([PS-R17](../flows/project-spec.md#ps-r17)). The documentation says that `board` is a path from the root and the other two are not, and has the example of OpenSpec ([PS-R12](../flows/project-spec.md#ps-r12)). It can go later, and its template after SYS/1.15 is released.
 
+<a id="project-questions"></a>
+The open questions of a project. Rules approved by the owner on 2027-01-02 ([PS-R18](../flows/project-spec.md#ps-r18), [PS-R19](../flows/project-spec.md#ps-r19), and the last part of [PS-R9](../flows/project-spec.md#ps-r9)). In this order, local.
+
+- [ ] **SYS/1.18** zenwave-sdd: `blocks:` in the format of a question, without `iteration:`; the gate, the skills and the orchestrator agree with [PS-R18](../flows/project-spec.md#ps-r18) and [PS-R19](../flows/project-spec.md#ps-r19).
+- [ ] **SYS/1.19** dsl-kotlin and zenwave-lsp: read the questions, and say what each one blocks and which iterations it stops, in the request of the welcome page.
+- [ ] **SYS/1.20** VS Code, the welcome page: the section at the top, the marks, the folded section, *Open* and *Copy prompt* ([PS-R9](../flows/project-spec.md#ps-r9)). After SYS/1.19. With packaged smokes, desktop and web.
+
 <a id="dossier-one-document"></a>
 ## One dossier for everybody, decided 2027-01-01
 

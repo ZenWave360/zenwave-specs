@@ -198,6 +198,42 @@ No phase is computed, and there is no `status:` written by hand.
 
 *Example:* Approved 2026-03-10 · 1 of 2 guarantees demonstrated, not decided.
 
+The number of open questions that stop it is one more fact ([PS-R18](#ps-r18)), and is shown while the iteration is not released: *Not approved · 1 open question*.
+
+## The open questions
+
+<a id="ps-r18"></a>
+### PS-R18 (approved by the owner, 2027-01-02). A question says in `blocks:` what it stops, and which iterations that is gets computed
+
+The open questions are in one folder, `docs/questions/Q-<nn>*.md`, none inside an iteration, and it is no key of the block ([PS-R2](#ps-r2)). A question has no iteration of its own: an iteration is a list of use cases ([PS-R13](#ps-r13)), so what a question stops follows from it.
+
+| `blocks:` | What it stops |
+| --- | --- |
+| links to use cases | the approval of every iteration that has one of them |
+| `T-08, T-09` | only those tasks and the ones that depend on them; the rest of the iteration goes on |
+| `all` | the approval of any iteration |
+| `nothing` | nobody: it is open in the project |
+
+- It is required. Without it, or with a value that cannot be read, the gate fails and the page shows the question at the top, so what was forgotten never passes in silence. It is not an error of the page.
+- Use cases and tasks can go together, and each one stops its own. `all` and `nothing` go alone.
+- A use case of another repository is linked by its path in the working copy, as the models are.
+- An agent that does not know which use cases are affected writes `all`.
+- **An agent can widen `blocks:`, and only a person narrows it.** That is how an iteration is approved with a question open on purpose: the person changes it to a task or to `nothing`, and the commit says who and when. There is no mark of exception. The gate lists the questions that do not stop the iteration, for the person to see what they leave open.
+- In a model, a `TODO(question)` without `Q-<nn>` stops the gate of an iteration that has that model; with it, the `blocks:` of the question rules. The page does not show them.
+
+*Example:* Q-09 blocks *Book a slot*. An iteration created tomorrow with that use case is stopped by it, and nobody has to edit the question.
+
+*Agent's details:* `blocks:` is a line of the text before the first section, not front matter. A link that leads to no use case of the project makes the value wrong. The old line `iteration:` is ignored.
+
+<a id="ps-r19"></a>
+### PS-R19 (approved by the owner, 2027-01-02). When an iteration ends, a question about it is decided or its `blocks:` changes
+
+1. What counts are the questions that block a task of its board or one of its use cases, or `all`. Those of `nothing` do not.
+2. To end without deciding one, the person changes `blocks:` from the task to the use case, or to `nothing`. It then stops the next iteration with that use case.
+3. A board is not archived while a question names one of its tasks: the id would point to nothing, and the next board can have the same one. The orchestrator says so and proposes the change.
+
+A question of `nothing` still has to be decided. "Not for now" is already a decision, and goes to `docs/scope.md`; work that no model asks for goes to `docs/backlog.md`. They are looked at again when `zenwave-grill-models` starts on an iteration and at the gate, with no dates.
+
 ## The glossary and the ADRs
 
 <a id="ps-r16"></a>
@@ -238,7 +274,27 @@ Idea of the owner. The first thing someone sees is where everything is, without 
 - **Iterations,** a section of their own, the first one (*agent's detail: its place was not discussed*). Each row has its state ([PS-R15](#ps-r15)) and, in a fixed and prominent place, its contract and its report, which open in the Markdown preview. Its Spec Tour and its dossier open from there too ([DOS-R39](dossier.md#dos-r39)). The other Markdown files of its folder, such as `evc.md`, are listed below by title, without repeating the ones that belong to a key of the block.
 - **Order of the iterations:** by name, the last one first, with numbers compared as numbers. Folders group them as the use cases. Those with a date in `released:` go to a folded group at the end; `released: no`, or no report, stays above. No file is moved.
 - **Board:** one button in the header of the iterations. A file opens in the Markdown preview, an address in the browser. With two entries that name different boards, one button for each (*agent's detail*).
-- **Glossary and ADRs** are the last sections.
+- **Glossary and ADRs** are the last sections, before the folded questions.
+
+**Open questions** ([PS-R18](#ps-r18)), approved by the owner, 2027-01-02:
+
+```
+ ⚠ 2 questions stop something
+   Q-09 Usage rules nobody sees        Book a slot → 02-book-and-cancel
+   Q-12 Who pays the refund fee        T-08
+
+ Iterations
+   02-book-and-cancel    Not approved · 1 open question     [contract]
+ Use cases
+   Book a slot           Actor: citizen · 1 open question
+ ▸ Other open questions (5)
+```
+
+- **At the top, what stops something:** those of `all`, of a task, or of a use case in an iteration that is not released, and those whose `blocks:` is missing or wrong. With none, there is no section.
+- **A mark with their number** on the iteration and on the use case leads to their questions. A released iteration has none.
+- **Folded, at the end, the others:** those of `nothing`, and those of a use case that is in no iteration, or only in released ones.
+- **Two actions, and no more.** A click on the title opens it in the Markdown preview. *Copy prompt* copies `/zenwave-grill-models resolve docs/questions/Q-09-usage-rules-nobody-sees.md`, because to decide needs an agent that takes the answer to the spec. There is no button to choose an option: it would look decided without a change in the spec.
+- A question of a task does not mark its iteration, because no tool of the editor reads the board ([PS-R14](#ps-r14)). Those that the AFK loop writes are in its branch, so the page does not have them until the merge: the orchestrator tells the person.
 
 Details: a check *Show when this repository opens* turns it off for that repository, and the command *Open Project Welcome* opens it at any time; with files already open, the tab is behind them; a file at an address opens in the browser; what is wrong in the block is at the end, with its line; it is the list of SYS/1.5, not one more. With two repositories in the workspace, each has its page and only the first opens.
 
