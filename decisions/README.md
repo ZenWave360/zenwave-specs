@@ -36,4 +36,4 @@ The code follows it, and the owner has not confirmed it. Those are the ones to r
 | [0026](0026-deleting-a-trigger-keeps-the-body.md) | Deleting a trigger keeps the body; `completed` and service are warnings | accepted 2026-11-05; not built |
 | [0027](0027-the-server-serves-the-zenwave-scheme.md) | Remote documents open under a `zenwave:` scheme that the server owns | accepted 2026-11-10; not built |
 | [0028](0028-event-modeling-formats-are-readers.md) | Event Modeling formats are readers of our own model | accepted, owner 2026-12-25; not built |
-| [0029](0029-aggregates-are-related-by-id.md) | Aggregates are related by id, and JPA has a read-only shortcut | accepted, owner 2027-01-02; built, local |
+| [0029](0029-aggregates-are-related-by-id.md) | Aggregates are related by id, and JPA has a read-only shortcut | accepted, owner 2027-01-02; built |
