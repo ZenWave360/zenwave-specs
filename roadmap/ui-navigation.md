@@ -2,7 +2,7 @@
 
 Where a server-rendered UI goes after a command: the `@ui(onSuccess, onFailure)` annotation on a
 method of a `@ui` service, read by the UI template sets of `zenwave-sdk-template-examples`
-(`springmvc-jte`, `node-ssr-htmx` (deprecated), `blood-fullstack`, `exact-spa`). It answers the "Errors in UIs" item of
+(`springmvc-jte`, `blood-fullstack`, `exact-spa`; `node-ssr-htmx`, named below, was removed on 2027-01-02). It answers the "Errors in UIs" item of
 [command outcomes](../dsl-kotlin/command-outcomes.md#not-now) and relies on
 [CO-D8](../work/backlog.md#co-d8): outcomes have no `name:`, UIs navigate by result type.
 
@@ -85,7 +85,9 @@ in a variable; `node-ssr-htmx` builds the URL (`encodeURIComponent`). Test model
 Per UN-Q1's proposal, `onFailure` paths take only the method key.
 
 <a id="un-r7"></a>
-### UN-R7 (exists). `onFailure` in node-ssr-htmx
+### UN-R7 (done, set removed). `onFailure` in node-ssr-htmx
+
+The set was removed on 2027-01-02. The part of `nodejs-rest-api` stays.
 
 **Why it was missing.** Not a limit of Node or htmx: `nodejs-rest-api`, the backend under
 `node-ssr-htmx`, did not generate command outcomes. It had generic errors (`DomainError`,
