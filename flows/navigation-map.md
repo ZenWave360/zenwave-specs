@@ -233,7 +233,7 @@ Decided by the owner, 2026-12-29:
 
 How it is drawn (agent, 2026-12-29; each can be changed):
 
-- Closed at first, and then the map is the one of [NAV-R10](#nav-r10). *Commands and events* beside the title of a lane opens that one and the camera goes to it, at a size that is read; in the header it opens or closes all.
+- **Open at first** (owner, 2027-01-02, now that each actor has its own lane), also in a lane that comes later. Closed, the map is the one of [NAV-R10](#nav-r10). *Commands and events* beside the title of a lane opens that one and the camera goes to it, at a size that is read; in the header, checked at first, it opens or closes all. A Spec Tour opens them only for a slide that is about one, and they are open again when it ends (*agent's detail*).
 - In an open lane each form has its own column, with its command below, and then the events. What an event sets off by itself goes below it, further inside.
 - The arrow to a read model comes out of the command or out of the event, as the event model says, and goes to the screen where the form leads. If no screen has it, it is at the end of the column of its command. A result whose way is drawn so is not drawn twice.
 - An event from outside is below the read model that it updates. What is related to no screen is in a last lane, *By itself*.
