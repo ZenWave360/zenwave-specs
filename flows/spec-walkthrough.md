@@ -252,7 +252,7 @@ No reference was broken in any of them. Four doubts were found by both authors, 
 
 ## Open questions
 
-- <a id="walk-q1"></a>**WALK-Q1.** *Partly answered:* in the browser of the owner the voice is heard; in the automated one it fails, so the player says when it does. Not tried in a webview of VS Code. Does `speechSynthesis` work inside a webview of VS Code, on the desktop and on the web, and with which voices in Spanish? Some voices of a browser send the text to a server; those should not be used.
+- <a id="walk-q1"></a>**WALK-Q1.** *Partly answered:* in the browser of the owner the voice is heard; in the automated one it fails, so the player says when it does. In a webview of VS Code on the desktop (1.151, Windows, 2027-01-02) it works, with the voices of the system, all local: three in Spanish and three in English. It also says when each word is read (`boundary`). Left: VS Code on the web, and other systems. Some voices of a browser send the text to a server; those should not be used.
 - <a id="walk-q2"></a>**WALK-Q2.** Which agents, if any, can be used in VS Code on the web, and can they write the review file?
 - <a id="walk-q3"></a>**WALK-Q3.** Do the ids of the map stay the same when a screen or a command is renamed? If not, the check of [WALK-R10](#walk-r10) has to say it.
 - <a id="walk-q4"></a>**WALK-Q4.** *Answered by the trial:* [WALK-R14](#walk-r14).

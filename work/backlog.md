@@ -345,10 +345,10 @@ Spec Tour, before *spec walkthrough*. Rules: [WALK-R1 to WALK-R18](../flows/spec
 
 What a tour tells and how it sounds, decided with the owner on 2027-01-02. In this order, local.
 
-- [ ] **WALK/12** zenwave-sdd and its copy in VS Code: the instructions of the story and the doubts, with the narration, the opening and the implications ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R17](../flows/spec-walkthrough.md#walk-r17), [WALK-R18](../flows/spec-walkthrough.md#walk-r18)). Done when an agent with a clean context writes both stories with no supposed sentence.
+- [x] **WALK/12** (done 2027-01-02, local; the last measure left one supposed sentence of 182, in a summary, and the owner accepted it; two lines were added for it, not measured) zenwave-sdd and its copy in VS Code: the instructions of the story and the doubts, with the narration, the opening and the implications ([WALK-R5](../flows/spec-walkthrough.md#walk-r5), [WALK-R17](../flows/spec-walkthrough.md#walk-r17), [WALK-R18](../flows/spec-walkthrough.md#walk-r18)). Done when an agent with a clean context writes both stories with no supposed sentence.
 - [x] **WALK/13** (done 2027-01-02, local) dsl-kotlin: no doubt on the opening ([WALK-R15](../flows/spec-walkthrough.md#walk-r15)).
 - [x] **WALK/14** (done 2027-01-02, local; the page alone, not yet in VS Code) vistas: the stops of the tour on the map, the silent start, speed, choice of voice, *Read*, and the titles read aloud ([WALK-R7](../flows/spec-walkthrough.md#walk-r7), [WALK-R15](../flows/spec-walkthrough.md#walk-r15), [WALK-R17](../flows/spec-walkthrough.md#walk-r17)). After WALK/12.
-- [ ] **WALK/15** VS Code: what the new page needs, with packaged smokes, and what voices its webview offers ([WALK-Q1](../flows/spec-walkthrough.md#walk-q1)). After WALK/14. Waits for the owner to hear two stories whole.
+- [x] **WALK/15** (done 2027-01-02, local, in VSIX 46; waits for the owner to hear two stories whole) VS Code: what the new page needs, with packaged smokes, and what voices its webview offers ([WALK-Q1](../flows/spec-walkthrough.md#walk-q1)). After WALK/14.
 
 <a id="trial-35"></a>
 ## From the trial of VSIX 35 on Pista Aberta, 2027-01-01
