@@ -580,6 +580,7 @@ Rules: [template sets](../flows/template-sets.md). Each set says in one file, `h
 ## zenwave-sdk and generation
 
 - [ ] **003/3.6** (optional) Apply the same classification to `BackendApplicationAsyncApiAdaptersGenerator.planOperation` (`hasOneBeanParameter` also requires `paramId == null`). Skip it if it needs changes to the AsyncAPI consumer templates beyond the placeholder. — SKIPPED (not ticked): see report; left for a decision
+- [x] **REL/1** (done 2027-01-02, local, zenwave-sdk `feature/ui-sets`) The linter warns about relationships between aggregates, and `addRelationshipsById` leaves `@NotNull` only in the id, in Java, Kotlin and the `quarkus` template set ([decision 0029](../decisions/0029-aggregates-are-related-by-id.md)). Website and skills say it too. The release notes of 2.14.0 must name it: `strict` fails where it did not.
 - [ ] **003/5.5** Both services build and their tests pass — waived by owner (tests in the arcadia services are not green independently of 003). Java: `mvn -o test` (JDK 25) 29 run/2 fail/11 err (missing TestDataLoader fixtures, ArchitectureTest `BaseMapper` rules); Kotlin: `mvn -o test` 78 run/0 fail/1 err (ModularityTest cycle, present at d17e9b7). Java main compiles
 
 ## zenwave-architectural-vistas
